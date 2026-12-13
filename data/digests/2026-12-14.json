@@ -1,0 +1,238 @@
+[
+  {
+    "paper_id": "digest-20261214-01",
+    "digest_category": "causal",
+    "title_candidate": "Generalizing causal inferences from individuals in randomized trials to all trial-eligible individuals",
+    "title_ja": "RCT参加者から試験適格者全体への因果効果の一般化",
+    "source_date": "2026-12-14",
+    "source_weeks": [
+      "W51"
+    ],
+    "rq_candidate": "RCTの参加者だけでなく、試験適格者全体の介入効果をどう推定するか",
+    "hypothesis_candidate": "著者の識別命題：試験参加の条件付き交換可能性とpositivityが成立すれば、RCT参加者の条件付き結果を適格者全体の共変量分布へ標準化できる。",
+    "method_keywords": [
+      "generalizability",
+      "AIPW",
+      "transportability",
+      "RCT"
+    ],
+    "source_text": "Dahabreh, Robertson, Tchetgen Tchetgen, Stuart & Hernán (2019), Biometrics 75(2), 685–694。原著Sections 2–7、Table 1を照合した。\n\n**Research Question (RQ)：** RCTで得られた因果効果を、RCT参加者だけでなく試験適格者全体へ拡張できるか。\n**RQの面白さ：** 無作為化の内部妥当性と、対象集団への適用可能性を分ける。参加しなかった人のアウトカムがなくても、ベースライン属性を利用して意思決定に必要な集団効果を推定する。\n**主な命題：** 試験参加に関する条件付き交換可能性、参加positivity、試験内の割付無作為性などの下で、標的母集団の潜在結果平均が識別される。著者の理論的識別命題である。\n\n### 1. どんなもの？\nRCT参加者だけで介入効果を推定すると、参加しやすい人の属性分布に依存した結果となる。本研究は、試験適格者全員の属性Xが分かり、介入Aと結果YはRCT参加者のみで信頼できる状況を扱う。参加者の属性別効果を全適格者の属性分布に合わせて標準化する。冠動脈バイパス術と薬物療法を比較したCASSのデータでも例示する。\n\n### 2. 先行研究と比べてどこがすごい？\n「RCTだから因果効果が正しい」という評価から、「誰の因果効果なのか」という対象母集団の定義へ踏み込む。アウトカム回帰（OM）、参加確率によるIPW、双方を組み合わせたAIPWを比較し、どの推定量がどのモデル仮定に依存するかを整理する。標的母集団の属性が異なると平均効果が変わる点は、経営判断に直接関係する。\n\n### 3. 技術や手法のキモはどこ？\nRQ → 命題（参加の選択を調整すれば一般化できる） → 必要データ（全適格者のX、RCT参加者のAとY） → 識別（参加の条件付き交換可能性、positivity、RCT内無作為化、一致性） → 分析（OM、IPW、AIPW） → 結果（標的集団の介入別平均・ATE）。\n\n**算式の説明（原著Section 4の標準化式を二値介入へ表記）：**\n\\[\n\\mu_a=E_X\\{E[Y\\mid X,S=1,A=a]\\},\\qquad ATE=\\mu_1-\\mu_0\n\\]\nここでa∈{0,1}は介入、Yは結果、Xは介入前属性、S=1はRCT参加、E_Xは試験適格者全体のX分布に関する期待値、μ_aは全適格者がaを受けた場合の潜在結果平均。RCT参加者の単純平均と違い、外側の期待値を全適格者の分布で計算する。原著式(1)のOM推定量は \\(\\hat\\mu_a=n^{-1}\\sum_i\\hat g_a(X_i)\\) で、nは全適格者数、\\(\\hat g_a\\)はRCT内で学習した属性別平均結果である。\n\n### 4. どうやって有効だと検証した？\n原著Section 6はシミュレーションで各推定量のバイアスと分散を比較。Section 7のCASSでは解析対象2093人のうちRCT参加778人、非参加1315人。比較は冠動脈バイパス術＋薬物療法と薬物療法単独で、アウトカムは10年死亡リスク。Table 1でRCT参加者だけのリスク差は−2.7パーセントポイント（95%CI −8.5～3.0）、全適格者へ一般化したAIPW1では−1.6ポイント（95%CI −7.3～4.1）。いずれも信頼区間はゼロを含み、手術の死亡率低下を確定した結果ではない。\n\n### 5. 議論はある？\nRCT参加と潜在結果の関係を左右する効果修飾因子がXに欠けると一般化できない。参加確率がゼロに近い層では外挿・極端な重みの問題が生じる。試験参加の有無による治療遵守やケア環境の違いも別の問題。AIPWの二重ロバスト性は未測定交絡やpositivity違反を補うものではない。\n\n### 6. 次読むべき論文は？\nDahabreh et al. (2021)「Study Designs for Extending Causal Inferences...」でnested/nonnestedの抽出設計を学ぶ。Cole & Stuart (2010)でRCTの一般化の先行実例を学ぶ。\n\n**この論文から学ぶ研究の型：** 介入効果の推定対象を先に定義し、サンプルの選択過程を識別戦略へ組み込む。",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938232/",
+    "doi_candidate": "10.1111/biom.13009",
+    "source_heading_count": 6,
+    "verification": "primary_source_key_sections_audited",
+    "title_ja_status": "reviewed_translation",
+    "publication_status": "approved",
+    "substantive_verification": "partially_checked_against_primary_sources",
+    "original_review": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938232/",
+      "locator": "Sections 2–5 (identification, equations 1–7); Section 6 simulation; Section 7.1–7.3 CASS and Table 1",
+      "scope": "原著の記載した節・表・主要結果を照合。全文・付録・全推定式・別版の完全監査は対象外。"
+    },
+    "original_review_checked_on": "2026-12-14",
+    "quality_review": {
+      "schema_version": 1,
+      "approved": true,
+      "reviewed_on": "2026-12-14",
+      "checks": {
+        "bibliography": true,
+        "rq_and_design": true,
+        "identification_and_limitations": true,
+        "quantitative_claims": true,
+        "equations": true,
+        "markdown_and_links": true
+      },
+      "evidence": [
+        {
+          "type": "design",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938232/",
+          "locator": "Sections 2–5 (identification, equations 1–7); Section 6 simulation; Section 7.1–7.3 CASS and Table 1",
+          "claim": "RCTを包含する試験適格者コホートにおける試験参加S、割付A、結果Y、ベースラインXの観測構造と識別仮定を確認。"
+        },
+        {
+          "type": "result",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938232/",
+          "locator": "Sections 2–5 (identification, equations 1–7); Section 6 simulation; Section 7.1–7.3 CASS and Table 1",
+          "claim": "Section 7 CASS: 2093人、RCT参加778人、非参加1315人。Table 1 AIPW1の10年死亡リスク差−1.6ポイント（95%CI −7.3～4.1）。"
+        }
+      ]
+    }
+  },
+  {
+    "paper_id": "digest-20261214-02",
+    "digest_category": "causal",
+    "title_candidate": "A review and evaluation of doubly robust approaches for estimating average treatment effects",
+    "title_ja": "平均処置効果を推定する二重ロバスト手法のレビューと評価",
+    "source_date": "2026-12-14",
+    "source_weeks": [
+      "W51"
+    ],
+    "rq_candidate": "結果回帰と傾向スコアの一方が誤指定でも、どの二重ロバスト推定法が有限標本で安定するか",
+    "hypothesis_candidate": "著者の検証命題：少なくとも一方のnuisanceモデルが正しければ二重ロバスト推定は整合的だが、有限標本のRMSEは推定法や誤指定の形に依存する。",
+    "method_keywords": [
+      "AIPW",
+      "double robustness",
+      "Monte Carlo",
+      "ATE"
+    ],
+    "source_text": "Zhang, Lüdtke & Robitzsch (2026), Behavior Research Methods 58(5), article 137。原著の推定量定義、Simulation Studies 1–2、Tables 2–9とDiscussionを確認した。\n\n**Research Question (RQ)：** 予測モデルの誤指定が避けられない状況で、平均処置効果を推定する二重ロバスト法の実務上の性能はどう違うか。\n**RQの面白さ：** 「二重ロバスト」という性質があることと、有限標本で最も誤差が小さいことを区別する。理論的な保証を、分析者が選ぶ推定量・重み・モデル仕様の問題に変換している。\n**主な命題：** 結果回帰または傾向スコアの少なくとも一方が正しく指定されればDR推定は整合的だが、両方が誤指定された場合の性能は一様でない。著者が比較する理論と実証的検証命題である。\n\n### 1. どんなもの？\n観察データから平均処置効果ATEを推定する回帰、IPW、AIPW、逆傾向スコア加重回帰、PSを共変量に含む回帰、較正PS加重を比較した方法論研究。単純な回帰とIPWのいずれかに依存する危うさを踏まえ、両方のモデルを利用する推定法を整理する。\n\n### 2. 先行研究と比べてどこがすごい？\n二重ロバスト性の一般論にとどまらず、モデル誤指定の組み合わせ、重みの正規化、傾向スコアの切り詰め、過剰に複雑なモデル指定による有限標本性能を横断比較する。二重ロバスト法の中でもAIPWが常に最も優れるわけではないことを示す。\n\n### 3. 技術や手法のキモはどこ？\nRQ → 命題（片方のモデルが正しければDRは頑健） → データ（処置T、結果Y、共変量X） → 識別（未測定交絡なし、一致性、positivity） → 分析（複数の推定量とデータ生成機構を比較） → 結果（バイアスとRMSE）。\n\n**算式の説明（AIPWの標準的な教育用表記）：**\n\\[\n\\hat\\tau=\\frac1n\\sum_{i=1}^n\\left[\\hat m_1(X_i)-\\hat m_0(X_i)+\\frac{T_i(Y_i-\\hat m_1(X_i))}{\\hat e(X_i)}-\\frac{(1-T_i)(Y_i-\\hat m_0(X_i))}{1-\\hat e(X_i)}\\right].\n\\]\nτはATE、nは標本数、Tは二値処置、Yは結果、Xは処置前共変量、m_tは処置tの条件付き結果平均、eは処置確率、帽子は推定値、iは個人を表す。最初の二項は結果回帰による差、後半二項は傾向スコアで補正した残差。通常の回帰は前半、IPWは処置割付モデルへの依存が大きい。式は直観を示す標準形で、原著の全てのDR推定量を同一視するものではない。\n\n### 4. どうやって有効だと検証した？\nSimulation Study 1は結果回帰ORと傾向スコアPSがそれぞれ正しい／誤指定の4データ生成機構を用意し、Tables 2–5でバイアスと相対RMSEを比較。共変量数は2または6。片方のみ誤指定の条件ではDR法が概して頑健で、両方誤指定の条件でも方法によって性能が異なる。Study 2はKang–Schafer型の別機構で、標本数500、1000、5000、各条件1000反復を実施。Table 9では両モデル誤指定時にAIPWのRMSEが悪化する例があり、「二重ロバスト＝万能」ではない。これはシミュレーションの比較結果であり、実データにおける真のATEを観測した結果ではない。\n\n### 5. 議論はある？\n二重ロバスト性は「両方誤指定でも正しい」という意味ではない。未測定交絡、overlap不足、重みの極端化は依然として残る。傾向スコア切り詰めは分散を下げる一方、バイアスを導入する可能性がある。研究で設定したデータ生成機構の外では、推定法の優劣が変わり得る。\n\n### 6. 次読むべき論文は？\nBang & Robins (2005)で二重ロバスト推定の原理、Chernozhukov et al. (2018)で直交スコアとcross-fitting、Kang & Schafer (2007)で誤指定時の脆弱性を深める。\n\n**この論文から学ぶ研究の型：** 手法の理論的性質だけでなく、誤指定の仕方を操作したシミュレーションで実務上の失敗条件を可視化する。",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106273/",
+    "doi_candidate": "10.3758/s13428-026-02999-x",
+    "source_heading_count": 6,
+    "verification": "primary_source_key_sections_audited",
+    "title_ja_status": "reviewed_translation",
+    "publication_status": "approved",
+    "substantive_verification": "partially_checked_against_primary_sources",
+    "original_review": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106273/",
+      "locator": "Methods/estimators equations; Simulation Study 1 Tables 2–8; Simulation Study 2 Table 9; Discussion",
+      "scope": "原著の記載した節・表・主要結果を照合。全文・付録・全推定式・別版の完全監査は対象外。"
+    },
+    "original_review_checked_on": "2026-12-14",
+    "quality_review": {
+      "schema_version": 1,
+      "approved": true,
+      "reviewed_on": "2026-12-14",
+      "checks": {
+        "bibliography": true,
+        "rq_and_design": true,
+        "identification_and_limitations": true,
+        "quantitative_claims": true,
+        "equations": true,
+        "markdown_and_links": true
+      },
+      "evidence": [
+        {
+          "type": "design",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106273/",
+          "locator": "Methods/estimators equations; Simulation Study 1 Tables 2–8; Simulation Study 2 Table 9; Discussion",
+          "claim": "結果回帰ORと傾向スコアPSの正誤を4条件に操作し、回帰・IPW・4種DR推定量を比較する二つのシミュレーション設計を確認。"
+        },
+        {
+          "type": "result",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13106273/",
+          "locator": "Methods/estimators equations; Simulation Study 1 Tables 2–8; Simulation Study 2 Table 9; Discussion",
+          "claim": "Simulation Study 1 DGM1–4、Tables 2–5：一方のモデルが正しい条件でDR推定量はバイアスに強い。Study 2 Table 9では両モデル誤指定時にAIPWが劣化する例を確認。"
+        }
+      ]
+    }
+  },
+  {
+    "paper_id": "digest-20261214-03",
+    "digest_category": "decision",
+    "title_candidate": "Effects of Ownership Text Message Wording and Reminders on Receipt of an Influenza Vaccination",
+    "title_ja": "所有感を促すSMS表現と予防接種行動への効果",
+    "source_date": "2026-12-14",
+    "source_weeks": [
+      "W51"
+    ],
+    "rq_candidate": "『ワクチンを確保済み』という所有感を促す文言は、単なる利用可能通知より接種を増やすか",
+    "hypothesis_candidate": "著者の検証仮説：『reserved for you』という所有感を与える表現は『available』より接種率を高める。",
+    "method_keywords": [
+      "RCT",
+      "message framing",
+      "vaccination",
+      "behavioral science"
+    ],
+    "source_text": "Buttenheim, Milkman, Duckworth et al. (2022), JAMA Network Open 5(2):e2143388。原著のMethods、Results、Tables 1–2を確認した。\n\n**Research Question (RQ)：** 接種可能と知らせるだけでなく、「あなたの分を確保してある」と伝えると接種行動は増えるか。\n**RQの面白さ：** 情報量がほぼ同じメッセージの「所有感」という心理的機序を、実際の接種行動の差として検証する。通常ケアとの比較と、文言そのものの追加効果を分離する点が重要。\n**主な仮説：** 予約済みという所有感を与える表現は、利用可能という表現より接種率を高める。原著の主要な比較仮説である。\n\n### 1. どんなもの？\n米国2医療システムのプライマリケア受診予定者に、インフルエンザ予防接種についてSMSを送る実験。「あなたの分を確保済み」「接種可能」「研究用SMSなし」の3条件を比較し、受診日の実際の接種記録をアウトカムとする。\n\n### 2. 先行研究と比べてどこがすごい？\nSMSが有効かという一般論から、文言による所有感の効果へ問いを細分化した。単に対照群に対して有効かだけでなく、同じような通知でも言い方が変わると効果が上乗せされるかを事前指定の主要比較で問う。\n\n### 3. 技術や手法のキモはどこ？\nRQ → 仮説（所有感が接種意欲を促す） → 必要データ（無作為割付、SMS応答、電子カルテの接種記録） → 識別（3群無作為化） → 分析（ITT、事前指定の線形確率モデル） → 結果（接種率のパーセントポイント差）。「SMSへの返信」と「接種」の関連は、返信そのものを無作為化していないため因果的な媒介効果と同一視できない。\n\n### 4. どうやって有効だと検証した？\n11,188人を無作為化し、解析対象10,158人。原著Table 1では予約済み群1168/3375人（34.61%）、利用可能群1113/3351人（33.21%）、通常ケア1075/3432人（31.32%）が接種。主要比較の予約済み対利用可能は+1.4パーセントポイント、p=.31で統計的に明確な差はない。一方、通常ケア対予約済みの探索的比較は+3.3ポイント、p=.004。これを「所有感の効果が証明された」とは解釈しない。SMS送付そのものの便益と文言差を分ける。\n\n### 5. 議論はある？\n予約済み表現と通常ケアの比較は、文言だけでなく追加SMS送付の有無も異なる。主要比較が非有意でも、文言差が厳密にゼロと証明されたわけではない。解析除外者の存在、多重比較、特定医療システムへの外的妥当性、受診日以外の接種の捕捉範囲に注意。所有感という心理的機序自体の直接識別は限定的である。\n\n### 6. 次読むべき論文は？\nMilkman et al. (2021)のワクチンSMSメガスタディで多数のナッジの比較、Milkman et al. (2011)のimplementation intentionsで行動計画の機序を学ぶ。\n\n**この論文から学ぶ研究の型：** 施策の効果を「送るかどうか」と「どう表現するか」に分解し、仮説に対応する比較群を設計する。",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8855238/",
+    "doi_candidate": "10.1001/jamanetworkopen.2021.43388",
+    "source_heading_count": 6,
+    "verification": "primary_source_key_sections_audited",
+    "title_ja_status": "reviewed_translation",
+    "publication_status": "approved",
+    "substantive_verification": "partially_checked_against_primary_sources",
+    "original_review": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8855238/",
+      "locator": "Abstract; Methods Intervention/Statistical Analysis; Results Tables 1–2; Discussion",
+      "scope": "原著の記載した節・表・主要結果を照合。全文・付録・全推定式・別版の完全監査は対象外。"
+    },
+    "original_review_checked_on": "2026-12-14",
+    "quality_review": {
+      "schema_version": 1,
+      "approved": true,
+      "reviewed_on": "2026-12-14",
+      "checks": {
+        "bibliography": true,
+        "rq_and_design": true,
+        "identification_and_limitations": true,
+        "quantitative_claims": true,
+        "equations": true,
+        "markdown_and_links": true
+      },
+      "evidence": [
+        {
+          "type": "design",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8855238/",
+          "locator": "Abstract; Methods Intervention/Statistical Analysis; Results Tables 1–2; Discussion",
+          "claim": "予約済み・利用可能・通常ケアの3群RCT、受診日当日の接種記録と事前登録された2つの文言の比較を確認。"
+        },
+        {
+          "type": "result",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8855238/",
+          "locator": "Abstract; Methods Intervention/Statistical Analysis; Results Tables 1–2; Discussion",
+          "claim": "Table 1: 解析10158人、reserved 1168/3375=34.61%、available 1113/3351=33.21%、usual 1075/3432=31.32%。主比較+1.4pp p=.31、通常ケア比較+3.3pp p=.004。"
+        }
+      ]
+    }
+  },
+  {
+    "paper_id": "digest-20261214-04",
+    "digest_category": "decision",
+    "title_candidate": "Randomized controlled study using text messages to help connect new medicaid beneficiaries to primary care",
+    "title_ja": "新規メディケイド加入者のプライマリケア利用を促すSMSのRCT",
+    "source_date": "2026-12-14",
+    "source_weeks": [
+      "W51"
+    ],
+    "rq_candidate": "保険加入直後に個別化SMSを送れば、120日以内の初診を増やせるか",
+    "hypothesis_candidate": "著者の検証命題：個別化SMSによる情報・予約支援は新規加入者のプライマリケア利用を増やす。",
+    "method_keywords": [
+      "RCT",
+      "health insurance",
+      "digital outreach",
+      "null result"
+    ],
+    "source_text": "Levine, Kakani & Mehrotra (2021), npj Digital Medicine 4:26。原著Abstract、Methods、Results、Discussionを確認した。\n\n**Research Question (RQ)：** 保険に加入した直後の人へ、個別化SMSで初診の重要性や予約方法を案内すれば、実際のプライマリケア利用は増えるか。\n**RQの面白さ：** 情報不足というもっともらしい障壁を、保険加入という明確なタイミングで検証する。効果が出なかった結果から、情報以外の供給制約を考える研究設計が学べる。\n**主な命題：** 個別化されたSMSによる受診案内と予約支援は、加入後120日以内の初診を増やす。これは著者の介入目的を検証可能な命題として整理したもので、著者がこの日本語文を正式な仮説として提示したものではない。\n\n### 1. どんなもの？\n米国のMedicaidマネージドケア保険へ新規加入した人に、主治医を持つ重要性、受診予約の促し、予約支援情報を含む個別化SMSを送る。通常の新規加入者向け案内だけの群と比較し、120日以内のプライマリケア受診と、その後の救急外来利用等を検証する。\n\n### 2. 先行研究と比べてどこがすごい？\n受診リマインド研究を、既に予約した人ではなく、保険加入後まだ受診行動を開始していない人へ拡張する。保険会社にとって、情報提供だけで受診行動が変わるかを、加入後の特定期間と行政データで直接評価できる。仮説が支持されなかった結果にも意思決定価値がある。\n\n### 3. 技術や手法のキモはどこ？\nRQ → 命題（案内で予約・受診障壁を下げる） → 必要データ（加入日、SMS割付、受診請求記録、救急利用） → 識別（SMS追加群と通常案内群の無作為化） → 分析（ITTの群間比較） → 結果（120日以内の受診率と1年後の利用率）。SMSに返信した31%だけを比較すると自己選択が混ざるため、割付群全体のITTを優先する。\n\n### 4. どうやって有効だと検証した？\n2018年に加入した8,432人をSMS群4,201人、対照4,231人に無作為割付。120日以内の初診はSMS群44.9%、対照45.2%、差−0.27パーセントポイント（p=.802）。初診の増加は確認されなかった。1年後の救急外来利用は32.7%対30.2%、差+2.5ポイント（p=.014）でSMS群の方が高かった。SMS群の31%がメッセージに反応した。初診への無効という結果と救急利用の増加という別アウトカムを区別して読む。\n\n### 5. 議論はある？\n受診しない理由が情報不足でなく、予約枠不足や受入医療機関の不足ならSMSだけでは改善しない。約3割の保険脱退、無効電話番号の除外、請求データで測れない社会的要因、1保険プランへの限定がある。救急外来利用の増加も、SMSが悪影響を与えた機序を直接示すものではない。行動変容の不成立を単に文面の失敗と断定できない。\n\n### 6. 次読むべき論文は？\nButtenheim et al. (2022)で受診直前のSMS文言RCTと比較し、Hernán & Robins (2016)で研究の時間ゼロと対象者定義を深める。\n\n**この論文から学ぶ研究の型：** 介入の失敗を「仮説が間違っていた」で終わらせず、情報・動機・供給制約のどこがボトルネックかを次のRQに変える。",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7884833/",
+    "doi_candidate": "10.1038/s41746-021-00389-5",
+    "source_heading_count": 6,
+    "verification": "primary_source_key_sections_audited",
+    "title_ja_status": "reviewed_translation",
+    "publication_status": "approved",
+    "substantive_verification": "partially_checked_against_primary_sources",
+    "original_review": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7884833/",
+      "locator": "Abstract; Results Table 1 and outcome tables; Methods Context and overview; Discussion",
+      "scope": "原著の記載した節・表・主要結果を照合。全文・付録・全推定式・別版の完全監査は対象外。"
+    },
+    "original_review_checked_on": "2026-12-14",
+    "quality_review": {
+      "schema_version": 1,
+      "approved": true,
+      "reviewed_on": "2026-12-14",
+      "checks": {
+        "bibliography": true,
+        "rq_and_design": true,
+        "identification_and_limitations": true,
+        "quantitative_claims": true,
+        "equations": true,
+        "markdown_and_links": true
+      },
+      "evidence": [
+        {
+          "type": "design",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7884833/",
+          "locator": "Abstract; Results Table 1 and outcome tables; Methods Context and overview; Discussion",
+          "claim": "2018年新規Medicaid加入者8432人、SMS群4201、対照4231の無作為化。120日以内の初診と1年後の受療行動を比較。"
+        },
+        {
+          "type": "result",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7884833/",
+          "locator": "Abstract; Results Table 1 and outcome tables; Methods Context and overview; Discussion",
+          "claim": "Abstract/Results: 120日以内のPCP受診44.9%対45.2%、差−0.27pp、p=.802。1年ED利用32.7%対30.2%、差+2.5pp、p=.014。"
+        }
+      ]
+    }
+  }
+]
