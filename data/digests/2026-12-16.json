@@ -1,0 +1,244 @@
+[
+  {
+    "paper_id": "digest-20261216-01",
+    "digest_category": "causal",
+    "title_candidate": "Adjusted restricted mean survival times in observational studies",
+    "title_ja": "観察研究で制限平均生存時間を調整する",
+    "source_date": "2026-12-16",
+    "source_weeks": [
+      "W51"
+    ],
+    "rq_candidate": "観察研究で、共変量を調整したうえで、一定期間内の平均イベント非発生時間を群間でどのように比較できるか。",
+    "hypothesis_candidate": "著者の方法論的命題：曝露の逆確率で重み付けしたKaplan–Meier曲線の面積から、調整済みの制限平均生存時間を推定できる。",
+    "method_keywords": [
+      "RMST",
+      "IPW",
+      "Kaplan–Meier",
+      "survival analysis"
+    ],
+    "source_text": "Conner, Sullivan, Benjamin, LaValley, Galea & Trinquart (2019), Statistics in Medicine 38(20), 3832–3860。\n\n**Research Question：** 観察研究で、共変量を調整したうえで、一定期間内の平均イベント非発生時間を群間でどのように比較できるか。\n**RQの面白さ：** ハザード比だけでは分からない絶対的な時間差を、定めた評価期間の中で示す。\n**中心命題：** 著者の方法論的命題：曝露の逆確率で重み付けしたKaplan–Meier曲線の面積から、調整済みの制限平均生存時間を推定できる。\n\n### 1. どんなもの？\n\n生存時間分析では、Cox比例ハザードモデルを利用して介入効果をハザード比で表現することが一般的です。\n\nしかし、HRが0.8だったとしても、それだけでは平均イベント非発生時間に何日、何か月の差があるかは分かりません。\n\n本研究は、制限平均生存時間（Restricted Mean Survival Time：RMST）と逆確率重み付けを組み合わせ、この問題に対応する方法を提案しています。\n\n### 2. 先行研究と比べてどこがすごい？\n\n| 比較観点 | CoxモデルのHR | RMST差 |\n|--------|--------|--------|\n| 効果の単位 | ハザードの比 | 時間 |\n| 解釈 | 瞬間的なイベント発生率の相対差 | 平均イベント非発生時間の差 |\n| 比例ハザード仮定 | 単一の比が期間を通じ一定と解釈する場合に必要 | 不要 |\n| 財務価値への接続 | 追加計算が必要 | 比較的直接的 |\n| 評価期間 | モデル設定に依存 | 事前に設定する |\n\nRMSTは、評価期間内の生存曲線全体を使うため、ある一時点のイベント発生率だけでは捉えられない効果を評価できます。\n\n**RMSTの考え方：** 同じ評価期限までの生存曲線の下の面積を各群で求め、差をとると、平均イベント非発生時間の差になる。\n\n### 3. 技術や手法のキモはどこ？\n\n| 研究工程 | 内容 |\n|--------|--------|\n| RQ | イベント発生までの時間をどれだけ延ばせるか |\n| 命題 | 調整済み生存曲線の面積差で評価できる |\n| 必要なデータ | 介入、イベント発生時点、打ち切り、共変量 |\n| 識別 | 条件付き交換可能性、一致性、positivity、適切な打ち切りの仮定 |\n| 分析手法 | IPW＋Kaplan–Meier推定＋積分 |\n| 結果 | 調整済みRMST差 |\n\n**算式の説明**\n\nStep 1：推定対象を定義する。\n\n\\[\n\\mu_a(\\tau)=E[\\min(T^a,\\tau)]\n\\]\n\n\\[\n=\\int_0^\\tau S_a(t)\\,dt\n\\]\n\nStep 2：介入群と対照群の差を求める。\n\n\\[\n\\Delta_{\\mathrm{RMST}}(\\tau)\n=\\mu_1(\\tau)-\\mu_0(\\tau)\n\\]\n\n| 記号 | 意味 |\n|--------|--------|\n| \\(a\\) | 介入状態（1：介入、0：非介入） |\n| \\(T^a\\) | 介入状態aにおける潜在的イベント発生時間 |\n| \\(\\tau\\) | 評価期間の上限 |\n| \\(t\\) | 経過時間 |\n| \\(S_a(t)\\) | 介入状態aにおける時点tの生存確率 |\n| \\(\\mu_a(\\tau)\\) | 評価期間内の平均イベント非発生時間 |\n| \\(E\\) | 期待値 |\n\nStep 3：観察研究における交絡を調整する。\n\n\\[\nw_i=\n\\frac{A_i}{e(X_i)}\n+\\frac{1-A_i}{1-e(X_i)}\n\\]\n\nここで、\\(i\\) は対象者、\\(A_i\\) は介入状態、\\(X_i\\) は介入前共変量、\\(e(X_i)\\) は傾向スコア、\\(w_i\\) は逆確率重みです。\n\nこの重みを用いて調整済み生存曲線を推定し、原著の式（2.1）に対応する以下の積分を行います。\n\n\\[\n\\widehat{\\mu}_a(\\tau)\n=\\int_0^\\tau\\widehat S_{a,w}(t)\\,dt\n\\]\n\n\\(\\widehat S_{a,w}(t)\\) は重み付けによって推定した生存曲線です。以上は原著の方法を二値介入に整理した説明です。\n\n### 4. どうやって有効だと検証した？\n\n著者らはモンテカルロ・シミュレーションで、提案手法をANCOVA型のRMST推定法および疑似観測値（pseudo-observation）を用いる方法と比較しています。\n\n実データへの応用では、Framingham Heart Studyを利用し、総コレステロール値と冠動脈疾患の10年リスクの関係を分析しています。\n\n原著 Table 5 の高値（239 mg/dL超）対低値（200 mg/dL未満）の比較では、10年間のIPW調整済みRMST差は男性 −3.66か月（95%CI −6.22～−1.10）、女性 −0.01か月（−2.36～2.34）。調整済みハザード比は男性1.95、女性2.06だった。観察研究の比較であり、性別による差をこの表だけで結論づけることはできない。\n\n[2020年の訂正](https://onlinelibrary.wiley.com/doi/full/10.1002/sim.8742)では、比較対象の疑似観測法について、疑似観測値は曝露群別ではなく全標本で計算したと明記している。訂正は記法に関するもので、著者によれば結果は変わらない。\n\n### 5. 議論はある？\n\nRMSTを使うこと自体が因果推論の妥当性を保証するわけではありません。未測定交絡、打ち切り、傾向スコアの極端な値、評価期間の選択などが結果に影響します。\n\n一方、保険会社の施策評価に応用すると、例えば解約までの期間をアウトカムにして、追加的な契約継続期間を評価できます。\n\n**応用例：契約継続期間から財務価値への接続**\n\n説明用の仮定で、1人あたり追加継続0.4か月、対象1万人、月あたり限界利益1,000円なら、0.4 × 10,000 × 1,000＝400万円。原著の結果ではない。\n\n実務では施策費用、割引現在価値、死亡等の競合イベント、利益の時間変化、推定の不確実性も考慮する必要がある。\n\n### 6. 次読むべき論文は？\n\n| 論文 | 学習目的 |\n|--------|--------|\n| Royston & Parmar (2013), Restricted mean survival time | RMSTの基本的な考え方 |\n| Uno et al. (2014), Moving Beyond the Hazard Ratio | HRに依存しない効果評価 |\n| Tian et al. (2014), Predicting the restricted mean event time | 共変量を用いたRMST推定 |\n\n**この論文から学ぶ研究の型**\n\n推定手法を高度化するだけでなく、意思決定に適した推定対象（estimand）へ変更する。統計的な効果指標と経済価値の間にある距離を縮める研究である。\n",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7534830/",
+    "doi_candidate": "10.1002/sim.8206",
+    "source_heading_count": 6,
+    "verification": "primary_source_key_sections_audited",
+    "title_ja_status": "reviewed_translation",
+    "publication_status": "approved",
+    "substantive_verification": "partially_checked_against_primary_sources",
+    "original_review": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7534830/",
+      "locator": "Sections 2–5, especially §5.2, Figures 1–2 and Table 5; 2020 correction to §3.2",
+      "scope": "記載した主要な設計、仮定・結果と数式を照合した。全文・補足資料の完全監査ではない。"
+    },
+    "original_review_checked_on": "2026-12-16",
+    "quality_review": {
+      "schema_version": 1,
+      "approved": true,
+      "reviewed_on": "2026-12-16",
+      "checks": {
+        "bibliography": true,
+        "rq_and_design": true,
+        "identification_and_limitations": true,
+        "quantitative_claims": true,
+        "equations": true,
+        "markdown_and_links": true
+      },
+      "evidence": [
+        {
+          "type": "design",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7534830/",
+          "locator": "Sections 2–4; §5.1",
+          "claim": "曝露の傾向スコアによる重み付け、曲線の積分、およびFraminghamの3段階の総コレステロール分類を照合。"
+        },
+        {
+          "type": "result",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7534830/",
+          "locator": "§5.2, Table 5 (IPW, >239 vs <200 mg/dL)",
+          "claim": "10年制限・高値対低値のIPW調整済み差は男性 −3.66か月（95%CI −6.22～−1.10）、女性 −0.01か月（−2.36～2.34）。"
+        },
+        {
+          "type": "formula",
+          "source_url": "https://doi.org/10.1002/sim.8742",
+          "locator": "2020 correction, paragraph 1–3 (original §3.2)",
+          "claim": "疑似観測値は曝露群別でなく全標本から計算した。著者によると誤りは記法で、シミュレーション・実例の結果は変わらない。"
+        }
+      ]
+    }
+  },
+  {
+    "paper_id": "digest-20261216-02",
+    "digest_category": "causal",
+    "title_candidate": "Negative controls: Concepts and caveats",
+    "title_ja": "負の対照による交絡の検出と補正の注意点",
+    "source_date": "2026-12-16",
+    "source_weeks": [
+      "W51"
+    ],
+    "rq_candidate": "因果効果がないはずの変数を、いつ交絡の検出・補正に使えるか。",
+    "hypothesis_candidate": "著者の識別命題：負の対照で見える関連を差し引いて処置群平均効果を識別するには、加法的な交絡の等価性などが要る。",
+    "method_keywords": [
+      "negative controls",
+      "equi-confounding",
+      "ATT",
+      "unmeasured confounding"
+    ],
+    "source_text": "Penning de Vries & Groenwold (2023), Statistical Methods in Medical Research 32(8), 1576–1587。\n\n**Research Question：** 因果効果がないはずの変数を、いつ交絡の検出・補正に使えるか。\n**RQの面白さ：** 主分析を支持する証拠を増やすだけでなく、因果解釈を疑うべきパターンも事前に考える。\n**中心命題：** 著者の識別命題：負の対照で見える関連を差し引いて処置群平均効果を識別するには、加法的な交絡の等価性などが要る。\n\n### 1. どんなもの？\n\n観察研究で未測定交絡が存在すると、介入と結果の間に見かけ上の関係が生まれます。\n\nそこで、介入による因果効果が存在しないと考えられる別のアウトカムを分析します。これを負の対照アウトカム（Negative Control Outcome：NCO）と呼びます。\n\n**負の対照アウトカムの構造（説明用）**\n\nAがZを変化させない一方、未測定交絡UがA・Y・Zに影響する状況を考える。\n\n介入前の行動が、介入後に決まるアプリ利用によって変化することはありません。それでも両者に関連があれば、利用者の自己選択などを疑う材料になります。\n\n### 2. 先行研究と比べてどこがすごい？\n\n負の対照は従来、交絡の存在を検出するために使われてきました。\n\n本研究は、それを補正にも利用する複数の方法を比較し、どのような仮定が必要で、仮定違反によってどのような問題が生じるかを整理しています。\n\n| 方法 | 役割 |\n|--------|--------|\n| Negative Control | バイアスの検出 |\n| COCA | 負の対照アウトカムを利用した補正 |\n| 一般化DID | 交絡構造の共通性を利用した補正 |\n| Double Negative Control | 複数の代理変数を利用した識別 |\n\n### 3. 技術や手法のキモはどこ？\n\nRQ → 未測定交絡が対照変数にも影響するという命題 → 介入・結果・負の対照データ → 交絡構造に関する識別仮定 → 補正推定 → 因果効果、という流れです。\n\n**算式の説明：原著Theorem 4**\n\nまず、観察された群間差を定義します。\n\n\\[\nD_Y=E[Y\\mid A=1]-E[Y\\mid A=0]\n\\]\n\n次に、負の対照アウトカムの群間差を計算します。\n\n\\[\nD_Z=E[Z\\mid A=1]-E[Z\\mid A=0]\n\\]\n\n一致性と、無介入時の主アウトカムの群間差が負の対照の群間差に等しいという仮定の下では、\n\n\\[\nATT=D_Y-D_Z\n\\]\n\nと識別できます。\n\n| 記号 | 意味 |\n|--------|--------|\n| \\(A\\) | 介入状態 |\n| \\(Y\\) | 主アウトカム |\n| \\(Z\\) | 負の対照アウトカム |\n| \\(D_Y\\) | 主アウトカムの観察群間差 |\n| \\(D_Z\\) | 負の対照の観察群間差 |\n| \\(ATT\\) | 介入を受けた人における平均処置効果 |\n| \\(E\\) | 期待値 |\n\n**交絡補正の数値例：** 同一尺度で主アウトカムの群間差が8ポイント、負の対照の群間差が3ポイントなら、仮定の下でATTは5ポイント（説明用の仮想値）。\n\n### 4. どうやって有効だと検証した？\n\n本研究は方法論レビューと理論的検討を中心としています。\n\n原著Section 3.2、Theorem 4では、加法的な交絡の等価性の下でATTが識別される条件を示しています。Figure 5では、その仮定が成立しない場合に補正推定量にもバイアスが生じることを例示しています。\n\n新たな臨床介入の効果量を報告する研究ではなく、識別条件と仮定違反の影響が主要な検証対象です。\n\n### 5. 議論はある？\n\n負の対照で統計的に有意な関係が見つからなかったとしても、未測定交絡が存在しないとは断定できません。\n\n負の対照の検出力不足や、主アウトカムとは異なる交絡構造を持っている可能性があるためです。\n\n実務では、傾向スコアによる調整後にSMDを確認するだけでなく、負の対照を用いて因果解釈の反証可能性を高めるという活用が考えられます。\n\n### 6. 次読むべき論文は？\n\n| 論文 | 学習目的 |\n|--------|--------|\n| Lipsitch et al. (2010), Negative Controls | 負の対照の基本概念 |\n| Sofer et al. (2016), On negative outcome control of unobserved confounding | DIDとの理論的接続 |\n| Miao et al. (2018), Identifying causal effects with proxy variables | 代理変数による因果識別 |\n\n**この論文から学ぶ研究の型**\n\n仮説を支持する分析と同時に、仮説が誤っていることを発見する分析を設計する。因果推論の信頼性を、反証可能性によって高める。\n",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10515451/",
+    "doi_candidate": "10.1177/09622802231181230",
+    "source_heading_count": 6,
+    "verification": "primary_source_key_sections_audited",
+    "title_ja_status": "reviewed_translation",
+    "publication_status": "approved",
+    "substantive_verification": "partially_checked_against_primary_sources",
+    "original_review": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10515451/",
+      "locator": "Sections 2, 3.1–3.3, Theorem 4 and Figure 5",
+      "scope": "記載した主要な設計、仮定・結果と数式を照合した。全文・補足資料の完全監査ではない。"
+    },
+    "original_review_checked_on": "2026-12-16",
+    "quality_review": {
+      "schema_version": 1,
+      "approved": true,
+      "reviewed_on": "2026-12-16",
+      "checks": {
+        "bibliography": true,
+        "rq_and_design": true,
+        "identification_and_limitations": true,
+        "quantitative_claims": true,
+        "equations": true,
+        "markdown_and_links": true
+      },
+      "evidence": [
+        {
+          "type": "design",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10515451/",
+          "locator": "§3.2.1/Theorem 4",
+          "claim": "一致性と加法的な交絡の等価性の下で、観察された二種類の差からATTが識別される。"
+        },
+        {
+          "type": "result",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10515451/",
+          "locator": "§3.2.2/Figure 5",
+          "claim": "加法・分位点の等価性を変えた理論例で、それぞれのDiD補正が仮定違反に感応する。"
+        }
+      ]
+    }
+  },
+  {
+    "paper_id": "digest-20261216-03",
+    "digest_category": "decision",
+    "title_candidate": "Optimal Defaults and Active Decisions",
+    "title_ja": "自動加入と任意加入の間にある、明示的な選択",
+    "source_date": "2026-12-16",
+    "source_weeks": [
+      "W51"
+    ],
+    "rq_candidate": "新入社員に年金へ加入するかどうか明示的に選んでもらうと、加入の時期や貯蓄はどう変わるか。",
+    "hypothesis_candidate": "著者の理論上の結論：意思決定の先送りが強く、望ましい選択が人によって違う場合には、積極的選択が望ましい条件がある。",
+    "method_keywords": [
+      "active decisions",
+      "default",
+      "401(k)",
+      "cohort comparison"
+    ],
+    "source_text": "Carroll, Choi, Laibson, Madrian & Metrick (2009), Quarterly Journal of Economics 124(4), 1639–1674。\n\n**Research Question：** 新入社員に年金へ加入するかどうか明示的に選んでもらうと、加入の時期や貯蓄はどう変わるか。\n**RQの面白さ：** 特定の答えに誘導することと、先送りせずに答えてもらうことを分けた。\n**中心命題：** 著者の理論上の結論：意思決定の先送りが強く、望ましい選択が人によって違う場合には、積極的選択が望ましい条件がある。\n\n### 1. どんなもの？\n\n米国企業の確定拠出年金（401(k)）への加入制度を題材に、意思決定を促す制度設計を検討した研究です。\n\n**Opt-in**\n\n希望者が加入を申し込む\n\n---\n\n何もしない場合：未加入\n\n**Opt-out**\n\n原則として自動加入する\n\n---\n\n何もしない場合：加入\n\n**Active Decision**\n\n加入するか否かを回答する\n\n---\n\n本人に明示的な選択を求める\n\n従来のデフォルト設定とは異なる第三の制度を、実証分析と理論モデルの両面から評価しています。\n\n### 2. 先行研究と比べてどこがすごい？\n\n加入率を高めるだけなら、自動加入が有力な選択肢です。\n\nしかし、個人によって望ましい貯蓄額が異なる場合、全員に同じ初期設定を与えることが最適とは限りません。\n\n本研究は、**意思決定を促すことと、特定の意思決定へ誘導することを区別した**点に特徴があります。\n\n### 3. 技術や手法のキモはどこ？\n\n| 研究工程 | 内容 |\n|--------|--------|\n| RQ | 明示的な選択を求める制度は有効か |\n| 命題 | 意思決定の先送りが未加入を生む |\n| データ | 入社日、制度、加入日、貯蓄率、残高 |\n| 研究デザイン | 制度変更前後の入社コホート比較 |\n| 分析 | 加入率・加入時期・貯蓄分布の比較 |\n| 理論モデル | 現在バイアスと選択コスト |\n| 意思決定 | どの加入制度を採用すべきか |\n\n制度変更による自然実験を活用しています。RCTではないため、制度変更と同時に生じた他の変化を区別する必要があります。\n\n### 4. どうやって有効だと検証した？\n\n1997年1～7月の入社者と、1998年1～7月の入社者を比較しています。\n\n入社3か月後の加入率差\n\n# +28pt\n\n積極的選択制度と通常加入制度の比較\n\n同程度の貯蓄率分布に到達\n\n# 3か月 vs 30か月\n\n積極的選択制度 vs 通常加入制度\n\n著者らは、明示的な選択を求める制度によって加入意思決定が早まったと報告しています。\n\n原著 §3.2 の3か月時点の貯蓄率は、早期に観測できた値などを使って構成している。貯蓄率分布と加入率は別の指標。コホート別標本数と主要推定値の信頼区間は今回の紹介では未確認です。\n\n### 5. 議論はある？\n\n制度変更時には加入方法以外にも年金制度の変更がありました。また、加入率の向上が必ずしも家計全体の厚生改善を意味するわけではありません。\n\nこの研究の重要な示唆は、選好の異質性や本人の知識水準によって、望ましい制度が異なることです。\n\n健康支援サービスに応用するなら、「参加してください」と通知するだけでなく、参加する・今回は参加しない、という意思決定自体を促す設計が考えられます。\n\n### 6. 次読むべき論文は？\n\n| 論文 | 学習目的 |\n|--------|--------|\n| Madrian & Shea (2001), The Power of Suggestion | デフォルト設定の効果 |\n| Blumenstock et al. (2018), Why Do Defaults Affect Behavior? | デフォルトが効くメカニズム |\n| O'Donoghue & Rabin (1999), Doing It Now or Later | 意思決定の先送りの理論 |\n\n**この論文から学ぶ研究の型**\n\n既存の選択肢の優劣を比較するだけでなく、両者が共有する問題を発見し、第三の制度を設計する。\n",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2798815/",
+    "doi_candidate": "10.1162/qjec.2009.124.4.1639",
+    "source_heading_count": 6,
+    "verification": "primary_source_key_sections_audited",
+    "title_ja_status": "reviewed_translation",
+    "publication_status": "approved",
+    "substantive_verification": "partially_checked_against_primary_sources",
+    "original_review": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2798815/",
+      "locator": "Sections 1–3 and 6; Tables I–III; Figures I–II",
+      "scope": "記載した主要な設計、仮定・結果と数式を照合した。全文・補足資料の完全監査ではない。"
+    },
+    "original_review_checked_on": "2026-12-16",
+    "quality_review": {
+      "schema_version": 1,
+      "approved": true,
+      "reviewed_on": "2026-12-16",
+      "checks": {
+        "bibliography": true,
+        "rq_and_design": true,
+        "identification_and_limitations": true,
+        "quantitative_claims": true,
+        "equations": true,
+        "markdown_and_links": true
+      },
+      "evidence": [
+        {
+          "type": "design",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2798815/",
+          "locator": "Sections II–III; Tables I–II",
+          "claim": "同じ会社の1997年1～7月と1998年1～7月入社者を比較。制度変更は加入方式だけではなく、サンプルも在籍条件付き。"
+        },
+        {
+          "type": "result",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2798815/",
+          "locator": "Abstract, §3.1/Figures I–II, §3.2/Table III, §6",
+          "claim": "3か月時点で積極的選択コホートの加入率は28ポイント高い。貯蓄率分布の比較は3か月対30か月。"
+        }
+      ]
+    }
+  },
+  {
+    "paper_id": "digest-20261216-04",
+    "digest_category": "decision",
+    "title_candidate": "Using implementation intentions prompts to enhance influenza vaccination rates",
+    "title_ja": "実行する日付と時刻を記す案内は行動を変えるか",
+    "source_date": "2026-12-16",
+    "source_weeks": [
+      "W51"
+    ],
+    "rq_candidate": "接種案内に予定を記入する欄を足すと、職場での実際の接種率が変わるか。",
+    "hypothesis_candidate": "著者の検証命題：実行予定を書くよう促す案内を付けることで、実際の接種が増える可能性がある。",
+    "method_keywords": [
+      "implementation intention",
+      "field experiment",
+      "random assignment",
+      "behavior"
+    ],
+    "source_text": "Milkman, Beshears, Choi, Laibson & Madrian (2011), PNAS 108(26), 10415–10420。\n\n**Research Question：** 接種案内に予定を記入する欄を足すと、職場での実際の接種率が変わるか。\n**RQの面白さ：** 情報は全員に送り、行動を具体的に計画するきっかけだけを変えた。\n**中心命題：** 著者の検証命題：実行予定を書くよう促す案内を付けることで、実際の接種が増える可能性がある。\n\n### 1. どんなもの？\n\n企業の従業員に対するインフルエンザワクチン接種の案内を使った、3群のランダム化比較試験です。\n\n**対照群**\n\n接種会場と開催日時を案内する。\n\n---\n\n**介入群①：日付計画**\n\n接種する予定の日付を記入してもらう。\n\n---\n\n**介入群②：日時計画**\n\n接種する予定の日付と時刻を記入してもらう。\n\n追加の金銭的インセンティブを設けず、計画を具体化する働きかけを検証しています。\n\n### 2. 先行研究と比べてどこがすごい？\n\n行動を促す施策には、情報提供、インセンティブ、社会的圧力など複数の要素が含まれがちです。\n\n本研究では、各群に共通の接種情報を提供したうえで、計画を記入する働きかけを追加しています。また、自己申告ではなく実際の接種記録を評価しています。\n\n### 3. 技術や手法のキモはどこ？\n\n| 研究工程 | 内容 |\n|--------|--------|\n| RQ | 計画の具体化は行動を促すか |\n| 命題 | 意図と行動のギャップを縮小する |\n| 必要なデータ | 割付、従業員属性、接種記録 |\n| 識別 | 無作為化と施設条件への配慮 |\n| 分析 | 割付群別の接種率比較・回帰調整 |\n| 結果 | 実際の接種率の差 |\n\n特に重要なのは、実際に計画を書いた人と書かなかった人の比較ではなく、計画の記入を促す案内に割り付けられた人と対照群の比較を行うことです。\n\n### 4. どうやって有効だと検証した？\n\n対象者は3,272人です。原著Table 1・2から群別人数と主要な効果量を確認しました。\n\n**職場でのワクチン接種率（Table 2、未調整）**\n\n| 群 | 人数 | 接種率 |\n|---|---:|---:|\n| 対照 | 1,268 | 33.1% |\n| 日付 | 734 | 35.6% |\n| 日時 | 1,270 | 37.1% |\n\n**回帰調整後の介入効果と95%信頼区間**\n\n| 比較 | 調整後効果 | 95%CI | p値 |\n|--------|--------|--------|--------|\n| 日付 vs 対照 | +1.5pt | −3.0～6.1 | .51 |\n| 日時 vs 対照 | +4.2pt | 0.5～7.8 | .03 |\n\n日時計画群では対照群に対する統計的に有意な改善が確認されました。ただし、日時計画群と日付計画群の直接比較で有意差があるとまでは、上記の結果から結論づけられません。\n\n### 5. 議論はある？\n\n日付計画群には接種会場の開催日が複数ある従業員のみが割り付けられるという設計上の違いがあります。\n\nまた、職場での接種率上昇には、他の会場で予定していた接種からの置き換えが含まれる可能性があります。\n\n実務への応用としては、健康診断の受診促進、運動習慣の形成、健康ミッションへの参加などが考えられます。\n\n**施策設計への応用イメージ**\n\n従来型の案内\n\n健康診断を受けましょう。\n\n実行意図を促す案内\n\n健康診断を受ける予定日を決めてみませんか？\n\n予定日：＿＿月＿＿日\n\n予定時刻：＿＿時＿＿分\n\n原著の介入を健康診断施策へ応用した仮説例。効果は別途検証する必要がある。\n\n### 6. 次読むべき論文は？\n\n| 論文 | 学習目的 |\n|--------|--------|\n| Gollwitzer (1999), Implementation Intentions | 実行意図の心理学的理論 |\n| Gollwitzer & Sheeran (2006), Implementation Intentions and Goal Achievement | 実行意図のメタ分析 |\n| Milkman et al. (2021), A megastudy of text-based nudges | 大規模な行動介入の比較 |\n\n**この論文から学ぶ研究の型**\n\n行動しない原因を、知識不足・意欲不足・実行計画不足に分解する。そのうえで、特定の障壁だけを変化させる介入を設計する。\n",
+    "source_url": "https://www.pnas.org/doi/10.1073/pnas.1103170108",
+    "doi_candidate": "10.1073/pnas.1103170108",
+    "source_heading_count": 6,
+    "verification": "primary_source_key_sections_audited",
+    "title_ja_status": "reviewed_translation",
+    "publication_status": "approved",
+    "substantive_verification": "partially_checked_against_primary_sources",
+    "original_review": {
+      "source_url": "https://www.pnas.org/doi/10.1073/pnas.1103170108",
+      "locator": "Figure 1, Results, Methods and Tables 1–2; Supplementary Tables S1–S3 not exhaustively audited",
+      "scope": "記載した主要な設計、仮定・結果と数式を照合した。全文・補足資料の完全監査ではない。"
+    },
+    "original_review_checked_on": "2026-12-16",
+    "quality_review": {
+      "schema_version": 1,
+      "approved": true,
+      "reviewed_on": "2026-12-16",
+      "checks": {
+        "bibliography": true,
+        "rq_and_design": true,
+        "identification_and_limitations": true,
+        "quantitative_claims": true,
+        "equations": true,
+        "markdown_and_links": true
+      },
+      "evidence": [
+        {
+          "type": "design",
+          "source_url": "https://www.pnas.org/doi/10.1073/pnas.1103170108",
+          "locator": "Figure 1, Methods and Table 1",
+          "claim": "全3,272人。対照1,268、日付734、日時1,270。日付のみの条件は複数日開催の拠点で割付。"
+        },
+        {
+          "type": "result",
+          "source_url": "https://www.pnas.org/doi/10.1073/pnas.1103170108",
+          "locator": "Results, Table 2, full-sample workplace vaccination",
+          "claim": "調整済み対対照差は日付 +1.5ポイント（95%CI −3.0～6.1）、日時 +4.2ポイント（0.5～7.8）。"
+        }
+      ]
+    }
+  }
+]
