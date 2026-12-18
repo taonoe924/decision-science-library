@@ -1,0 +1,234 @@
+[
+  {
+    "paper_id": "digest-20261218-01",
+    "digest_category": "causal",
+    "title_candidate": "Balancing Covariates via Propensity Score Weighting",
+    "title_ja": "傾向スコアによる重み付けで、比較する集団を定める",
+    "source_date": "2026-12-18",
+    "source_weeks": [
+      "W51"
+    ],
+    "rq_candidate": "観察研究で、処置群と対照群の双方に現れやすい人に着目すると、どんな効果を推定できるか。",
+    "hypothesis_candidate": "オーバーラップ重みは比較可能な集団を対象にし、等分散の下で、論文が比較する重み付き推定量の漸近的な条件付き分散を最小化する。",
+    "method_keywords": [
+      "overlap weighting",
+      "propensity score",
+      "ATO"
+    ],
+    "source_text": "**Balancing Covariates via Propensity Score Weighting**\n\nLi, Morgan & Zaslavsky (2018), Journal of the American Statistical Association, 113(521), 390–400.\n\n**Research Question：** 観察研究において、介入群と対照群の比較可能性を高めながら、安定した因果効果の推定を行うには、どのような重み付けが望ましいか。\n\n**RQの面白さ：** 推定手法の改善だけでなく、そもそも誰に対する因果効果を推定することが望ましいのか、という推定対象の設計に踏み込んでいる点。\n\n**中心命題：** Overlap Weighting（OW）は一定の条件下で重み付き平均処置効果の漸近分散を最小化し、共変量バランスを改善する。著者の方法論的命題である。\n\n### 1. どんなもの？\n\n傾向スコアを用いた重み付けには、IPWなど複数の方法があります。本研究はそれらを統一的に整理し、介入群と対照群の双方に所属する可能性がある対象者を重視するOverlap Weightingを提案しています。\n\n### 2. 先行研究と比べてどこがすごい？\n\n通常のIPWでは、介入を受ける確率が極端に低いにもかかわらず介入を受けた対象者などに、大きな重みが付与されます。\n\nOWでは、比較可能性が低い対象者の重みを抑えます。\n\n### 3. 技術や手法のキモはどこ？\n\n| 研究工程 | 内容 |\n|--------|--------|\n| RQ | 比較可能性と推定精度を改善できるか |\n| 命題 | 重み付け対象集団を変更することで改善できる |\n| 必要なデータ | 介入状態、共変量、アウトカム |\n| 識別 | 条件付き交換可能性、一致性、positivity |\n| 分析 | 傾向スコア推定と重み付き平均 |\n| 結果 | 重なりのある集団の平均処置効果 |\n\n**算式の説明**\n\nStep 1：通常の平均処置効果を定義する。\n\n\\[\nATE=E[Y(1)-Y(0)]\n\\]\n\nStep 2：対象者ごとの重み付け関数を導入する。\n\n\\[\n\\tau_h=\n\\frac{E[h(X)\\{Y(1)-Y(0)\\}]}\n{E[h(X)]}\n\\]\n\nStep 3：OWでは次の関数を採用する。\n\n\\[\nh(X)=e(X)\\{1-e(X)\\}\n\\]\n\n\\[\nw_1(X)=1-e(X)\n\\]\n\n\\[\nw_0(X)=e(X)\n\\]\n\nStep 4：各群の重み付き平均の差を推定する。\n\n\\[\n\\widehat{\\tau}_{OW}\n=\n\\frac{\\sum_i A_i(1-\\hat e_i)Y_i}\n{\\sum_i A_i(1-\\hat e_i)}\n-\n\\frac{\\sum_i(1-A_i)\\hat e_iY_i}\n{\\sum_i(1-A_i)\\hat e_i}\n\\]\n\n| 記号 | 意味 |\n|--------|--------|\n| \\(Y(1),Y(0)\\) | 介入あり・なしの潜在アウトカム |\n| \\(Y_i\\) | 対象者iの観測アウトカム |\n| \\(A_i\\) | 対象者iの介入状態（0または1） |\n| \\(X\\) | 介入前共変量 |\n| \\(e(X)\\) | 傾向スコア |\n| \\(\\hat e_i\\) | 対象者iの推定傾向スコア |\n| \\(h(X)\\) | 推定対象集団を定義する関数 |\n| \\(w_1,w_0\\) | 介入群・対照群の重み |\n| \\(\\tau_h\\) | 重み付き平均処置効果 |\n| \\(E\\) | 期待値 |\n\n以上は提案手法を理解するために整理した算式です。\n\n**重み付けの違い（説明用）**：傾向スコアが0.10の場合、処置群・対照群のIPWはそれぞれ10と約1.11、OWは0.90と0.10です。両群の重み付き平均は群内の重みの合計で割ります。\n\n### 4. どうやって有効だと検証した？\n\n著者らは、重み付き推定量の漸近的性質を理論的に導出し、OWの分散最小化特性と共変量平均の厳密なバランス特性を示しています。また、2つの応用分析を通じて既存手法と比較しています。\n\n厳密なバランス特性は、ロジスティック回帰による傾向スコア推定など、所定の条件に依存します。\n\n原著の定理2・系1では、条件付き等分散の下で、このクラスの推定量の漸近的な条件付き分散をOWが最小化します。定理3の厳密な平均バランスは、切片を含むロジスティック回帰を最尤法で当てはめたとき、モデルに入れた共変量について成り立ちます。\n\n右心カテーテル検査の観察研究（§5.2、5,735人、検査あり2,184人）では、OWで推定した30日生存割合の差は −6.54ポイント（ブートストラップ標準誤差1.32、表3）。これは無作為化比較ではありません。\n\n### 5. 議論はある？\n\n最大の注意点は、**ATEとATO（Average Treatment Effect in the Overlap Population）は異なる推定対象である**ことです。\n\n健康支援サービスの利用効果を評価する場合、OWによって利用者と非利用者の比較可能性を高められる可能性があります。しかし、その結果を全契約者へそのまま一般化することはできません。\n\n未測定交絡についても、OWだけでは解決できません。\n\n### 6. 次読むべき論文は？\n\n| 論文 | 学習目的 |\n|--------|--------|\n| Li & Li (2019), Propensity Score Weighting for Causal Inference with Multiple Treatments | 多値介入への拡張 |\n| Crump et al. (2009), Dealing with Limited Overlap in Estimation of Average Treatment Effects | Overlap不足への対応 |\n\n**この論文から学ぶ研究の型：** 推定精度の改善を手法選択だけで考えず、推定対象集団の再定義から検討する。\n",
+    "source_url": "https://www2.stat.duke.edu/~fl35/papers/psweight_final.pdf",
+    "doi_candidate": "10.1080/01621459.2016.1260466",
+    "source_heading_count": 6,
+    "verification": "primary_source_key_sections_audited",
+    "title_ja_status": "reviewed_translation",
+    "publication_status": "approved",
+    "substantive_verification": "partially_checked_against_primary_sources",
+    "original_review": {
+      "source_url": "https://www2.stat.duke.edu/~fl35/papers/psweight_final.pdf",
+      "locator": "定理2・系1、§4.2 定理3、§5.2 図2・表3",
+      "scope": "記載した設計・主要結果・解釈の条件を原著の対応箇所と照合。全文や補足の完全監査ではない。"
+    },
+    "original_review_checked_on": "2026-12-18",
+    "quality_review": {
+      "schema_version": 1,
+      "approved": true,
+      "reviewed_on": "2026-12-18",
+      "checks": {
+        "bibliography": true,
+        "rq_and_design": true,
+        "identification_and_limitations": true,
+        "quantitative_claims": true,
+        "equations": true,
+        "markdown_and_links": true
+      },
+      "evidence": [
+        {
+          "type": "design",
+          "source_url": "https://www2.stat.duke.edu/~fl35/papers/psweight_final.pdf",
+          "locator": "定理2・系1、§4.2 定理3",
+          "claim": "等分散下の分散最小化と、最尤ロジスティックモデルに含めた共変量平均の厳密一致は別の結果。"
+        },
+        {
+          "type": "result",
+          "source_url": "https://www2.stat.duke.edu/~fl35/papers/psweight_final.pdf",
+          "locator": "§5.2 図2・表3",
+          "claim": "右心カテーテル検査の観察比較は5,735人。30日生存割合のオーバーラップ加重差は −6.54ポイント（SE 1.32ポイント）。"
+        }
+      ]
+    }
+  },
+  {
+    "paper_id": "digest-20261218-02",
+    "digest_category": "causal",
+    "title_candidate": "Sensitivity Analysis in Observational Research: Introducing the E-Value",
+    "title_ja": "未測定交絡で関連を説明するには、どの程度の強さが必要か",
+    "source_date": "2026-12-18",
+    "source_weeks": [
+      "W51"
+    ],
+    "rq_candidate": "観察された関連を交絡だけで説明するには、未測定要因と処置・結果がどれほど強く関連している必要があるか。",
+    "hypothesis_candidate": "調整済みリスク比から、未測定交絡が関連を帰無値まで動かし得る強さの目安を計算できる。",
+    "method_keywords": [
+      "E-value",
+      "sensitivity analysis",
+      "unmeasured confounding"
+    ],
+    "source_text": "**Sensitivity Analysis in Observational Research: Introducing the E-Value**\n\nVanderWeele & Ding (2017), Annals of Internal Medicine, 167(4), 268–274.\n\n**Research Question：** 観察研究で得られた効果推定値を説明し尽くすためには、どの程度強い未測定交絡が必要か。\n\n**RQの面白さ：** 未測定交絡が存在するか否かという二値的な議論から、どの程度の交絡があれば結論が変わるのかという定量的な議論へ転換している点。\n\n**中心命題：** リスク比を用いて、観察された関連を説明し尽くすために必要な未測定交絡の強さを評価できる。著者の方法論的命題である。\n\n### 1. どんなもの？\n\nE-valueは、観察研究で得られた結果が未測定交絡に対してどの程度頑健であるかを評価する感度分析指標です。\n\n傾向スコアマッチングなどで観測された共変量を調整しても、観測できない健康意識や生活習慣などの影響は残る可能性があります。\n\nE-valueは、その残存交絡について定量的に議論するための方法です。\n\n### 2. 先行研究と比べてどこがすごい？\n\n| 評価方法 | 確認できること |\n|--------|--------|\n| SMD | 観測された共変量のバランス |\n| 95%CI | 標本変動による推定の不確実性 |\n| E-value | 未測定交絡によって結果が覆る可能性 |\n\nそれぞれ異なる問題を評価するため、相互に代替するものではありません。\n\n### 3. 技術や手法のキモはどこ？\n\nRQ → 未測定交絡による説明可能性 → 調整済みリスク比 → 交絡バイアスの上限評価 → E-value → 結果の頑健性評価、という構造です。\n\n**算式の説明**\n\n観察された調整済みリスク比を次のように定義します。\n\n\\[\nRR_{\\mathrm{obs}}\n=\n\\frac{p_1}{p_0}\n\\]\n\n\\(RR_{\\mathrm{obs}}\\geq1\\) の場合、E-valueは次式で計算できます。\n\n\\[\nE_v=RR_{\\mathrm{obs}}\n+\\sqrt{RR_{\\mathrm{obs}}(RR_{\\mathrm{obs}}-1)}\n\\]\n\n| 記号 | 意味 |\n|--------|--------|\n| \\(p_1\\) | 介入群の調整済みイベント発生リスク |\n| \\(p_0\\) | 対照群の調整済みイベント発生リスク |\n| \\(RR_{\\mathrm{obs}}\\) | 観察された調整済みリスク比 |\n| \\(E_v\\) | E-value |\n\nリスク比が1未満の場合は逆数を利用します。信頼区間についても、帰無値1に最も近い限界値を使って評価できます。信頼区間が1を含む場合、その信頼区間に対するE-valueは1です。\n\n**仮想例：** 調整済みリスク比が2.0の場合、点推定値のE-valueは 2＋√2≒3.41。処置と交絡要因、結果と交絡要因の関連が同程度と仮定した場合の強さの目安です。\n\n### 4. どうやって有効だと検証した？\n\n本研究は、新たな介入実験ではなく、交絡バイアスに関する理論を実務で利用できる指標に変換する方法論研究です。\n\n著者らは、点推定値と信頼区間の双方に対するE-valueの報告を提案しています。\n\n原著の呼吸器疾患死亡の例では、観察されたリスク比は3.9、95%信頼区間の帰無値に近い端は1.8。Fig. 2に示された点推定値のE-valueは7.26、信頼区間のE-valueは約3.0です。これは既存の観察研究の再解釈で、新たな実験結果ではありません。\n\n### 5. 議論はある？\n\nE-valueが大きいことは、因果関係が証明されたことを意味しません。また、E-valueが小さいことも、実際に交絡が存在する証拠ではありません。\n\n実務上は、想定される未測定交絡因子の強さを、既知の共変量や先行研究と比較して評価することが重要です。\n\n### 6. 次読むべき論文は？\n\n| 論文 | 学習目的 |\n|--------|--------|\n| Ding & VanderWeele (2016), Sensitivity Analysis Without Assumptions | 交絡バイアスの上限評価 |\n| VanderWeele, Ding & Mathur (2019), Technical Considerations in the Use of the E-Value | E-valueの解釈と適用条件 |\n\n**この論文から学ぶ研究の型：** 識別仮定の成立を断定するのではなく、その仮定がどの程度崩れると意思決定が変わるかを評価する。\n",
+    "source_url": "https://hrr.w.uib.no/files/2019/01/VanderWeeleDing_2017_e_-value.pdf",
+    "doi_candidate": "10.7326/M16-2607",
+    "source_heading_count": 6,
+    "verification": "primary_source_key_sections_audited",
+    "title_ja_status": "reviewed_translation",
+    "publication_status": "approved",
+    "substantive_verification": "partially_checked_against_primary_sources",
+    "original_review": {
+      "source_url": "https://hrr.w.uib.no/files/2019/01/VanderWeeleDing_2017_e_-value.pdf",
+      "locator": "Fig. 1、Fig. 2、Table 1、pp. 270–271",
+      "scope": "記載した設計・主要結果・解釈の条件を原著の対応箇所と照合。全文や補足の完全監査ではない。"
+    },
+    "original_review_checked_on": "2026-12-18",
+    "quality_review": {
+      "schema_version": 1,
+      "approved": true,
+      "reviewed_on": "2026-12-18",
+      "checks": {
+        "bibliography": true,
+        "rq_and_design": true,
+        "identification_and_limitations": true,
+        "quantitative_claims": true,
+        "equations": true,
+        "markdown_and_links": true
+      },
+      "evidence": [
+        {
+          "type": "design",
+          "source_url": "https://hrr.w.uib.no/files/2019/01/VanderWeeleDing_2017_e_-value.pdf",
+          "locator": "Fig. 1・Table 1",
+          "claim": "観測した共変量で調整後、処置・結果との関連をリスク比で表す。保護的な関連は逆数を使い、CIが帰無値を含むなら1。"
+        },
+        {
+          "type": "result",
+          "source_url": "https://hrr.w.uib.no/files/2019/01/VanderWeeleDing_2017_e_-value.pdf",
+          "locator": "Fig. 2・pp. 270–271",
+          "claim": "リスク比3.9と帰無値に近い端1.8に対し、原著報告のE-valueは7.26および3.0。"
+        }
+      ]
+    }
+  },
+  {
+    "paper_id": "digest-20261218-03",
+    "digest_category": "decision",
+    "title_candidate": "Prediction Policy Problems",
+    "title_ja": "意思決定に必要なのは予測か、因果効果か",
+    "source_date": "2026-12-18",
+    "source_weeks": [
+      "W51"
+    ],
+    "rq_candidate": "意思決定の質を上げるのに、因果効果の推定より、結果の予測が役立つのはどんなときか。",
+    "hypothesis_candidate": "意思決定に必要な未知量が予測であり、関連する因果効果を別途推定する必要がない場面がある。",
+    "method_keywords": [
+      "prediction policy problems",
+      "LASSO",
+      "decision analysis"
+    ],
+    "source_text": "**Prediction Policy Problems**\n\nKleinberg, Ludwig, Mullainathan & Obermeyer (2015), American Economic Review, 105(5), 491–495.\n\n**Research Question：** 政策や経営上の意思決定において、因果効果の推定よりも、アウトカムの予測精度の改善が重要となる問題はどのようなものか。\n\n**RQの面白さ：** 意思決定のためのデータ分析をすべて因果推論の問題として扱うのではなく、意思決定の構造から必要な分析手法を逆算する点。\n\n**中心命題（解釈）：** 意思決定によって得られる価値が未知のアウトカムの予測に依存する場合、予測精度の改善が意思決定品質の向上につながり得る。著者が正式な仮説として提示しているものではなく、論文の主張を整理した命題である。\n\n### 1. どんなもの？\n\n政策上の意思決定には、因果効果を知る必要がある問題と、将来の状態を正確に予測することが重要な問題があります。\n\n本研究は後者をPrediction Policy Problemsと呼び、機械学習の活用可能性を論じています。\n\n### 2. 先行研究と比べてどこがすごい？\n\n分析手法を先に決めるのではなく、意思決定に必要な情報が何であるかを明確にしています。\n\n| 意思決定 | 必要な情報 | 分析の中心 |\n|--------|--------|--------|\n| 健康支援サービスを提供すべきか | 提供による健康改善効果 | 因果推論 |\n| 将来の保険金支払額を見積もる | 将来の支払額 | 予測 |\n| 誰に解約防止施策を実施するか | 施策による解約確率の変化 | CATE・Policy Learning |\n| 問い合わせ対応の人員を配置する | 将来の問い合わせ件数 | 予測・最適化 |\n\n### 3. 技術や手法のキモはどこ？\n\n論文の問題意識を意思決定モデルとして簡略化すると、次のように整理できます。\n\n\\[\na^*(x)=\n\\arg\\max_{a\\in\\mathcal A}\nE[U(a,Y(a))\\mid X=x]\n\\]\n\nここで、\\(a\\) は選択する行動、\\(\\mathcal A\\) は選択可能な行動集合、\\(X\\) は属性情報、\\(Y(a)\\) は行動aにおける潜在結果、\\(U\\) は効用、\\(a^*(x)\\) は期待効用を最大化する行動です。\n\nこの式は原著の式をそのまま引用したものではなく、予測と因果推論の関係を説明するための一般的な意思決定モデルです。\n\n行動によるアウトカムの変化が意思決定を左右し、その変化が分かっていないなら、因果効果の情報が必要になります。一方、予測対象が行動によって変化しない問題などでは、予測と意思決定の最適化を中心に考えられます。\n\n### 4. どうやって有効だと検証した？\n\n著者らは医療政策の事例を用いて、予測精度の改善が社会的価値を生み出し得ることを論じています。\n\n2010年のMedicareデータで、人工股関節・膝関節置換術を受けた98,090人を、訓練用65,395人と評価用32,695人に分け、手術後1〜12か月の死亡をL1正則化ロジスティック回帰で予測しました。表1では予測リスク上位10%の実測死亡率は24.2%（標準誤差2.4ポイント）でした。上位の患者の手術を見直す価値を検討した試算であり、手術の追加・延期を実際に割り付けた結果ではありません。\n\n### 5. 議論はある？\n\n予測精度が高くても、その予測を使った意思決定が最適になるとは限りません。\n\n例えば、解約確率が高い契約者を特定できても、解約防止施策によって解約確率が下がる契約者を特定できたことにはなりません。\n\n**解約防止施策の仮想例**\n\n説明用の数値であり、原著の結果ではない。\n\n| 対象者 | 施策なし | 施策あり | 改善幅 |\n|--------|--------|--------|--------|\n| Aさん | 80% | 75% | 5pt |\n| Bさん | 40% | 10% | 30pt |\n\n解約予測モデルではAさんが優先される一方、施策効果を最大化するならBさんが優先される。施策費用と解約防止の価値が同じ場合を想定。\n\n### 6. 次読むべき論文は？\n\n| 論文 | 学習目的 |\n|--------|--------|\n| [Kleinberg et al. (2018), Human Decisions and Machine Predictions](https://taonoe924.github.io/decision-science-library/#/paper/paper-63007291f5) | 予測を意思決定へ接続する実証研究 |\n| Athey & Wager (2021), Policy Learning With Observational Data | 因果効果を利用した施策対象者の選択 |\n\n**この論文から学ぶ研究の型：** 分析手法から研究を始めず、意思決定に必要な情報を定義してから分析問題を設定する。\n",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4869349/",
+    "doi_candidate": "10.1257/aer.p20151023",
+    "source_heading_count": 6,
+    "verification": "primary_source_key_sections_audited",
+    "title_ja_status": "reviewed_translation",
+    "publication_status": "approved",
+    "substantive_verification": "partially_checked_against_primary_sources",
+    "original_review": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4869349/",
+      "locator": "§I–III と Table 1（試算条件）",
+      "scope": "記載した設計・主要結果・解釈の条件を原著の対応箇所と照合。全文や補足の完全監査ではない。"
+    },
+    "original_review_checked_on": "2026-12-18",
+    "quality_review": {
+      "schema_version": 1,
+      "approved": true,
+      "reviewed_on": "2026-12-18",
+      "checks": {
+        "bibliography": true,
+        "rq_and_design": true,
+        "identification_and_limitations": true,
+        "quantitative_claims": true,
+        "equations": true,
+        "markdown_and_links": true
+      },
+      "evidence": [
+        {
+          "type": "design",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4869349/",
+          "locator": "§I–III",
+          "claim": "予測問題の区別と、関節置換術を例にしたL1正則化付きロジスティック回帰。"
+        },
+        {
+          "type": "result",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4869349/",
+          "locator": "§III、Table 1",
+          "claim": "手術請求のあった受給者98,090人（訓練65,395、評価32,695）。上位10%の置き換えは政策シミュレーションで、実装後の因果効果ではない。"
+        }
+      ]
+    }
+  },
+  {
+    "paper_id": "digest-20261218-04",
+    "digest_category": "decision",
+    "title_candidate": "Algorithmic Risk Assessment in the Hands of Humans",
+    "title_ja": "予測を見せると人の判断は変わるか：刑の判断支援の実証",
+    "source_date": "2026-12-18",
+    "source_weeks": [
+      "W51"
+    ],
+    "rq_candidate": "機械の予測を判断材料として追加し、最後は人が決めるとき、実際の判断と結果はどう変わるか。",
+    "hypothesis_candidate": "裁量を残して予測を見せる効果と、推奨に従うと仮定したシミュレーション結果は一致しないことがある。",
+    "method_keywords": [
+      "human–algorithm interaction",
+      "regression discontinuity",
+      "difference-in-differences"
+    ],
+    "source_text": "Megan T. Stevenson & Jennifer L. Doleac (2024), American Economic Journal: Economic Policy 16(4), 382–414.\n\n**Research Question：** 機械の予測を判断材料として追加し、最後は人が決めるとき、実際の判断と結果はどう変わるか。\n\n**RQの面白さ：** 予測精度の比較だけでは分からない、人が予測を使った後の判断を実際の制度変更から評価します。\n\n**中心命題（解説者による整理）：** 裁量を残して予測を見せる効果と、推奨に従うと仮定したシミュレーション結果は一致しないことがある。\n\n### 1. どんなもの？\n\n米国バージニア州が非暴力犯罪の量刑に再犯リスク評価を導入した事例です。裁判官は推奨に従うことも、別の判断をすることもできました。\n\n### 2. 先行研究と比べてどこがすごい？\n\nアルゴリズム対人間の性能競争ではなく、人間がアルゴリズムを使うと何が起きるかを問います。推奨の完全遵守を仮定したシミュレーションと、導入後の人の判断を分けて比べます。\n\n### 3. 技術や手法のキモはどこ？\n\n低リスクとして扱うスコア閾値の前後を回帰不連続デザインで比較します。さらに、リスク評価の適格例と非適格例を制度導入の前後で比べる差の差法を用います。前者は閾値近傍の分類の効果、後者は制度導入の効果を問う別の比較です。\n\n### 4. どうやって有効だと検証した？\n\n表2B列2で、閾値を上回った直近の例は収監確率が6.0ポイント高いと推定されました（SE 3.1ポイント、対象9,404件）。表4列1と列3では、適格・非適格の導入前後比較で、収監確率はシミュレーションで −7.3ポイント（SE 0.8）、現実の判断を用いた調整後推定では +1.0ポイント（SE 0.8）でした（各64,675件）。後者は減少を示さず、点推定値だけから増加を断定することもできません。\n\n### 5. 議論はある？\n\n閾値比較の因果解釈は閾値以外の要因がそこで不連続に変わらないことを、差の差法の因果解釈は、導入がなければ両群のアウトカムが並行に推移することを要します。結果はこの制度の評価であり、他の状況で判断支援が有効かを決めるものではありません。\n\n### 6. 次読むべき論文は？\n\nKleinberg et al.（2018）と対にすると、予測に基づく決定ルールのシミュレーションと、人に情報を足す介入の評価が、異なる問いであることが分かります。\n\n**この論文から学ぶ研究の型：** 推奨どおりに行動した場合のシミュレーションと、判断支援を現場に導入した結果を別々に測る。\n",
+    "source_url": "https://jenniferdoleac.com/wp-content/uploads/2026/08/StevensonDoleac2024.pdf",
+    "doi_candidate": "10.1257/pol.20220620",
+    "source_heading_count": 6,
+    "verification": "primary_source_key_sections_audited",
+    "title_ja_status": "reviewed_translation",
+    "publication_status": "approved",
+    "substantive_verification": "partially_checked_against_primary_sources",
+    "original_review": {
+      "source_url": "https://jenniferdoleac.com/wp-content/uploads/2026/08/StevensonDoleac2024.pdf",
+      "locator": "§II A, Eq. (1), Table 2; §III A, Eq. (3), Table 4 and Figure 5",
+      "scope": "記載した設計・主要結果・解釈の条件を原著の対応箇所と照合。全文や補足の完全監査ではない。"
+    },
+    "original_review_checked_on": "2026-12-18",
+    "quality_review": {
+      "schema_version": 1,
+      "approved": true,
+      "reviewed_on": "2026-12-18",
+      "checks": {
+        "bibliography": true,
+        "rq_and_design": true,
+        "identification_and_limitations": true,
+        "quantitative_claims": true,
+        "equations": true,
+        "markdown_and_links": true
+      },
+      "evidence": [
+        {
+          "type": "design",
+          "source_url": "https://jenniferdoleac.com/wp-content/uploads/2026/08/StevensonDoleac2024.pdf",
+          "locator": "§II A・式(1)、§III A・式(3)",
+          "claim": "閾値近傍と導入前後・適格群間の比較は異なる推定対象。差の差の因果解釈には反実仮想の平行トレンドが必要。"
+        },
+        {
+          "type": "result",
+          "source_url": "https://jenniferdoleac.com/wp-content/uploads/2026/08/StevensonDoleac2024.pdf",
+          "locator": "Table 2B col. 2; Table 4 cols. 1/3",
+          "claim": "収監確率の閾値差は推定 +6.0ポイント。導入の差の差はシミュレーション −7.3ポイント、実際 +1.0ポイント（各SE 0.8）。"
+        }
+      ]
+    }
+  }
+]
