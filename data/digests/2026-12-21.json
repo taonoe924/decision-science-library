@@ -1,0 +1,234 @@
+[
+  {
+    "paper_id": "digest-20261221-01",
+    "digest_category": "causal",
+    "title_candidate": "Policy Learning under Biased Sample Selection",
+    "title_ja": "実験参加者と展開先が違うとき、誰に介入するか",
+    "source_date": "2026-12-21",
+    "source_weeks": [
+      "W52"
+    ],
+    "rq_candidate": "RCT参加者と展開先で反応しやすい人の割合が違うとき、どの介入方針なら不利な条件でも成果を保てるか。",
+    "hypothesis_candidate": "標本選択の強さを制約し、対象集団の複数の候補分布を想定して方針を選ぶ。最悪時の成果水準と現行方針からの改善幅は別の目的になる。",
+    "method_keywords": [
+      "policy learning",
+      "sample selection",
+      "external validity"
+    ],
+    "source_text": "**Policy Learning under Biased Sample Selection**\n\nLei, Sahoo & Wager (2023), arXiv:2304.11735.\n\n**Research Question：** RCT参加者と展開先で反応しやすい人の割合が違うとき、どの介入方針なら不利な条件でも成果を保てるか。\n\n**RQの面白さ：** 集団が違うときは、まず守りたい基準を決め、その基準を割る条件を点検する。\n\n**中心命題（原著の問い・方法の整理）：** 標本選択の強さを制約し、対象集団の複数の候補分布を想定して方針を選ぶ。最悪時の成果水準と現行方針からの改善幅は別の目的になる。\n\n### 1. どんなもの？\n\n健康アプリの利用者で行ったRCTから全契約者向けの案内ルールを考える場面を想像してください。実験内の無作為化で参加者内の因果比較はできても、参加していない人の潜在的な反応までは保証されません。本研究は、RCTの処置・結果・属性と、展開先の属性分布を使い、残る不確実性を明示して方針を選びます。\n\n### 2. 先行研究と比べてどこがすごい？\n\n参加者内で平均成果を最大化するだけでなく、データと仮定に矛盾しない複数の展開先を考えます。その上で「最悪でも得られる成果水準」と「現行施策に比べ最悪でも得られる改善」を分けます。既存施策を置き換える判断では、この違いが重要です。\n\n### 3. 技術や手法のキモはどこ？\n\n選択指標を \\(S\\)（参加なら1）、観測属性を \\(X\\)、介入なし・ありの潜在結果を \\(Y(0),Y(1)\\) とします。原著の式(2)は、展開先と参加を含む同時分布の下で、同じ属性でも潜在結果によって参加確率が変わる度合いを制約します。\n\n\\[\n\\Gamma^{-1}\\le\n\\frac{\\Pr(S=1\\mid X=x,Y(0)=y_0,Y(1)=y_1)}\n{\\Pr(S=1\\mid X=x)}\n\\le\\Gamma .\n\\]\n\nこれは参加**確率の比**です。介入を受ける傾向スコアや参加オッズの比ではありません。例えば属性だけで見た参加確率が0.50で、\\(\\Gamma=1.2\\) なら、同じ属性の潜在結果ごとの参加確率を約0.417〜0.600に制約します（説明用の仮定）。\n\n| 方針の評価軸 | 想定した分布ごとに比べるもの |\n|---|---|\n| Max–min | 選んだ方針の成果水準 |\n| Max–min gain | 選んだ方針の成果と基準方針の成果の差 |\n \n最悪ケースは目的ごとに探します。改善幅では、同じ候補分布の上で新旧の方針を比較します。\n\n### 4. どうやって有効だと検証した？\n\n投票データを使う半合成実験（§5.4、Table 1）では、過去に投票した人の割合を学習・検証の67%から評価時の18%にずらします。Γ=1.2のとき、Max–minは全員に介入、常に介入しない方針を基準にしたMax–min gainは25%、標本選択に頑健でない方針は66%に介入しました。これは介入割合であり、成果の改善率ではありません。\n\n### 5. 議論はある？\n\n根拠なく大きなΓを選べば現場の判断が良くなるわけではありません。どの程度の選択があり得るか、基準方針を何にするかは別途判断が必要です。投票例の二値アウトカムは論文の理論で置いた絶対連続性の条件外であり、例から定理の一般的な成立を主張できません。\n\n### 6. 次読むべき論文は？\n\n[Dahabreh et al.（2019）](https://doi.org/10.1111/biom.13009)と合わせると、展開先の平均効果を推定することと、不確実性を考慮して個別の方針を選ぶことの違いが見えます。\n\n**この論文から学ぶ研究の型：** 集団が違うときは、まず守りたい基準を決め、その基準を割る条件を点検する。",
+    "source_url": "https://arxiv.org/html/2304.11735",
+    "doi_candidate": "10.48550/arXiv.2304.11735",
+    "source_heading_count": 6,
+    "verification": "primary_source_key_sections_audited",
+    "title_ja_status": "reviewed_translation",
+    "publication_status": "approved",
+    "substantive_verification": "partially_checked_against_primary_sources",
+    "original_review": {
+      "source_url": "https://arxiv.org/html/2304.11735",
+      "locator": "Definition 1・式(2)–(5)、§5.4・Table 1",
+      "scope": "本文の設計・仮定・記載した式と主要結果の対応箇所を照合。全文・付録全体の確認ではない。"
+    },
+    "original_review_checked_on": "2026-12-21",
+    "quality_review": {
+      "schema_version": 1,
+      "approved": true,
+      "reviewed_on": "2026-12-21",
+      "checks": {
+        "bibliography": true,
+        "rq_and_design": true,
+        "identification_and_limitations": true,
+        "quantitative_claims": true,
+        "equations": true,
+        "markdown_and_links": true
+      },
+      "evidence": [
+        {
+          "type": "design",
+          "source_url": "https://arxiv.org/html/2304.11735",
+          "locator": "Definition 1・式(2)–(5)",
+          "claim": "同一属性内の標本選択確率の比を制約し、成果水準または基準方針からの改善を最悪分布で評価。"
+        },
+        {
+          "type": "result",
+          "source_url": "https://arxiv.org/html/2304.11735",
+          "locator": "§5.4・Table 1",
+          "claim": "投票の半合成例でΓ=1.2の介入割合は100%、25%、66%。二値アウトカムは理論の絶対連続性の条件外。"
+        }
+      ]
+    }
+  },
+  {
+    "paper_id": "digest-20261221-02",
+    "digest_category": "causal",
+    "title_candidate": "Learning When-to-Treat Policies",
+    "title_ja": "介入するかだけでなく、いつ始めるかを学ぶ",
+    "source_date": "2026-12-21",
+    "source_weeks": [
+      "W52"
+    ],
+    "rq_candidate": "履歴が時々刻々と変わる状況で、介入の開始時期を選ぶルールを、過去のデータからどう学べるか。",
+    "hypothesis_candidate": "未介入の各時点で開始と待機の価値差を評価し、候補となる開始方針の中から選ぶ。",
+    "method_keywords": [
+      "dynamic treatment regimes",
+      "sequential ignorability",
+      "advantage doubly robust"
+    ],
+    "source_text": "**Learning When-to-Treat Policies**\n\nNie, Brunskill & Wager (2021), Journal of the American Statistical Association, 116(533), 392–409.\n\n**Research Question：** 履歴が時々刻々と変わる状況で、介入の開始時期を選ぶルールを、過去のデータからどう学べるか。\n\n**RQの面白さ：** いつ介入できるかと、判断時点で何を知っているかを分析前に明記する。\n\n**中心命題（原著の問い・方法の整理）：** 未介入の各時点で開始と待機の価値差を評価し、候補となる開始方針の中から選ぶ。\n\n### 1. どんなもの？\n\nデータを見ながら一度だけ支援を始める、という問題を考えます。例えばアプリ利用の履歴から、今週サポートを案内するか、翌週まで待つか、結局送らないかを決めます。対象者を一度だけ分類する静的な方針と違い、待つことで次の情報を見て判断できます。\n\n### 2. 先行研究と比べてどこがすごい？\n\n介入を自由に始めたり止めたりできる全般的な問題ではなく、一つの処置レジメンをいつ始めるかに絞ります。方針が同じ履歴でどう動くかを比較できるよう、各時点の「今始める」と「待つ」の価値の差に着目し、二重ロバストなスコア（ADR）を使います。\n\n### 3. 技術や手法のキモはどこ？\n\n未介入の時点の履歴を \\(H_t\\) とします。次の式は開始と待機の比較の直観であり、原著のADR推定式をそのまま転記したものではありません。\n\n\\[\n\\Delta_t(H_t)=V_t(\\text{今始める}\\mid H_t)-V_t(\\text{待つ}\\mid H_t).\n\\]\n\n待つ場合の価値にはその後の判断が含まれます。実際の学習では将来の結果を先に見ず、決めておいた方針の候補を履歴データで評価します。因果的に比較するには、選択した行動と潜在結果の対応（一致性）、意思決定前の履歴で交絡を調整できること（逐次的な無交絡）、比較したい行動が履歴に応じて起こり得ること（重なり）が必要です。\n\n### 4. どうやって有効だと検証した？\n\n二値行動のシミュレーションの一設定（n=250、ν=0、β=0.5、σ=3）では、50回平均の方針価値はADR 0.911、重み付きIPW 0.825、Q-Opt 0.879でした。事前に設定した方針クラス内の理想的な比較基準は0.925です（Appendix B、Table 1の表示値）。これらは模擬データの方針価値で、実際の患者便益ではありません。\n\n### 5. 議論はある？\n\n例えば支援者が記録にない緊急度を見て開始時期を決めたなら、履歴を調整するだけでは交絡が残ります。開始の早い人が少ない領域では比較も難しくなります。特定のシミュレーションで優れていても、対象集団や方針クラスを変えた際の優位は保証されません。\n\n### 6. 次読むべき論文は？\n\n同号の[標本選択を考慮した方針学習](https://taonoe924.github.io/decision-science-library/#/paper/digest-20261221-01)と対にして、履歴によって判断を変える問題と、展開先が変わる問題を切り分けて読むと整理しやすくなります。\n\n**この論文から学ぶ研究の型：** いつ介入できるかと、判断時点で何を知っているかを分析前に明記する。",
+    "source_url": "https://arxiv.org/html/1905.09751",
+    "doi_candidate": "10.1080/01621459.2020.1831925",
+    "source_heading_count": 6,
+    "verification": "primary_source_key_sections_audited",
+    "title_ja_status": "reviewed_translation",
+    "publication_status": "approved",
+    "substantive_verification": "partially_checked_against_primary_sources",
+    "original_review": {
+      "source_url": "https://arxiv.org/html/1905.09751",
+      "locator": "§2–3・前提と方針クラス、§6.1・Appendix B Table 1",
+      "scope": "本文の設計・仮定・記載した式と主要結果の対応箇所を照合。全文・付録全体の確認ではない。"
+    },
+    "original_review_checked_on": "2026-12-21",
+    "quality_review": {
+      "schema_version": 1,
+      "approved": true,
+      "reviewed_on": "2026-12-21",
+      "checks": {
+        "bibliography": true,
+        "rq_and_design": true,
+        "identification_and_limitations": true,
+        "quantitative_claims": true,
+        "equations": true,
+        "markdown_and_links": true
+      },
+      "evidence": [
+        {
+          "type": "design",
+          "source_url": "https://arxiv.org/html/1905.09751",
+          "locator": "§2–3・前提と方針クラス",
+          "claim": "開始時期（または未開始）を選ぶ方針を、逐次的な無交絡、一致性、重なりの下で評価。"
+        },
+        {
+          "type": "result",
+          "source_url": "https://arxiv.org/html/1905.09751",
+          "locator": "§6.1・Appendix B Table 1",
+          "claim": "Appendix B Table 1の指定行はADR 0.911、IPW 0.825、Q-Opt 0.879、クラス内比較基準0.925。"
+        }
+      ]
+    }
+  },
+  {
+    "paper_id": "digest-20261221-03",
+    "digest_category": "decision",
+    "title_candidate": "The meaning of default options for potential organ donors",
+    "title_ja": "初期設定は、同じ選択の意味を変えるか",
+    "source_date": "2026-12-21",
+    "source_weeks": [
+      "W52"
+    ],
+    "rq_candidate": "臓器提供に同意する・しないという同じ選択は、初期設定によって異なる社会的な意味を持つか。",
+    "hypothesis_candidate": "初期設定は手続きの手間を変えるだけでなく、初期設定を変える行為の意味や重みを変え得る。",
+    "method_keywords": [
+      "defaults",
+      "social meaning",
+      "organ donation"
+    ],
+    "source_text": "**The meaning of default options for potential organ donors**\n\nDavidai, Gilovich & Ross (2012), Proceedings of the National Academy of Sciences, 109(38), 15201–15205.\n\n**Research Question：** 臓器提供に同意する・しないという同じ選択は、初期設定によって異なる社会的な意味を持つか。\n\n**RQの面白さ：** 行動を変える施策では、使い勝手と、対象者が施策から読み取る意味を区別する。\n\n**中心命題（原著の問い・方法の整理）：** 初期設定は手続きの手間を変えるだけでなく、初期設定を変える行為の意味や重みを変え得る。\n\n### 1. どんなもの？\n\n臓器提供に明示的な同意が必要な場合と、提供することが初期状態で拒否を届け出られる場合を比べます。制度が違えば、同じ「提供に同意する」選択でも、能動的な意思表示としてどの程度重く受け取られるかが違いうる、という研究です。\n\n### 2. 先行研究と比べてどこがすごい？\n\n無変更の手軽さや、制度への推奨の読み取りと並んで、選択そのものに帰属する社会的な意味を測ります。変更の操作量と、選択が周囲にどんな意味を伝えるかは、同じものではありません。\n\n### 3. 技術や手法のキモはどこ？\n\n実験1Aでは提供への同意、実験1Bでは提供しない選択を対象に、制度を示した上で評価を求めます。類似性の評定を用いて、行為がどれほど大きな関与を要する選択と見なされるかを比較します。ここで測るのは選択の解釈で、実際の提供者登録ではありません。\n\n### 4. どうやって有効だと検証した？\n\nFig. 1Aでは、提供に同意する選択はオプトインで5.9、オプトアウトで4.9（t(160)=4.38、p<.0001）。Fig. 1Bでは、提供しない選択はオプトアウトで5.3、オプトインで4.9（t(41)=2.57、p=.014）。いずれも行為がどれだけ重い選択として受け取られたかの評定です。\n\n### 5. 議論はある？\n\nこの比較だけで、意味の変化を介して実際の登録が増減したとは言えません。また、研究内の国をまたぐ比較では国そのものを無作為化していません。企業の案内に応用するなら、申込率に加えて制度や言葉がどう読み取られたかを別に測ると、結果を解釈しやすくなります。\n\n### 6. 次読むべき論文は？\n\n同号の[初期設定と優先配分の実験](https://taonoe924.github.io/decision-science-library/#/paper/digest-20261221-04)は実験内の行動を測ります。評定で分かったことと、別の実験で観察された選択をつないで、媒介が立証されたと解釈しないようにします。\n\n**この論文から学ぶ研究の型：** 行動を変える施策では、使い勝手と、対象者が施策から読み取る意味を区別する。",
+    "source_url": "https://sparq.stanford.edu/sites/g/files/sbiybj19021/files/media/file/davidai_et_al._2012_-_the_meaning_of_default_options_for_potential_organ_donors.pdf",
+    "doi_candidate": "10.1073/pnas.1211695109",
+    "source_heading_count": 6,
+    "verification": "primary_source_key_sections_audited",
+    "title_ja_status": "reviewed_translation",
+    "publication_status": "approved",
+    "substantive_verification": "partially_checked_against_primary_sources",
+    "original_review": {
+      "source_url": "https://sparq.stanford.edu/sites/g/files/sbiybj19021/files/media/file/davidai_et_al._2012_-_the_meaning_of_default_options_for_potential_organ_donors.pdf",
+      "locator": "Experiments 1A–1B・Measures、Experiments 1A–1B・Fig. 1A–B",
+      "scope": "本文の設計・仮定・記載した式と主要結果の対応箇所を照合。全文・付録全体の確認ではない。"
+    },
+    "original_review_checked_on": "2026-12-21",
+    "quality_review": {
+      "schema_version": 1,
+      "approved": true,
+      "reviewed_on": "2026-12-21",
+      "checks": {
+        "bibliography": true,
+        "rq_and_design": true,
+        "identification_and_limitations": true,
+        "quantitative_claims": true,
+        "equations": true,
+        "markdown_and_links": true
+      },
+      "evidence": [
+        {
+          "type": "design",
+          "source_url": "https://sparq.stanford.edu/sites/g/files/sbiybj19021/files/media/file/davidai_et_al._2012_-_the_meaning_of_default_options_for_potential_organ_donors.pdf",
+          "locator": "Experiments 1A–1B・Measures",
+          "claim": "初期設定を示した上で、同意・非同意がどの程度関与の大きい行為とみなされるかを測定。"
+        },
+        {
+          "type": "result",
+          "source_url": "https://sparq.stanford.edu/sites/g/files/sbiybj19021/files/media/file/davidai_et_al._2012_-_the_meaning_of_default_options_for_potential_organ_donors.pdf",
+          "locator": "Experiments 1A–1B・Fig. 1A–B",
+          "claim": "Fig. 1Aで5.9対4.9、Fig. 1Bで5.3対4.9。登録率ではなく評定。"
+        }
+      ]
+    }
+  },
+  {
+    "paper_id": "digest-20261221-04",
+    "digest_category": "decision",
+    "title_candidate": "Increasing organ donation via changes in the default choice or allocation rule",
+    "title_ja": "初期設定と提供者優先制度は選択をどう変えるか",
+    "source_date": "2026-12-21",
+    "source_weeks": [
+      "W52"
+    ],
+    "rq_candidate": "臓器提供の初期選択と、提供登録者に配分上の優先を与えるルールは、登録の選択にどう影響するか。",
+    "hypothesis_candidate": "初期設定と登録による利得を別々に変えると、模擬登録に対する各制度とその組合せを比較できる。",
+    "method_keywords": [
+      "defaults",
+      "allocation priority",
+      "laboratory experiment"
+    ],
+    "source_text": "**Increasing organ donation via changes in the default choice or allocation rule**\n\nLi, Hawley & Schnier (2013), Journal of Health Economics, 32(6), 1117–1129.\n\n**Research Question：** 臓器提供の初期選択と、提供登録者に配分上の優先を与えるルールは、登録の選択にどう影響するか。\n\n**RQの面白さ：** 制度を比較するときは、初期設定と利得を別の設計要素にし、実際に測った行動を明示する。\n\n**中心命題（原著の問い・方法の整理）：** 初期設定と登録による利得を別々に変えると、模擬登録に対する各制度とその組合せを比較できる。\n\n### 1. どんなもの？\n\n臓器提供を模した実験室で、登録するかどうかの選択を観察します。オプトアウトは初期状態を登録側に変え、優先ルールは登録すると将来受け取る際に優先されるようにします。後者は手間や表示だけではなく、制度上の利得を変えるものです。\n\n### 2. 先行研究と比べてどこがすごい？\n\n初期設定の有無だけではなく、配分ルールを別の設計要素として扱います。何も変えない条件、初期設定だけ、優先配分だけ、両方を変える条件を比較することで、見かけが似た行動変容でも異なる設計から生じ得ることが分かります。\n\n### 3. 技術や手法のキモはどこ？\n\n学生270人が18のセッションに参加し、延べ8,100人ラウンドで選択を観察しました。比較の単位を読む際には、同じ人が複数回選ぶので8,100人の独立参加者ではない点に注意します。ここでいう登録は、実験内のルールの下での選択です。\n\n### 4. どうやって有効だと検証した？\n\n| 条件 | 模擬登録率（記述平均） |\n|---|---:|\n| 対照 | 25.3% |\n| オプトアウト | 48.8% |\n| 優先配分 | 61.3% |\n| 両方 | 70.8% |\n| 中立 | 17.8% |\n\n§4で報告された全ラウンドの記述値です。統計モデルによる調整後の比較とは別で、現実の提供件数も表しません。\n\n### 5. 議論はある？\n\n学生を対象にした模擬実験なので、現実の提供・移植・遺族の判断にそのまま当てはめることはできません。優先を設ける制度は公平性やアクセスへの影響も評価が必要です。二つの施策を組み合わせたときの率が高いことと、それぞれの効果が単純加算できることは別です。\n\n### 6. 次読むべき論文は？\n\n同号の[初期設定の意味に関する実験](https://taonoe924.github.io/decision-science-library/#/paper/digest-20261221-03)と並べ、初期値、制度の意味、利得のどれを変え、どれを測ったかを整理します。\n\n**この論文から学ぶ研究の型：** 制度を比較するときは、初期設定と利得を別の設計要素にし、実際に測った行動を明示する。",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3855900/",
+    "doi_candidate": "10.1016/j.jhealeco.2013.09.007",
+    "source_heading_count": 6,
+    "verification": "primary_source_key_sections_audited",
+    "title_ja_status": "reviewed_translation",
+    "publication_status": "approved",
+    "substantive_verification": "partially_checked_against_primary_sources",
+    "original_review": {
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3855900/",
+      "locator": "§3・Table 2、§4・Table 3、Fig. 2",
+      "scope": "本文の設計・仮定・記載した式と主要結果の対応箇所を照合。全文・付録全体の確認ではない。"
+    },
+    "original_review_checked_on": "2026-12-21",
+    "quality_review": {
+      "schema_version": 1,
+      "approved": true,
+      "reviewed_on": "2026-12-21",
+      "checks": {
+        "bibliography": true,
+        "rq_and_design": true,
+        "identification_and_limitations": true,
+        "quantitative_claims": true,
+        "equations": true,
+        "markdown_and_links": true
+      },
+      "evidence": [
+        {
+          "type": "design",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3855900/",
+          "locator": "§3・Table 2",
+          "claim": "学生270人・18セッションの実験室で初期値と優先配分を比較。"
+        },
+        {
+          "type": "result",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3855900/",
+          "locator": "§4・Table 3、Fig. 2",
+          "claim": "全ラウンドの模擬登録率は対照25.3%、オプトアウト48.8%、優先61.3%、両方70.8%、中立17.8%。"
+        }
+      ]
+    }
+  }
+]
