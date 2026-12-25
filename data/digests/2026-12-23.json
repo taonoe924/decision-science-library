@@ -1,0 +1,234 @@
+[
+  {
+    "paper_id": "digest-20261223-01",
+    "digest_category": "causal",
+    "title_candidate": "Identification and Statistical Decision Theory",
+    "title_ja": "識別と統計的意思決定理論",
+    "source_date": "2026-12-23",
+    "source_weeks": [
+      "W52"
+    ],
+    "rq_candidate": "部分識別下で、統計的意思決定によってどこまで望ましい成果を達成できるか。",
+    "hypothesis_candidate": "点識別と良い意思決定は別の問題であり、判断の性能は損失や効用の定義にも依存する。",
+    "method_keywords": [
+      "partial identification",
+      "statistical decision theory",
+      "minimax regret"
+    ],
+    "source_text": "**Identification and Statistical Decision Theory**\n\n**識別と統計的意思決定理論**\n\nCharles F. Manski (2025), Econometric Theory, 41(4), 977–993（オンライン2024年）。\n\n[原著プレプリント](https://arxiv.org/abs/2204.11318)\n\n**Research Question**\n\nパラメータを完全に識別できない場合、統計的意思決定によってどこまで望ましい成果を達成できるのか。\n\n**RQの面白さ**\n\n通常は識別できないことを分析上の限界と捉えるが、この研究では、その限界が意思決定にとってどの程度重要なのかを問う。\n\n**中心命題（解釈）**\n\nパラメータの点識別は、合理的な行動選択の必要条件ではない。著者が正式な実証仮説として提示しているものではなく、理論研究の中心的な問題を整理したものである。\n\n### 1. どんなもの？\n\n統計学における識別の問題と、意思決定理論における行動選択の問題を接続する研究です。\n\n通常の因果推論では、真の因果効果をどこまで特定できるかが問題になります。\n\n一方、意思決定では、因果効果が正確に分からなくても、実施・中止・限定実施のうち、どれを選択すべきか判断できる可能性があります。\n\nこの二つを区別することが重要です。\n\n### 2. 先行研究と比べてどこがすごい？\n\n識別可能性を、単なる推定上の性質ではなく、意思決定で達成可能な性能と関連づけている点です。\n\n| 観点 | 通常の因果効果推定 | 統計的意思決定理論 |\n|--------|--------|--------|\n| 目的 | 真の効果を特定する | 望ましい行動を選択する |\n| 評価指標 | バイアス・分散・推定誤差 | 効用・損失・後悔 |\n| 不確実性 | 推定上の限界 | 行動選択に与える影響 |\n| 成果物 | 効果量・識別範囲 | 意思決定ルール |\n\n### 3. 技術や手法のキモはどこ？\n\n#### 算式の説明\n\n以下は原著の問題意識を理解するための簡略化した定式化です。\n\n因果効果が部分識別されているとします。\n\n\\[\n\\tau\\in[L,U]\n\\]\n\n施策を実施した場合の利益を、\n\n\\[\nG(\\tau)=Nv\\tau-C\n\\]\n\nとします。\n\n| 記号 | 意味 |\n|--------|--------|\n| \\(\\tau\\) | 真の因果効果 |\n| \\(L,U\\) | 因果効果の識別下限・上限 |\n| \\(N\\) | 施策対象者数 |\n| \\(v\\) | 成果1単位当たりの経済価値 |\n| \\(C\\) | 施策費用 |\n| \\(G\\) | 施策による増分利益 |\n\n損益分岐点となる因果効果は、\n\n\\[\n\\tau^*=\\frac{C}{Nv}\n\\]\n\nです。\n\nこのとき、因果効果を点識別できなくても、識別範囲と損益分岐点の関係から判断できます。\n\n**因果効果の識別範囲と事業成立条件（説明用）**\n\n| 識別範囲と損益分岐点の関係 | 判断 |\n|---|---|\n| 下限が分岐点を上回る | すべての想定状態で増分利益が正 |\n| 上限が分岐点を下回る | すべての想定状態で増分利益が負 |\n| 分岐点をまたぐ | 状態により判断が変わる |\n\n対象数と単位価値が正の場合の説明です。識別範囲は標本誤差による信頼区間とは異なります。\n\nさらに、最適な行動を一意に決められない場合は、Minimax Regret（最大後悔最小化）を考えます。\n\n\\[\na^*=\\arg\\min_{a\\in\\mathcal A}\n\\sup_{\\theta\\in\\Theta}\n\\left[\n\\max_{b\\in\\mathcal A}U(b,\\theta)\n-U(a,\\theta)\n\\right]\n\\]\n\nここで、\\(\\mathcal A\\) は行動の集合、\\(\\Theta\\) は識別された状態の集合、\\(a,b\\) は行動、\\(\\theta\\) は未知の状態、\\(U\\) は効用です。\n\n真の状態が分からない中で、最悪の機会損失を最小化する行動を選びます。\n\n### 4. どうやって有効だと検証した？\n\n中心となるのは数理的な研究です。識別可能性と統計的意思決定の性能との関係を理論的に検討しています。\n\n著者の公開稿では、観測変数の分布が判明した場合の意思決定性能を基準として有限標本で達成できる性能を評価し、部分識別の下では混合行動を許すことで最大後悔を小さくできる場合を論じます（§2、§5）。\n\n**数値例（説明用であり原著の実証値ではない）**：施策の増分利益が−8または+12、停止の利益が0とします。施策を確率qで実行する事前の混合行動なら、悪い状態での期待後悔は8q、良い状態では12(1−q)。q=0.60で両方が4.8となり、常に施策を行う場合の最大後悔8、常に停止する場合の12より小さくなります。ここでqは行動を混合する確率で、状態の事後確率ではありません。理論の説明であり、実際の施策を無作為に選ぶことを一律に推奨するものではありません。\n\n### 5. 議論はある？\n\n実務への適用では、効用関数や損失関数を誰がどのように定義するかが問題になります。\n\nまた、最大後悔最小化によって行動を選択できることと、その行動が真の状態において最適であることは異なります。\n\n今回の3層モデルでは、数理的に導出された意思決定ルールを人間が適切に利用できるかという、Layer 2からLayer 3への接続が残ります。\n\n### 6. 次読むべき論文は？\n\nManski, *Choosing Treatment Policies Under Ambiguity*。不確実性下での介入方針と意思決定基準を深めるための文献です。\n\n**この論文から学ぶ研究の型**\n\n分析対象を完全に識別することから出発するのではなく、意思決定に必要な情報を逆算し、現在の情報で達成可能な判断を明らかにする。",
+    "source_url": "https://arxiv.org/pdf/2204.11318",
+    "doi_candidate": "10.1017/S0266466624000197",
+    "source_heading_count": 6,
+    "verification": "primary_source_key_sections_audited",
+    "title_ja_status": "reviewed_translation",
+    "publication_status": "approved",
+    "substantive_verification": "partially_checked_against_primary_sources",
+    "original_review": {
+      "source_url": "https://arxiv.org/pdf/2204.11318",
+      "locator": "§2、§3、§5・式(2)–(3)",
+      "scope": "原著の研究設計、記載した数式・結果・解釈の範囲を指定箇所と照合。全文や付録全体の確認ではない。"
+    },
+    "original_review_checked_on": "2026-12-23",
+    "quality_review": {
+      "schema_version": 1,
+      "approved": true,
+      "reviewed_on": "2026-12-23",
+      "checks": {
+        "bibliography": true,
+        "rq_and_design": true,
+        "identification_and_limitations": true,
+        "quantitative_claims": true,
+        "equations": true,
+        "markdown_and_links": true
+      },
+      "evidence": [
+        {
+          "type": "design",
+          "source_url": "https://arxiv.org/pdf/2204.11318",
+          "locator": "§2、§3",
+          "claim": "観測データの分布を知る識別分析が有限標本の判断性能に上限を置く。"
+        },
+        {
+          "type": "result",
+          "source_url": "https://arxiv.org/pdf/2204.11318",
+          "locator": "§5・式(2)–(3)",
+          "claim": "部分識別の下で混合行動を許すと最大後悔を改善できる場合がある。"
+        }
+      ]
+    }
+  },
+  {
+    "paper_id": "digest-20261223-02",
+    "digest_category": "causal",
+    "title_candidate": "Bayesian causal discovery for policy decision making",
+    "title_ja": "政策意思決定のためのベイズ因果探索",
+    "source_date": "2026-12-23",
+    "source_weeks": [
+      "W52"
+    ],
+    "rq_candidate": "因果構造自体が不確実な状況で複数の候補構造は政策立案にどう役立つか。",
+    "hypothesis_candidate": "単一の因果グラフへの依存を避け、候補グラフ間で共通する関係と不確実な関係を区別する。",
+    "method_keywords": [
+      "Bayesian causal discovery",
+      "DAG",
+      "Partition MCMC"
+    ],
+    "source_text": "**Bayesian Causal Discovery for Policy Decision Making**\n\n**政策意思決定のためのベイズ因果探索**\n\nMoreira, Nguyen, Francis, Afshar, Lopatnikova, Cripps & Marchant（2025）\n\nData & Policy, Volume 7, e26\n公開日：2025年3月4日\n\n[出版社・原著](https://doi.org/10.1017/dap.2024.93) \n\n**Research Question**\n\n因果構造そのものが不確実な状況で、複数の因果経路の可能性を考慮することは、政策立案にどのように役立つのか。\n\n**RQの面白さ**\n\n因果効果の推定値だけでなく、そもそも想定している因果構造が正しいのかという、より上流の不確実性を扱っている。\n\n**中心命題（解釈）**\n\n最も確からしい単一の因果構造だけでなく、複数の候補構造を評価することで、介入経路や政策上の不確実性をより適切に把握できる可能性がある。\n\n### 1. どんなもの？\n\nベイズネットワークを利用して、複雑な社会課題における因果経路を探索する研究です。\n\nオーストラリアの教育政策を題材に、生徒の出席状況などの教育関連アウトカムと、社会的不利の関係を検討しています。\n\n### 2. 先行研究と比べてどこがすごい？\n\n因果構造を一つに決めてから効果を推定するのではなく、複数の因果構造が存在する可能性を考慮する点です。\n\n**因果構造の不確実性（説明用）**\n\n構造A：生活環境 → 出席 → 学習成果。構造B：Aに生活環境 → 学習成果を追加。説明用で、原著の推定グラフではありません。\n\n構造Aと構造Bでは、出席率を改善する政策の効果や、生活環境に直接介入する必要性について、異なる示唆が得られる可能性があります。\n\n### 3. 技術や手法のキモはどこ？\n\n#### 算式の説明\n\nベイズ因果探索の基本的な考え方を、説明用の式で整理します。\n\n\\[\nP(G\\mid D)=\n\\frac{P(D\\mid G)P(G)}{P(D)}\n\\]\n\n| 記号 | 意味 |\n|--------|--------|\n| \\(G\\) | 候補となる因果グラフ |\n| \\(D\\) | 観測データ |\n| \\(P(G)\\) | グラフの事前確率 |\n| \\(P(D\\mid G)\\) | グラフの下での周辺尤度 |\n| \\(P(G\\mid D)\\) | グラフの事後確率 |\n\n単一の因果グラフを採用する場合は、\n\n\\[\n\\hat G=\\arg\\max_G P(G\\mid D)\n\\]\n\nとなります。\n\n一方、複数のグラフを考慮する場合、各グラフの下で介入効果が識別・推定可能であることなどを条件に、説明用のベイズモデル平均として、\n\n\\[\n\\bar\\tau(a)=\n\\sum_G P(G\\mid D)\\tau_G(a)\n\\]\n\nを考えることができます。\n\n\\(\\tau_G(a)\\) は因果構造 \\(G\\) の下での介入 \\(a\\) の効果です。\n\nこの式は原著の推定アルゴリズムをそのまま再掲したものではなく、因果構造の不確実性を効果評価へ伝播させる考え方を示しています。\n\n### 4. どうやって有効だと検証した？\n\n出版社の公開情報から、以下の二つの検証が確認できます。\n\n| 検証 | 内容 |\n|--------|--------|\n| 人工データ | 提案する方法論の性能を評価 |\n| 実データ | オーストラリアの教育政策に関連する因果経路を探索 |\n\n著者は、直接的な要因と上流の要因を区別し、政策介入の候補となる経路を把握する上での有用性を論じています。\n\n実データ分析（§4.1–4.3）はLSACの複数調査時点から欠測を除いた20,890観測、個人数10,090人です（観測数は人数と異なります）。候補構造の事後分布をPartition MCMCで推定し、付録Eでは事後確率上位5グラフがモデル上の事後質量の80%を占め、ここでは上流の関係が概ね共通していることを示しました。これは観測データによる概念実証で、実際の介入で政策効果を確かめた研究ではありません。\n\n### 5. 議論はある？\n\n観測データから因果グラフを探索しても、それだけで真の因果構造が特定できるとは限りません。\n\nマルコフ同値性、未観測交絡、事前分布、モデルの設定などに結果が依存します。\n\nまた、事後確率が高い因果構造が、必ずしも現実の因果メカニズムを正確に表しているとは限りません。\n\n経営への応用では、複数の因果構造で共通して有効な施策と、特定の因果構造でのみ有効な施策を区別することが考えられます。\n\n### 6. 次読むべき論文は？\n\nJudea Pearl, *Causal Inference*。因果グラフと介入・反実仮想の関係を理解するための基礎文献です。\n\n**この論文から学ぶ研究の型**\n\n一つのメカニズムを前提として効果を推定するのではなく、競合する複数のメカニズムを明示し、それぞれが意思決定に与える影響を検討する。",
+    "source_url": "https://www.cambridge.org/core/journals/data-and-policy/article/bayesian-causal-discovery-for-policy-decision-making/A870EA8ED170647643FB590463E154DD",
+    "doi_candidate": "10.1017/dap.2024.93",
+    "source_heading_count": 6,
+    "verification": "primary_source_key_sections_audited",
+    "title_ja_status": "reviewed_translation",
+    "publication_status": "approved",
+    "substantive_verification": "partially_checked_against_primary_sources",
+    "original_review": {
+      "source_url": "https://www.cambridge.org/core/journals/data-and-policy/article/bayesian-causal-discovery-for-policy-decision-making/A870EA8ED170647643FB590463E154DD",
+      "locator": "§3、§4.1–4.2、§4.3、Appendix E",
+      "scope": "原著の研究設計、記載した数式・結果・解釈の範囲を指定箇所と照合。全文や付録全体の確認ではない。"
+    },
+    "original_review_checked_on": "2026-12-23",
+    "quality_review": {
+      "schema_version": 1,
+      "approved": true,
+      "reviewed_on": "2026-12-23",
+      "checks": {
+        "bibliography": true,
+        "rq_and_design": true,
+        "identification_and_limitations": true,
+        "quantitative_claims": true,
+        "equations": true,
+        "markdown_and_links": true
+      },
+      "evidence": [
+        {
+          "type": "design",
+          "source_url": "https://www.cambridge.org/core/journals/data-and-policy/article/bayesian-causal-discovery-for-policy-decision-making/A870EA8ED170647643FB590463E154DD",
+          "locator": "§3、§4.1–4.2",
+          "claim": "観測データを用いてグラフ候補の事後分布を推定。"
+        },
+        {
+          "type": "result",
+          "source_url": "https://www.cambridge.org/core/journals/data-and-policy/article/bayesian-causal-discovery-for-policy-decision-making/A870EA8ED170647643FB590463E154DD",
+          "locator": "§4.3、Appendix E",
+          "claim": "LSAC 20,890観測、10,090人。上位5グラフが事後質量の80%。"
+        }
+      ]
+    }
+  },
+  {
+    "paper_id": "digest-20261223-03",
+    "digest_category": "decision",
+    "title_candidate": "Visual Reasoning Strategies for Effect Size Judgments and Decisions",
+    "title_ja": "効果量の判断と意思決定における視覚的推論",
+    "source_date": "2026-12-23",
+    "source_weeks": [
+      "W52"
+    ],
+    "rq_candidate": "不確実性の可視化方法は効果量理解と意思決定品質にどう影響するか。",
+    "hypothesis_candidate": "効果量の解釈と意思決定は別に測る必要がある。",
+    "method_keywords": [
+      "uncertainty visualization",
+      "probability of superiority",
+      "behavioral experiment"
+    ],
+    "source_text": "**Visual Reasoning Strategies for Effect Size Judgments and Decisions**\n\n**効果量の判断と意思決定における視覚的推論**\n\nAlex Kale, Matthew Kay & Jessica Hullman (2021), IEEE Transactions on Visualization and Computer Graphics, 27(2), 272–282（オンライン2020年）\n\n[著者公開版](https://idl.cs.washington.edu/files/2021-EffectSizeJudgments-VIS.pdf)\n\n**Research Question**\n\n統計的な不確実性の可視化方法によって、効果量の理解と意思決定の品質はどのように変化するのか。\n\n**RQの面白さ**\n\nデータを正しく理解できることと、そのデータを使って正しい判断ができることを、別々の能力として検証している。\n\n**中心命題（解釈）**\n\n効果量の理解を最も改善する情報提示方法が、必ずしも意思決定を最も改善するとは限らない。\n\n### 1. どんなもの？\n\n統計的な不確実性の可視化方法を変えることによって、人間の効果量の認識や行動選択がどのように変化するかを検討した研究です。\n\n### 2. 先行研究と比べてどこがすごい？\n\n可視化の評価指標として、数値の読み取り精度だけでなく、意思決定の品質を扱っている点です。\n\n**同じ統計情報でも評価する成果が異なる**\n\n| 表示 | 読み取る内容 |\n|---|---|\n| 平均値のみ（説明用の比較） | 分布の中心 |\n| 分布の表示 | 広がりや重なり、結果が一定の範囲に入る度合い |\n\n原著は結果の分布を表示し、それに平均値を加えるかを比較しています。結果が入る区間は平均値の信頼区間とは異なります。\n\n### 3. 技術や手法のキモはどこ？\n\n研究デザイン上のポイントは、理解度と意思決定品質を分離して測定することです。\n\n今回の研究構想に応用するなら、例えば次のような評価指標が考えられます。\n\n| Outcome | 測定内容 |\n|--------|--------|\n| Comprehension | 効果量や不確実性を正しく理解したか |\n| Decision quality | 合理的な行動を選択したか |\n| Confidence | 判断にどの程度確信を持っているか |\n| Decision time | 判断にどの程度時間を要したか |\n\n情報提示方法をランダムに割り付ければ、同じエビデンスを提供しても、提示方法によって成果が異なるかを検証できます。\n\n### 4. どうやって有効だと検証した？\n\n複数の不確実性可視化方法を比較する行動実験を用いています。\n\n既知の研究内容では、平均値の強調による不確実性の軽視や、効果量の理解と意思決定の成績が必ずしも一致しないことが論点となっています。\n\n米国のオンライン参加者879人を募集、事前登録の注意チェック除外後は643人、追加除外後の最終解析は622人でした（§3.8）。4種類の分布可視化と平均値表示の有無を比較。架空の選手について優越確率を見積もり、別に報酬に関係する選手購入を選択させています。理由説明を分析できた442人中357人（80.8%）が分布の位置の距離または平均差を利用したと報告しています。これは理由説明の記述結果で、可視化の処置効果ではありません。平均の追加によるバイアスは多くの条件で小さく、意思決定に対する効果の向きは分散によって変わりました（§6）。\n\n### 5. 議論はある？\n\n実験上の意思決定と実際の経営会議では、判断の複雑性が異なります。\n\n優越確率の推定課題に報酬を連動させず意思決定課題には連動させていたことも、両課題の成績の違いを生んだ可能性があります（§6.1）。\n\n経営会議では、複数の目的、予算制約、関係者間の利害、将来の学習価値なども存在します。\n\nしたがって、可視化方法による効果が、企業のPoC評価や本番展開判断でも再現されるかは別の研究課題です。\n\n### 6. 次読むべき論文は？\n\nFischhoff & Davis（2014）*Communicating Scientific Uncertainty*。また、同号のJoslyn & LeClercでは予報の不確実性と行動の誤りを検討します。意思決定の種類に応じて、不確実性をどう伝えるべきかという理論的な基盤を学べます。\n\n**この論文から学ぶ研究の型**\n\n情報提供の評価を理解度だけで終わらせず、その情報によって最終的な意思決定が改善したかまで検証する。",
+    "source_url": "https://idl.cs.washington.edu/files/2021-EffectSizeJudgments-VIS.pdf",
+    "doi_candidate": "10.1109/TVCG.2020.3030335",
+    "source_heading_count": 6,
+    "verification": "primary_source_key_sections_audited",
+    "title_ja_status": "reviewed_translation",
+    "publication_status": "approved",
+    "substantive_verification": "partially_checked_against_primary_sources",
+    "original_review": {
+      "source_url": "https://idl.cs.washington.edu/files/2021-EffectSizeJudgments-VIS.pdf",
+      "locator": "§3.1、§3.8–3.9、§6、§6.1",
+      "scope": "原著の研究設計、記載した数式・結果・解釈の範囲を指定箇所と照合。全文や付録全体の確認ではない。"
+    },
+    "original_review_checked_on": "2026-12-23",
+    "quality_review": {
+      "schema_version": 1,
+      "approved": true,
+      "reviewed_on": "2026-12-23",
+      "checks": {
+        "bibliography": true,
+        "rq_and_design": true,
+        "identification_and_limitations": true,
+        "quantitative_claims": true,
+        "equations": true,
+        "markdown_and_links": true
+      },
+      "evidence": [
+        {
+          "type": "design",
+          "source_url": "https://idl.cs.washington.edu/files/2021-EffectSizeJudgments-VIS.pdf",
+          "locator": "§3.1、§3.8–3.9",
+          "claim": "4種類の分布表示と平均値有無、879人募集、最終622人。"
+        },
+        {
+          "type": "result",
+          "source_url": "https://idl.cs.washington.edu/files/2021-EffectSizeJudgments-VIS.pdf",
+          "locator": "§6、§6.1",
+          "claim": "定性解析442人中357人が位置の距離または平均差を用いたと報告。"
+        }
+      ]
+    }
+  },
+  {
+    "paper_id": "digest-20261223-04",
+    "digest_category": "decision",
+    "title_candidate": "Uncertainty Forecasts Improve Weather-Related Decisions and Attenuate the Effects of Forecast Error",
+    "title_ja": "予報の不確実性を伝えると、判断の誤りは減るか",
+    "source_date": "2026-12-23",
+    "source_weeks": [
+      "W52"
+    ],
+    "rq_candidate": "凍結確率などの不確実性情報と助言は予防行動の判断を改善するか。",
+    "hypothesis_candidate": "リスク情報と費用・損失をつなぐ表示は、適切な予防判断の助けになる可能性がある。",
+    "method_keywords": [
+      "uncertainty communication",
+      "decision aid",
+      "expected loss"
+    ],
+    "source_text": "**Uncertainty Forecasts Improve Weather-Related Decisions and Attenuate the Effects of Forecast Error**\n\nSusan L. Joslyn & Jared E. LeClerc (2012), Journal of Experimental Psychology: Applied, 18(1), 126–140.\n\n**Research Question：** 気温の点予測だけでなく凍結確率と行動の助言を伝えた場合、人の意思決定の品質は改善するか。\n\n**RQの面白さ：** 正確な予報を作ることと、その予報から適切な予防行動を選べることは別の問題です。不確実性を開示することが、判断を迷わせるのか、それとも判断に必要な情報を与えるのかを検証しています。\n\n**中心命題（解釈）：** 不確実性を具体的な確率として伝えれば、損失と予防費用を比較する判断に役立ち得る。原著の研究目的を整理した命題です。\n\n### 1. どんなもの？\n\n道路の凍結に備えて、融雪剤をまくか否かを判断する模擬実験です。予報は一つの値に見えても、実際の気温がそれと一致するとは限りません。そこで予報値に加えて、凍結が起こる確率・頻度の情報を示し、判断がどう変わるかを調べます。\n\n### 2. 先行研究と比べてどこがすごい？\n\n予報を正確に理解できるかだけでなく、実際に選択した予防行動の期待損失を評価します。重大な損失を回避できる場合は、発生確率が半分に満たなくても行動することが合理的です。\n\n### 3. 技術や手法のキモはどこ？\n\n実験の意思決定条件を単純な式にします。予防策の費用をC、予防しない場合に凍結で発生する損失をL、凍結確率をpとすると、リスク中立を仮定した損失比較は次のとおりです。\n\n\\[\nC \\leq pL,\\quad p \\geq \\frac{C}{L}.\n\\]\n\n実験設定の費用は1,000ドル、凍結時の未処置損失は6,000ドルなので、境界は1/6（約16.7%、原著では17%）。同じ予報でも、予防にかかる費用や凍結時の損失が異なれば行動の境界も異なります。\n\n### 4. どうやって有効だと検証した？\n\n実験3では学生178人を募集し、点予報のみ、点予報＋頻度形式の不確実性＋助言、点予報＋確率形式の不確実性＋助言の条件を比較しました。凍結確率が10〜23%の試行における平均誤判断率（原著 Table 7）：\n\n| 予報形式 | 平均誤判断率 |\n|---|---:|\n| 点予報のみ | 41% |\n| 頻度＋助言 | 37% |\n| 確率＋助言 | 34% |\n\n各組み合わせは対照群より誤判断率が低く、原著の事後比較では頻度＋助言 p=.02、確率＋助言 p<.01です。確率形式と頻度形式の直接比較で優位性が確立されたという意味ではありません。これは模擬的な選択課題での結果です。\n\n### 5. 議論はある？\n\n実験3は助言のみ・不確実性のみの条件も含めた完全な要因計画ではありません。両要素の独立効果や交互作用をこの実験だけで識別することはできません。現実の交通安全の成果を検証したわけでもありません。予測の校正、損失評価、判断者のリスク選好が変われば適切な情報提供も変わり得ます。\n\n### 6. 次読むべき論文は？\n\n同号のKale, Kay & Hullman（2021）を読むと、確率情報の読み取りと、その情報を意思決定に利用することの違いが整理できます。\n\n**この論文から学ぶ研究の型：** 情報を増やすこと自体ではなく、判断に必要な確率・費用・損失を結びつけて、適切な行動を選べたか検証する。",
+    "source_url": "https://www.apa.org/pubs/journals/features/xap-18-1-126.pdf",
+    "doi_candidate": "10.1037/a0025185",
+    "source_heading_count": 6,
+    "verification": "primary_source_key_sections_audited",
+    "title_ja_status": "reviewed_translation",
+    "publication_status": "approved",
+    "substantive_verification": "partially_checked_against_primary_sources",
+    "original_review": {
+      "source_url": "https://www.apa.org/pubs/journals/features/xap-18-1-126.pdf",
+      "locator": "Experiment 3・Method、Experiment 3・Tables 6–7",
+      "scope": "原著の研究設計、記載した数式・結果・解釈の範囲を指定箇所と照合。全文や付録全体の確認ではない。"
+    },
+    "original_review_checked_on": "2026-12-23",
+    "quality_review": {
+      "schema_version": 1,
+      "approved": true,
+      "reviewed_on": "2026-12-23",
+      "checks": {
+        "bibliography": true,
+        "rq_and_design": true,
+        "identification_and_limitations": true,
+        "quantitative_claims": true,
+        "equations": true,
+        "markdown_and_links": true
+      },
+      "evidence": [
+        {
+          "type": "design",
+          "source_url": "https://www.apa.org/pubs/journals/features/xap-18-1-126.pdf",
+          "locator": "Experiment 3・Method",
+          "claim": "実験3は178人募集、点予報のみと不確実性＋助言の2条件を比較。"
+        },
+        {
+          "type": "result",
+          "source_url": "https://www.apa.org/pubs/journals/features/xap-18-1-126.pdf",
+          "locator": "Experiment 3・Tables 6–7",
+          "claim": "10–23%凍結確率の試行で平均誤り率41%、37%、34%。"
+        }
+      ]
+    }
+  }
+]
