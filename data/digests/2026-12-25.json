@@ -1,0 +1,238 @@
+[
+  {
+    "paper_id": "digest-20261225-01",
+    "digest_category": "causal",
+    "title_candidate": "Towards Estimating Bounds on the Effect of Policies under Unobserved Confounding",
+    "title_ja": "未観測交絡下における施策効果の上下限の推定",
+    "source_date": "2026-12-25",
+    "source_weeks": [
+      "W52"
+    ],
+    "rq_candidate": "未観測交絡下で施策の期待成果の範囲をどう限定できるか。",
+    "hypothesis_candidate": "因果グラフの制約を用いて、自然な政策上下限より狭い識別範囲を導出できる場合がある（理論的命題の解釈）。",
+    "method_keywords": [
+      "部分識別",
+      "因果グラフ",
+      "DML",
+      "policy evaluation"
+    ],
+    "source_text": "**Towards Estimating Bounds on the Effect of Policies under Unobserved Confounding**\n\n**未観測交絡下における施策効果の上下限の推定**\n\nAlexis Bellot & Silvia Chiappa（2024）\n\nAdvances in Neural Information Processing Systems 37（NeurIPS 2024）。[学会掲載ページ](https://proceedings.neurips.cc/paper_files/paper/2024/hash/bd0194a23b3b0787e54a0173d65b0b37-Abstract-Conference.html)\n\n[原著PDF](https://proceedings.neurips.cc/paper_files/paper/2024/file/bd0194a23b3b0787e54a0173d65b0b37-Paper-Conference.pdf)\n\n**Research Question**\n\n未観測交絡によって施策の因果効果を点識別できない場合でも、因果構造と観測データを利用して、施策効果の取り得る範囲をどこまで限定できるか。\n\n**RQの面白さ**\n\n因果効果が識別できないことを分析の終点とせず、意思決定に利用できる情報をさらに取り出そうとしている。\n\n**中心命題（解釈）**\n\n因果グラフの構造を活用することで、一般的な部分識別の方法よりも情報量の多い上下限を導出できる。著者が正式な実証仮説として提示しているものではなく、方法論上の中心命題である。\n\n### 1. どんなもの？\n\n未観測交絡が存在する場合に、施策効果を単一の値として推定するのではなく、上下限として推定する方法を研究しています。\n\n重要なのは、全員への一律介入だけでなく、顧客属性に応じた介入や確率的な介入も対象としていることです。\n\n### 識別できない場合の分析の発展\n\nたとえば施策の期待成果の下限が0.35、上限が0.60であれば、期待成果が0.50を超えるかは確定しません。仮想例であり原著の推定結果ではありません。識別範囲は信頼区間とは異なります。\n\n### 2. 先行研究と比べてどこがすごい？\n\n従来の部分識別研究を、条件付き・確率的な施策や、連続変数、高次元のデータへ拡張しようとしている点です。\n\n| 観点 | 基本的な部分識別 | 本研究の発展方向 |\n|--------|--------|--------|\n| 介入 | 固定的な介入 | 条件付き・確率的介入 |\n| データ | 比較的単純な設定 | 連続変数・高次元共変量 |\n| 識別 | 効果の上下限 | 因果構造を活用した上下限 |\n| 推定 | 単純な推定・最適化 | DMLの技術を活用した推定 |\n\n原著のIntroductionおよびSection 2では、こうした問題設定と貢献が説明されています。\n\n### 3. 技術や手法のキモはどこ？\n\n#### 算式の説明\n\nまず、通常の二値介入を考えます。\n\n\\[\n\\tau=E[Y(1)-Y(0)]\n\\]\n\n未観測交絡が存在すると、観測データだけではこの値を一意に特定できない場合があります。\n\nそこで、施策方針そのものを評価対象にします。\n\n\\[\n\\pi(a\\mid x)=P_\\pi(A=a\\mid X=x)\n\\]\n\n\\[\nV(\\pi)=E[Y^\\pi]\n\\]\n\n| 記号 | 意味 |\n|--------|--------|\n| \\(X,x\\) | 顧客属性とその値 |\n| \\(A,a\\) | 介入変数とその値 |\n| \\(\\pi\\) | 介入方針 |\n| \\(Y^\\pi\\) | 方針に従って介入した場合の潜在的結果 |\n| \\(V(\\pi)\\) | 方針を実施した場合の期待成果 |\n| \\(Y(1),Y(0)\\) | 介入あり・なしの潜在的結果 |\n| \\(\\tau\\) | 平均因果効果 |\n\n因果構造と観測分布に整合するモデルの集合を \\(\\mathcal M\\) とすると、部分識別の考え方は次のように表現できます。\n\n\\[\nL_\\pi=\\inf_{m\\in\\mathcal M}V_m(\\pi)\n\\]\n\n\\[\nU_\\pi=\\sup_{m\\in\\mathcal M}V_m(\\pi)\n\\]\n\n\\[\nV(\\pi)\\in[L_\\pi,U_\\pi]\n\\]\n\n\\(m\\) は候補となる因果モデル、\\(V_m\\) はそのモデルの下での期待成果、\\(L_\\pi,U_\\pi\\) は下限・上限です。\n\nこれは部分識別の考え方を説明する一般化した式です。原著の命題2は、離散的な介入集合 \\(\\mathcal X\\)、有界アウトカム \\(Y\\in[0,1]\\) について、次の自然政策上下限を導出します。\n\n\\[\nE_P[Y\\bar\\pi]\\le E_{P_\\pi}[Y]\\le E_P[(Y-1)\\bar\\pi]+1,\\quad\n\\bar\\pi=\\prod_{j\\in\\mathcal X}\\pi_j(x_j\\mid c_j).\n\\]\n\n\\(P\\) は観測分布、\\(P_\\pi\\) は方針実施後の分布、\\(\\pi_j(x_j\\mid c_j)\\) は変数 \\(j\\) を観測属性 \\(c_j\\) に応じて値 \\(x_j\\) に割り当てる確率、\\(\\bar\\pi\\) は観測された介入値に対する方針確率の積です。介入変数が1個で固定介入なら通常の自然上下限になります。上下限の幅は \\(1-E_P[\\bar\\pi]\\)。命題3・4とAlgorithm 1では、グラフ上の部分調整集合・部分操作変数集合を用いてより狭くできる場合を示します。\n\n#### RQと研究デザインの対応\n\n| 工程 | 内容 |\n|--------|--------|\n| RQ | 識別不能でも施策効果の範囲を限定できるか |\n| 中心命題 | 因果構造には上下限を狭める情報がある |\n| データ | 介入・結果・共変量の観測データ |\n| 識別 | 因果グラフから導かれる制約を利用 |\n| 推定 | 二重機械学習（Double Machine Learning, DML）を活用した上下限推定 |\n| 結果 | 施策効果の取り得る範囲 |\n\n### 4. どうやって有効だと検証した？\n\n研究は主として、上下限の理論的導出と、その有限標本での推定方法の構築からなります。\n\n原著では、推定量の収束やモデル誤指定に対する性質も扱っています。\n\n原著§5.1のFig. 4で、確率重み付け・逐次回帰・DMLによる上下限推定を比較。DMLは実験設定上、片方の補助モデルが誤指定されても推定性能が保たれる条件を例示しています。§5.1.1 Fig. 5では10個の乱数シード、複数の標本サイズで命題2、3、4、Algorithm 1の上下限幅を比較し、因果構造の利用で狭められることを確認。具体的な幅の読取値は未照合のため記載しません。\n\n§5.2のFig. 6はコロンビア、ペルー、メキシコの匿名観察データを用いた例。観察されたBMIは12～50、平均29.3。高カロリー食をまれに摂る割合0.12、定期的に運動する割合0.05から、両方を0.5とする仮想方針を設定し、仮定された因果グラフから政策下の期待BMIに上下限を推定します。実際の介入結果でも信頼区間でもありません。\n\n### 5. 議論はある？\n\n因果グラフが誤っている場合、導出された上下限が妥当でなくなる可能性があります。原著§5.1.1が注意するように幅は観測分布や方針にも依存し、狭い範囲が常に得られるわけではありません。また、識別範囲を狭めることと、意思決定を改善することは別問題です。\n\n実務への応用としては、次のような判断が考えられます。\n\n**部分識別と事業成立条件（仮想例）**\n\n必要な期待成果が0.30で、識別範囲が0.35～0.60なら全範囲で成立条件を満たします。必要値0.50なら一意に判断できません。費用等を一定とした独自の応用例です。期待成果の水準と増分効果、標本誤差を区別してください。\n\nこのように、効果の点識別ができなくても、事業として成立する施策候補を見いだせる可能性があります。\n\n### 6. 次読むべき論文は？\n\n- Manski, *Partial Identification of Probability Distributions*（2003）：部分識別の理論的基礎。\n- Kallus & Zhou, Confounding-Robust Policy Improvement（2018）：識別上の不確実性を施策選択へ接続する方法。\n\n**この論文から学ぶ研究の型**\n\n識別できるか否かという二値的な問いを、どこまで識別でき、その情報から何が判断できるかという問いに変換する。",
+    "source_url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/bd0194a23b3b0787e54a0173d65b0b37-Paper-Conference.pdf",
+    "doi_candidate": "10.52202/079017-3321",
+    "source_heading_count": 6,
+    "verification": "primary_source_key_sections_audited",
+    "title_ja_status": "provisional_translation",
+    "publication_status": "approved",
+    "substantive_verification": "partially_checked_against_primary_sources",
+    "original_review": {
+      "source_url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/bd0194a23b3b0787e54a0173d65b0b37-Paper-Conference.pdf",
+      "locator": "§2 定義2・命題2、§3 命題3–4・Alg. 1、§5.1–5.2 Fig. 4–6",
+      "scope": "原著指定箇所の問題設定・識別仮定・記載式と主要結果を照合。論文全文・全付録や全推定値の照合ではない。"
+    },
+    "original_review_checked_on": "2026-12-25",
+    "quality_review": {
+      "schema_version": 1,
+      "approved": true,
+      "reviewed_on": "2026-12-25",
+      "checks": {
+        "bibliography": true,
+        "rq_and_design": true,
+        "identification_and_limitations": true,
+        "quantitative_claims": true,
+        "equations": true,
+        "markdown_and_links": true
+      },
+      "evidence": [
+        {
+          "type": "design",
+          "source_url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/bd0194a23b3b0787e54a0173d65b0b37-Paper-Conference.pdf",
+          "locator": "§2 定義2・命題2、§3 命題3–4・Alg. 1、§5.1–5.2 Fig. 4–6",
+          "claim": "離散的な確率・条件付き介入と有界アウトカムを対象に、グラフと観測分布から期待成果の上下限を導く。"
+        },
+        {
+          "type": "result",
+          "source_url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/bd0194a23b3b0787e54a0173d65b0b37-Paper-Conference.pdf",
+          "locator": "§2 定義2・命題2、§3 命題3–4・Alg. 1、§5.1–5.2 Fig. 4–6",
+          "claim": "§5.1.1 Fig. 5 は10 seedsで幅を比較、§5.2 Fig. 6は仮想健康方針のBMI期待値の上下限。"
+        }
+      ]
+    }
+  },
+  {
+    "paper_id": "digest-20261225-02",
+    "digest_category": "causal",
+    "title_candidate": "Positivity-free Policy Learning with Observational Data",
+    "title_ja": "Positivityの制約を緩和した観察データによる施策方針の学習",
+    "source_date": "2026-12-25",
+    "source_weeks": [
+      "W52"
+    ],
+    "rq_candidate": "Positivityが成立しない観察データでも、制約付きの施策方針をどう学習するか。",
+    "hypothesis_candidate": "現行の介入オッズを個別に変化させる方針を用いれば、整合性と条件付き交換可能性の下で価値を識別できる（方法論的命題）。",
+    "method_keywords": [
+      "incremental propensity score",
+      "policy learning",
+      "semiparametric efficiency",
+      "positivity"
+    ],
+    "source_text": "**Positivity-free Policy Learning with Observational Data**\n\n**Positivityの制約を緩和した観察データによる施策方針の学習**\n\nPan Zhao, Antoine Chambaz, Julie Josse & Shu Yang（2024）\n\nAISTATS 2024, PMLR 238, pp.1918–1926。[学会掲載ページ](https://proceedings.mlr.press/v238/zhao24a.html)\n\n[原著PDF](https://proceedings.mlr.press/v238/zhao24a/zhao24a.pdf)\n\n**Research Question**\n\n過去のデータにおいて介入を受けた人、受けなかった人の双方が十分に存在しない場合でも、実行可能な介入方針を学習できるか。\n\n**RQの面白さ**\n\n分析上の仮定を無理に満たそうとするのではなく、推定対象となる施策そのものを変更するという発想にある。\n\n**中心命題（解釈）**\n\n介入を強制的に割り当てる方針ではなく、既存の介入確率を変化させる方針であれば、従来のPositivity条件を緩和した評価が可能になる。正式な実証仮説ではなく方法論上の命題である。\n\n### 1. どんなもの？\n\n通常の因果推論では、ある属性を持つ人について、介入あり・なしの両方が観測されることが重要です。\n\n例えば、高齢の顧客には過去に一度も特定の施策を実施していない場合、その顧客への介入効果をデータから推定することは難しくなります。\n\n本研究では、既存の介入確率を調整する確率的な施策を考えることで、この問題に対応しています。\n\n### 2. 先行研究と比べてどこがすごい？\n\n分析手法を変更するだけでなく、意思決定の対象を変更している点です。\n\n| 従来の問い | 本研究に近い問い |\n|--------|--------|\n| 全員に施策を実施したらどうなるか | 現在より施策を実施しやすくしたらどうなるか |\n| 最適な介入対象者は誰か | 現行の介入確率をどう調整すべきか |\n| 介入あり・なしを比較 | 異なる介入確率の方針を比較 |\n\n### 3. 技術や手法のキモはどこ？\n\n#### 算式の説明\n\n既存の介入確率を傾向スコアとして定義します。\n\n\\[\ne(x)=P(A=1\\mid X=x)\n\\]\n\n介入オッズをδ倍する方針は次の式で表現できます。\n\n\\[\nq_\\delta(x)=\n\\frac{\\delta e(x)}\n{1-e(x)+\\delta e(x)}\n\\]\n\n| 記号 | 意味 |\n|--------|--------|\n| \\(X,x\\) | 個人の属性とその値 |\n| \\(A\\) | 介入の有無 |\n| \\(e(x)\\) | 現在の介入確率 |\n| \\(\\delta\\) | 介入オッズの調整倍率 |\n| \\(q_\\delta(x)\\) | 新しい方針の下での介入確率 |\n\nこの式を動かしてみると、通常の介入との違いが理解できます。\n\n**介入確率を調整する方針（仮想例）**\n\nδ=2の場合、e(x)=0.20ならq=0.333、e(x)=0.50ならq=0.667。e(x)=0または1では変化しません。原著の式(1)は倍率を固定ではなく個別属性に応じたδ(x)に拡張し、価値最大化と公平性等の制約に基づき学習します。\n\n次に、新しい方針の期待成果を考えます。\n\n\\[\nV(\\delta)=E_X[\nq_\\delta(X)\\mu_1(X)\n+(1-q_\\delta(X))\\mu_0(X)]\n\\]\n\n\\[\n\\mu_a(x)=E[Y\\mid A=a,X=x]\n\\]\n\n\\(Y\\) は結果変数、\\(\\mu_a(x)\\) は属性と介入条件ごとの結果の条件付き平均、\\(V(\\delta)\\) は新方針の期待成果です。\n\n上式は原著の式(2)に対応する結果回帰表現です。式(3)は逆確率重み付け（IPW-IPS）による別の識別表現です（原著の記号をここでの \\(e,\\delta\\) に対応させています）。\n\n\\[\nV(\\delta)=E\\left[\\frac{Y\\{\\delta(X)A+1-A\\}}{\\delta(X)e(X)+1-e(X)}\\right].\n\\]\n\n\\(\\delta(X)>0\\) は属性ごとの倍率。これは元の傾向スコアを単純に逆数化する式ではありません。因果的な解釈には整合性（介入バージョンが一意、個人間干渉なし）と条件付き交換可能性（観測属性で調整した後に未観測交絡がないこと）が必要です。観測されない介入条件の項は、対応する重みがゼロである場合に寄与しないものとします。\n\n### 4. どうやって有効だと検証した？\n\n学会の公開情報では、以下が研究の中心となっています。\n\n- 確率的な施策方針の識別条件の導出。\n- セミパラメトリック効率性理論に基づく推定量の構築。\n- 数値実験による有限標本での性能評価。\n\n原著§2.1–§3.1、命題1、式(1)〜(3)で同定条件とOR-IPSおよびIPW-IPSの価値表現を確認。§3.2では効率的影響関数を利用したバイアス補正型のone-step推定量を導いています。\n\n§6.1 Fig. 1aは公平性制約のシミュレーション（n=1,000、100回反復、demographic parity閾値0.01）で、傾向スコアの半数が0.06未満。OR-IPSとone-stepが高い政策価値を示し、IPW-IPSは変動が大きい結果。従来のIPW/AIPWは傾向スコアの推定値が0の場合に計算不能となる場合があります。\n\n§6.2 Fig. 1b は米国130施設の糖尿病患者データ（1999〜2008）の7共変量を利用した半合成データ。各回学習500・評価2,000、50回反復。潜在アウトカムは生成しており、臨床的な治療効果の実測ではありません。点推定のグラフ読取値は記載しません。\n\n### 5. 議論はある？\n\nPositivityの問題を緩和できても、未観測交絡まで解決できるわけではありません。\n\nまた、過去に介入確率がゼロだった顧客層に新たに介入する効果を識別する方法でもありません。\n\nその代わり、現行施策を段階的に変更するという、より現実的な意思決定に対応できます。\n\n**分析できないから施策を断念するのではなく、分析可能かつ実行可能な施策に再設計する。** ここに実務的な学びがあります。\n\n### 6. 次読むべき論文は？\n\nEdward H. Kennedy（2019）, *Nonparametric Causal Effects Based on Incremental Propensity Score Interventions*。介入確率を変化させる因果推論の理論的基礎を学ぶための文献です。\n\n**この論文から学ぶ研究の型**\n\n識別仮定が満たせないとき、推定手法だけでなく、推定対象や意思決定の選択肢自体を再設計する。",
+    "source_url": "https://proceedings.mlr.press/v238/zhao24a/zhao24a.pdf",
+    "doi_candidate": "",
+    "source_heading_count": 6,
+    "verification": "primary_source_key_sections_audited",
+    "title_ja_status": "provisional_translation",
+    "publication_status": "approved",
+    "substantive_verification": "partially_checked_against_primary_sources",
+    "original_review": {
+      "source_url": "https://proceedings.mlr.press/v238/zhao24a/zhao24a.pdf",
+      "locator": "§2.1–2.2 式(1)・§3.1 Proposition 1 式(2)–(3)・§3.2・§6.1–6.2 Fig. 1",
+      "scope": "原著指定箇所の問題設定・識別仮定・記載式と主要結果を照合。論文全文・全付録や全推定値の照合ではない。"
+    },
+    "original_review_checked_on": "2026-12-25",
+    "quality_review": {
+      "schema_version": 1,
+      "approved": true,
+      "reviewed_on": "2026-12-25",
+      "checks": {
+        "bibliography": true,
+        "rq_and_design": true,
+        "identification_and_limitations": true,
+        "quantitative_claims": true,
+        "equations": true,
+        "markdown_and_links": true
+      },
+      "evidence": [
+        {
+          "type": "design",
+          "source_url": "https://proceedings.mlr.press/v238/zhao24a/zhao24a.pdf",
+          "locator": "§2.1–2.2 式(1)・§3.1 Proposition 1 式(2)–(3)・§3.2・§6.1–6.2 Fig. 1",
+          "claim": "個別倍率δ(X)による確率的介入、整合性と未観測交絡なし、OR-IPS/IPW-IPS で価値を識別。"
+        },
+        {
+          "type": "result",
+          "source_url": "https://proceedings.mlr.press/v238/zhao24a/zhao24a.pdf",
+          "locator": "§2.1–2.2 式(1)・§3.1 Proposition 1 式(2)–(3)・§3.2・§6.1–6.2 Fig. 1",
+          "claim": "Fig. 1a n=1000、100反復、半数の傾向スコア<0.06。Fig. 1b は50反復・学習500/評価2000の半合成データであり、潜在結果はシミュレーション。"
+        }
+      ]
+    }
+  },
+  {
+    "paper_id": "digest-20261225-03",
+    "digest_category": "decision",
+    "title_candidate": "A scientific approach to entrepreneurial decision-making: Large-scale replication and extension",
+    "title_ja": "起業家の意思決定における科学的アプローチ：大規模追試と拡張",
+    "source_date": "2026-12-25",
+    "source_weeks": [
+      "W52"
+    ],
+    "rq_candidate": "起業家に科学的な仮説形成・検証を教えると継続・撤退・方向転換・事業成果はどう変化するか。",
+    "hypothesis_candidate": "科学的な探索と方法的懐疑によって意思決定が変わるという理論的説明。個別メカニズムの因果識別とは異なる。",
+    "method_keywords": [
+      "RCT",
+      "entrepreneurial decision making",
+      "intention to treat",
+      "探索"
+    ],
+    "source_text": "**A scientific approach to entrepreneurial decision-making: Large-scale replication and extension**\n\n**起業家の意思決定における科学的アプローチ：大規模追試と拡張**\n\nArnaldo Camuffo, Alfonso Gambardella, Danilo Messinese, Elena Novelli, Emilio Paolucci & Chiara Spina（2024）\n\nStrategic Management Journal, 45(6), pp.1209–1237\n\n2024年3月25日公開\n\n[原著PDF](https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/smj.3580)\n\n**Research Question**\n\n起業家に科学的な仮説形成・検証方法を教えることで、事業アイデアの継続・撤退・方向転換・事業成果はどのように変化するか。\n\n**RQの面白さ**\n\n科学的な検証を行えば事業が成功するという単純な問いではなく、科学的な検証によって事業探索のプロセスそのものがどう変化するかを扱っている。\n\n**主な理論的命題（要約）**\n\n科学的アプローチは、効率的な探索（Efficient Search）と方法的懐疑（Methodic Doubt）を通じて、起業家の事業判断に影響する。\n\n### 1. どんなもの？\n\n起業家が事業アイデアを検討するときに、仮説を明示し、必要な情報を集め、検証結果に応じて判断する方法を教える研究です。\n\n科学的なアプローチを採用した企業と比較群について、その後の事業行動や成果を比較しています。\n\n### 2. 先行研究と比べてどこがすごい？\n\n2020年に発表された先行研究を、4つのRCT、759社という規模で追試・拡張しています。\n\nさらに、事業の成功・失敗だけでなく、成功に至るまでの探索行動に注目しています。\n\n### 科学的アプローチが作用するメカニズム\n\n**科学的な仮説形成・検証 → 効率的な探索（Efficient Search）と方法的懐疑（Methodic Doubt）→ 継続・方向転換・撤退。** 原著§4・7を整理した概念的な説明であり、メカニズムの個別の因果効果が識別されたことを意味しません。\n\n### 3. 技術や手法のキモはどこ？\n\n#### 事業判断を確率と閾値で捉える\n\n原著Section 7、Figure 3では、起業家の判断を段階的な探索としてモデル化しています。\n\n記号を簡略化すると、\n\n\\[\np_i=P(\\text{事業成功}\\mid I_i)\n\\]\n\nと表現できます。\n\n| 記号 | 意味 |\n|--------|--------|\n| \\(i\\) | 現在の事業探索段階 |\n| \\(I_i\\) | 現時点までに得た情報 |\n| \\(p_i\\) | 現在のアイデアの主観的成功確率 |\n| \\(p^*\\) | 事業を進めるための閾値 |\n| \\(\\hat p_{i+1}\\) | 次のアイデアを探索した場合に期待する成功確率 |\n\nこれらを用いて、事業判断を次のように整理できます。\n\n- 現在のアイデアの成功確率が閾値以上：継続。\n- 現在は閾値未満で次の候補に可能性がある：方向転換。\n- 現在も次の候補も閾値に届かない：撤退。\n\n原著Figure 3の考え方を簡略化した説明であり、境界条件や複数の将来候補を含む厳密なモデルの再現ではありません。\n\nこのモデルが興味深いのは、現在のアイデアの評価だけでなく、**次の選択肢にどの程度の可能性があるか**も判断に含めていることです。\n\n### 4. どうやって有効だと検証した？\n\n4つのRCTを統合した研究です（ミラノ2016/2017、トリノ2018、ロンドン2019）。両群が同じテーマ・回数の研修を受講し、介入群だけに理論から検証可能な仮説を導き、検証に合わせて信念を修正するよう指導しました。比較群は同様の手法を自由に利用します（§5.4–5.5）。\n\n対象企業759社。各RCTの観測数（原著Table 6）：116、250、132、261。\n\nTable 2の統合OLSでは事業アイデア終了の確率が+9.8ポイント（p=.001）。§6.2では1回の大幅な方向転換の確率が+8.3ポイント（p=.003）で、0回または2回の効果は精密ではなく、結果は少数回の方向転換を促す説明と整合的です。\n\nさらに、原著Section 6.3、Table 6では、観測期間中の累積売上について探索的な分析が行われています。\n\n**科学的アプローチによる累積売上の推定差：+€6,999（全759社のOLS回帰係数、p=0.030）。** 各試験の最終観測日までの売上です。\n\n---\n\n| 試験 | 推定差 | p値 |\n|--------|--------|--------|\n| RCT 1 | €10,799 | 0.125 |\n| RCT 2 | €1,517 | 0.136 |\n| RCT 3 | €3,254 | 0.027 |\n| RCT 4 | €12,228 | 0.164 |\n\n出典：原著Table 6。金額は整数に丸めた。信頼区間は今回未照合。\n\n売上への影響は著者が事前に予測した仮説ではなく、探索的に検討した結果です。また、売上の増加は利益やROIの増加と同義ではありません。\n\n### 5. 議論はある？\n\n今回の研究構想との関係では、次の区別が重要です。\n\n| 本研究が検証していること | さらに検証したいこと |\n|--------|--------|\n| 科学的アプローチ全体の効果 | 因果推論結果の提供方法だけの効果 |\n| 事業アイデアの中止・方向転換 | 中止・方向転換の合理性 |\n| 売上への影響 | 利益・学習価値への影響 |\n| 起業家への教育介入 | 企業内の経営意思決定への情報介入 |\n\n研修への割付効果（ITT）を推定しており、不遵守や個々の学習メカニズムを区別する必要があります。科学的アプローチによって撤退が増えたという結果は、科学的な検証が有望な事業を不当に停滞させることを示しているわけではありません。\n\nむしろ、撤退すべき事業を適切に撤退させている可能性があります。\n\nここから発展する問いは、**科学的な検証による撤退のうち、合理的な撤退と、可能性を過小評価した早期撤退をどのように区別するか**です。\n\n### 6. 次読むべき論文は？\n\n- Camuffo et al.（2020）, *A Scientific Approach to Entrepreneurial Decision Making: Evidence from a Randomized Control Trial*：今回の追試元となる研究。\n- March（1991）, *Exploration and Exploitation in Organizational Learning*：短期的な成果と長期的な探索・学習の関係。\n\n**この論文から学ぶ研究の型**\n\n科学的な方法を導入した効果を、最終的な事業成果だけでなく、そこに至る意思決定プロセスの変化から検証する。",
+    "source_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/smj.3580",
+    "doi_candidate": "10.1002/smj.3580",
+    "source_heading_count": 6,
+    "verification": "primary_source_key_sections_audited",
+    "title_ja_status": "provisional_translation",
+    "publication_status": "approved",
+    "substantive_verification": "partially_checked_against_primary_sources",
+    "original_review": {
+      "source_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/smj.3580",
+      "locator": "§5.4–5.5、§6.1 Table 2、§6.2 Table 5、§6.3 Table 6、§7.1 Fig. 3",
+      "scope": "原著指定箇所の問題設定・識別仮定・記載式と主要結果を照合。論文全文・全付録や全推定値の照合ではない。"
+    },
+    "original_review_checked_on": "2026-12-25",
+    "quality_review": {
+      "schema_version": 1,
+      "approved": true,
+      "reviewed_on": "2026-12-25",
+      "checks": {
+        "bibliography": true,
+        "rq_and_design": true,
+        "identification_and_limitations": true,
+        "quantitative_claims": true,
+        "equations": true,
+        "markdown_and_links": true
+      },
+      "evidence": [
+        {
+          "type": "design",
+          "source_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/smj.3580",
+          "locator": "§5.4–5.5、§6.1 Table 2、§6.2 Table 5、§6.3 Table 6、§7.1 Fig. 3",
+          "claim": "4 RCT・759社。同じ研修テーマを両群に提供し、仮説形成・科学的検証を促す群と通常利用群を比較。"
+        },
+        {
+          "type": "result",
+          "source_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/smj.3580",
+          "locator": "§5.4–5.5、§6.1 Table 2、§6.2 Table 5、§6.3 Table 6、§7.1 Fig. 3",
+          "claim": "Table 2 終了率 +9.8pp (p=.001)；§6.2 方向転換1回 +8.3pp (p=.003)；Table 6 累積売上差 €6999.327 (p=.030)、探索的。"
+        }
+      ]
+    }
+  },
+  {
+    "paper_id": "digest-20261225-04",
+    "digest_category": "decision",
+    "title_candidate": "The effects of communicating uncertainty on public trust in facts and numbers",
+    "title_ja": "不確実性を伝えることが、事実や数値への信頼に与える影響",
+    "source_date": "2026-12-25",
+    "source_weeks": [
+      "W52"
+    ],
+    "rq_candidate": "科学的な数値に不確実性を明示すると、人々の数値や提供者への信頼は低下するか。",
+    "hypothesis_candidate": "不確実性の伝え方によって知覚される不確実性と信頼が異なる（中心命題の解釈）。",
+    "method_keywords": [
+      "ランダム化実験",
+      "uncertainty communication",
+      "認知",
+      "信頼"
+    ],
+    "source_text": "**The effects of communicating uncertainty on public trust in facts and numbers**\n\n**不確実性を伝えることが、事実や数値への信頼に与える影響**\n\nAnne Marthe van der Bles, Sander van der Linden, Alexandra L. J. Freeman & David J. Spiegelhalter（2020）\n\nPNAS, 117(14), pp.7672–7683\n\n2020年3月23日公開\n\n[原著](https://doi.org/10.1073/pnas.1913678117) ｜ [研究データ（OSF）](https://doi.org/10.17605/OSF.IO/MT6S7)\n\n**Research Question**\n\n科学的な数値に含まれる不確実性を明示すると、人々の情報や情報提供者に対する信頼は低下するのか。\n\n**RQの面白さ**\n\n不確実性を正直に伝えるという科学的な望ましさと、情報を信頼してもらうというコミュニケーション上の望ましさが、両立するかを検証している。\n\n**中心命題（解釈）**\n\n不確実性の提示が信頼に与える影響は、単に不確実性を開示するか否かだけでなく、その提示方法にも依存する。\n\n### 1. どんなもの？\n\n科学的な情報を提供する際、推定値だけを伝える場合と、不確実性も併せて伝える場合とで、人々の信頼がどのように変化するかを検証した研究です。\n\n### 2. 先行研究と比べてどこがすごい？\n\n不確実性を伝えることが信頼を損なうという懸念を、実験的に検証可能な問いへ落とし込んでいます。\n\nさらに、不確実性の伝え方を区別しています。\n\n### 情報提供方法の違い\n\n条件A：点推定のみ\n\n# 効果 ＋2.0pt\n\n施策によって利用率が改善したと推定されます。\n\n条件B：言語による不確実性の提示\n\n# 効果 ＋2.0pt\n\nただし、この推定値には相応の不確実性があります。\n\n条件C：数値による不確実性の提示\n\n# 効果 ＋2.0pt\n\n95%信頼区間：0.5〜3.5pt\n\n企業の施策評価に置き換えた独自の実験刺激例。原著で使用された数値・文章ではない。\n\n### 3. 技術や手法のキモはどこ？\n\n情報内容をできる限り共通にし、不確実性の提示方法を変化させることで、その影響を検証しています。\n\n| 工程 | 内容 |\n|--------|--------|\n| RQ | 不確実性の開示は信頼を損なうか |\n| 中心命題 | 提示形式によって信頼への影響が異なる |\n| データ | 実験参加者による情報の評価 |\n| 研究デザイン | 不確実性の提示条件を操作 |\n| 比較 | 数値的提示・言語的提示など |\n| Outcome | 不確実性の認識・情報への信頼など |\n\nポイントは、以下の二つを分けて測定することです。\n\n\\[\n\\text{不確実性の認識}\n\\neq\n\\text{情報への信頼}\n\\]\n\n不確実性を強く認識したからといって、必ずしも情報への信頼が同じ程度低下するとは限りません。\n\n### 4. どうやって有効だと検証した？\n\nオンライン実験4件（n=4,249）、BBC Newsウェブサイトのフィールド実験1件（n=1,531）、計5,780人。\n\n**原著で報告された主な結果**\n\n- 不確実性を提示すると、参加者は数値の不確実性をより強く認識した。\n- 数値による不確実性の提示が信頼に与える影響は小さかった。\n- 話題に対する事前の信念は信頼と関連したが、不確実性提示への反応を変えるという結果は得られなかった。\n\nBBC Newsのウェブサイトを用いたフィールド実験も含まれています。\n\n原著Experiment 5のMethodsとFig. 7（pp. 7678–7679）を照合しました。BBC記事では失業率3.9%の提示方法を無作為に変更。完了1,700人から技術的な表示不具合等による除外後、1,531人（点推定520、数値範囲と言語463、言語470）を分析しています。\n\n| 主な比較 | 結果 |\n|---|---|\n| 不確実性の認識（数値範囲＋言語 vs 点） | 平均3.56 vs 3.31、差0.25（95% CI 0.06～0.44、d=0.19） |\n| 数値に対する信頼（三群ANOVA） | p=0.30 |\n| 統計作成者への信頼（三群ANOVA） | p=0.29 |\n\n数値範囲は不確実性をより認識させた一方、信頼の三群差を統計的に検出しませんでした。信頼の差がゼロという同等性の証明ではありません。図表の数値は実験5の結果で、経営判断の質や施策採用率は測定していません。\n\n### 5. 議論はある？\n\n本研究は主に情報への信頼を扱っており、経営意思決定の品質を直接検証したものではありません。\n\nまた、信頼が維持されることと、施策の採択率が維持されることは異なります。\n\n今回の研究構想に接続すると、以下のメカニズムを分けて考えられます。\n\n**因果推論による不確実性の開示**\n\n**正の経路**\n\n透明性の向上\n\nリスクの適切な認識\n\n判断の改善\n\n**負の経路**\n\n認知負荷の増加\n\n過度な慎重化\n\n判断の停滞\n\n**最終的な意思決定品質への影響は？**\n\n今回の研究構想への発展案。原著がこの両経路を実証したわけではない。\n\nこの正負の経路を競合メカニズムとして設定すれば、不確実性の開示が意思決定に与える影響を、単なる採択率の変化以上に深く研究できそうです。\n\n### 6. 次読むべき論文は？\n\n- Fischhoff & Davis（2014）, *Communicating Scientific Uncertainty*：意思決定の種類と不確実性の伝え方。\n- Kale, Kay & Hullman（2020）, *Visual Reasoning Strategies for Effect Size Judgments and Decisions*：統計情報の理解と意思決定品質の関係。\n\n**この論文から学ぶ研究の型**\n\n科学的に望ましい行為が、人間の認知や行動に対しても望ましい結果を生むとは限らない。その関係を情報提供の実験によって検証する。",
+    "source_url": "https://www.pnas.org/doi/pdf/10.1073/pnas.1913678117",
+    "doi_candidate": "10.1073/pnas.1913678117",
+    "source_heading_count": 6,
+    "verification": "primary_source_key_sections_audited",
+    "title_ja_status": "provisional_translation",
+    "publication_status": "approved",
+    "substantive_verification": "partially_checked_against_primary_sources",
+    "original_review": {
+      "source_url": "https://www.pnas.org/doi/pdf/10.1073/pnas.1913678117",
+      "locator": "Abstract、Experiment 5 Methods、Results/Fig. 7、Discussion",
+      "scope": "原著指定箇所の問題設定・識別仮定・記載式と主要結果を照合。論文全文・全付録や全推定値の照合ではない。"
+    },
+    "original_review_checked_on": "2026-12-25",
+    "quality_review": {
+      "schema_version": 1,
+      "approved": true,
+      "reviewed_on": "2026-12-25",
+      "checks": {
+        "bibliography": true,
+        "rq_and_design": true,
+        "identification_and_limitations": true,
+        "quantitative_claims": true,
+        "equations": true,
+        "markdown_and_links": true
+      },
+      "evidence": [
+        {
+          "type": "design",
+          "source_url": "https://www.pnas.org/doi/pdf/10.1073/pnas.1913678117",
+          "locator": "Abstract、Experiment 5 Methods、Results/Fig. 7、Discussion",
+          "claim": "4オンライン実験 n=4249＋BBCフィールド実験 n=1531、点推定のみ・言語・数値範囲＋言語を比較。"
+        },
+        {
+          "type": "result",
+          "source_url": "https://www.pnas.org/doi/pdf/10.1073/pnas.1913678117",
+          "locator": "Abstract、Experiment 5 Methods、Results/Fig. 7、Discussion",
+          "claim": "Fig. 7 BBC実験で知覚差0.25（95%CI 0.06–0.44）、信頼の3群ANOVA p=.30（数値）、.29（出所）。同等性の証明ではない。"
+        }
+      ]
+    }
+  }
+]
