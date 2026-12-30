@@ -1,0 +1,286 @@
+[
+  {
+    "paper_id": "digest-20261230-01",
+    "digest_category": "causal",
+    "title_candidate": "Confounding-Robust Policy Improvement",
+    "title_ja": "未観測交絡に頑健な施策改善",
+    "source_date": "2026-12-30",
+    "source_weeks": [
+      "W53"
+    ],
+    "rq_candidate": "未観測交絡によって施策の因果効果を点識別できない場合でも、現行方針より悪化させない施策を学習できるか。",
+    "hypothesis_candidate": "正式な実証仮説ではなく中心命題の解釈：許容する交絡の範囲内で最悪の相対損失を最小化すれば、有限標本誤差を考慮したうえで現状より悪化するリスクを制御できる。",
+    "method_keywords": [
+      "policy learning",
+      "未観測交絡",
+      "感度分析",
+      "minimax regret",
+      "IPW",
+      "部分識別"
+    ],
+    "source_text": "### 1. どんなもの？\n\n**著者・書誌：** Nathan Kallus, Angela Zhou。NeurIPS 2018の同名研究を拡張した著者稿 arXiv:1805.08593v3（2019年11月4日）。掲載版は Minimax-Optimal Policy Learning Under Unobserved Confounding, Management Science 67(5), 2870–2890 (2021), DOI 10.1287/mnsc.2020.3699。以下はv3の節・式番号で照合。\n\n[原著](https://arxiv.org/html/1805.08593)\n\n**Research Question：** 未観測交絡によって施策の因果効果を点識別できない場合でも、現行方針より悪化させない施策を学習できるか。\n\n**RQの面白さ：** 効果の識別と、現行施策から改善するための意思決定を分け、後者に必要な情報を取り出す。\n\n**仮説・中心命題：** 正式な実証仮説ではなく中心命題の解釈：許容する交絡の範囲内で最悪の相対損失を最小化すれば、有限標本誤差を考慮したうえで現状より悪化するリスクを制御できる。\n\n未観測交絡がある観測データでは、推定された介入効果が正でも、それを使って施策を割り当てると現行施策より悪くなる可能性がある。本研究は平均効果を一つに決める代わりに、基準方針と比較した最悪の場合の損失を抑える。\n\n### 2. 先行研究と比べてどこがすごい？\n\n通常のIPWやCATEに基づく方針学習は、観測した属性で交絡が解消されることに依存する。本研究では、真の割付確率が観測属性だけで求めた値からどれほどずれるかを感度パラメータで制約し、その範囲を通じて方針を比較する。\n\n| 観点 | 通常の方針学習 | 本研究 |\n|---|---|---|\n| 目標 | 期待損失の推定値を最小化 | 基準方針との最悪相対損失を最小化 |\n| 識別 | 交絡なしを仮定 | 交絡の許容範囲を仮定 |\n| 選択 | 最適と推定した方針 | 改善を支持できない場合は基準に戻る選択も可能 |\n\n### 3. 技術や手法のキモはどこ？\n\nRQ → 頑健に改善できるか → 観測された属性・処置・アウトカム → 割付の感度モデルと基準方針 → 最悪相対損失の最小化 → 改善保証の評価。\n\n#### 算式の説明\n\n著者稿式(2)–(5)の考え方。真の処置確率のオッズと名目確率のオッズの比を制限する。\n\n\\[\n\\Gamma^{-1}\\leq \\frac{(1-\\tilde e_T(X))e_T(X,Y)}\n{\\tilde e_T(X)(1-e_T(X,Y))}\\leq \\Gamma\n\\]\n\n\\(X\\) は属性、\\(T\\) は観測処置、\\(Y\\) は損失（小さいほどよい）、\\(\\tilde e_t(x)=P(T=t\\mid X=x)\\) は名目割付確率、\\(e_t(x,y)=P(T=t\\mid X=x,Y(t)=y)\\) は潜在アウトカムにも依存する真の確率。\\(Y(t)\\) は処置tの潜在アウトカム。\\(\\Gamma\\ge1\\) は仮定する交絡の強さであり、観測データから真値を直接識別するものではない。\n\n\\[\n\\widehat{\\pi}\\in\\arg\\min_{\\pi\\in\\Pi}\n\\sup_{W\\in\\mathcal W_n^\\Gamma}\\widehat R_{\\pi_0}(\\pi;W)\n\\]\n\n\\(\\pi\\) は属性別処置確率、\\(\\Pi\\) は候補方針のクラス、\\(\\pi_0\\) は基準方針、\\(W\\) は逆割付確率の重み、\\(\\mathcal W_n^\\Gamma\\) は式(3)の標本nにおける許容重み集合、\\(\\widehat R_{\\pi_0}\\) は処置群ごとに重みを正規化した相対損失の推定量。式(4)–(5)の簡潔な表記である。\\(\\pi_0\\) も候補に入れば、その推定相対損失は0なので、最小化した目的値は0以下になる。\n\n### 4. どうやって有効だと検証した？\n\nTheorem 2（§5.1）は、真の重みが許容集合に入り、有界な損失、真の割付確率の強い重なり、方針クラス等の条件が成立するとき、高確率で真の相対損失が最悪推定相対損失と標本誤差項の和以下になることを示す。標本誤差は条件下でnの平方根の逆数のオーダーで減る。\n\n§7.2ではWomen’s Health Initiativeの観測研究の完全ケース48,458人で方針を学習し、別の無作為化試験の完全ケース13,594人で、既知割付確率1/2による評価を行う。処置はエストロゲン・プロゲスチン併用、対照は非処置。損失は収縮期血圧と処置による便益の仮定値を組み合わせた \\(Y=S+T\\lambda\\)（Sは血圧、\\(\\lambda<0\\) は便益の換算値）。\n\nFig. 3の\\(\\lambda=-0.93\\)では、一定の感度範囲で頑健方針の推定相対損失が負となり、名目割付確率のIPWや因果森林の線形方針は基準より悪化した。Fig.4では便益の換算値・交絡制約により優劣が変化する。これは事後的な方針評価であり、新方針を患者に実装した結果ではない。図の効果量を読み取って臨床的な改善値とはしない。\n\n### 5. 議論はある？\n\n真の交絡が感度集合の外なら保証はない。保守的な範囲を置くほど有益な処置を見送る可能性もある。目的関数の損失と基準方針の選択が重要で、有限標本では無条件の安全性を意味しない。既存施策を基準に、どの程度の不確実性なら意思決定を変えられるかを調べる方法として有用だが、学習価値や人間の判断過程は別問題である。\n\n#### 原著照合ノート\n\n著者稿v3 §2、§4.1 式(2)–(5)、§4.2、§5.1 Theorem 2、§7.2 Fig. 3–4。定義・感度モデル・理論保証とWHIの対象・評価設計を照合。全最適化・付録・掲載版の節番号は未照合。 感度パラメータは仮定。有限標本では厳密な無害保証ではなく、臨床的効果の直接評価ではない。\n\n### 6. 次読むべき論文は？\n\n- [Minimax-Optimal Policy Learning Under Unobserved Confounding](https://doi.org/10.1287/mnsc.2020.3699)：本稿の掲載版。理論と数値比較を深める。\n- [Identification and Statistical Decision Theory](https://doi.org/10.1017/S0266466624000197)：部分識別と決定理論の違いを理解する。\n\n**この論文から学ぶ研究の型：** 因果効果そのものではなく、基準方針に対する意思決定上の損失を定義し、どの仮定で頑健な改善が可能かを調べる。",
+    "source_url": "https://arxiv.org/html/1805.08593",
+    "doi_candidate": "",
+    "source_heading_count": 6,
+    "verification": "primary_source_key_sections_audited",
+    "title_ja_status": "provisional_translation",
+    "publication_status": "approved",
+    "substantive_verification": "partially_checked_against_primary_sources",
+    "original_review": {
+      "source_url": "https://arxiv.org/html/1805.08593",
+      "locator": "著者稿v3 §2、§4.1 式(2)–(5)、§4.2、§5.1 Theorem 2、§7.2 Fig. 3–4",
+      "scope": "定義・感度モデル・理論保証とWHIの対象・評価設計を照合。全最適化・付録・掲載版の節番号は未照合。"
+    },
+    "original_review_checked_on": "2026-12-30",
+    "quality_review": {
+      "schema_version": 1,
+      "approved": true,
+      "reviewed_on": "2026-12-30",
+      "checks": {
+        "bibliography": true,
+        "rq_and_design": true,
+        "identification_and_limitations": true,
+        "quantitative_claims": true,
+        "equations": true,
+        "markdown_and_links": true
+      },
+      "evidence": [
+        {
+          "type": "design",
+          "source_url": "https://arxiv.org/html/1805.08593",
+          "locator": "著者稿v3 §2、§4.1 式(2)–(5)、§4.2、§5.1 Theorem 2、§7.2 Fig. 3–4",
+          "claim": "§4.1 式(2)–(5)：観測割付確率からのずれを許容した重みの集合、基準方針相対の損失を最小化。"
+        },
+        {
+          "type": "result",
+          "source_url": "https://arxiv.org/html/1805.08593",
+          "locator": "著者稿v3 §2、§4.1 式(2)–(5)、§4.2、§5.1 Theorem 2、§7.2 Fig. 3–4",
+          "claim": "§5.1 式(8)の有限標本保証、§7.2 完全ケース観測48,458・試験13,594、Fig.3–4の条件別比較。"
+        }
+      ]
+    },
+    "detailed_review": {
+      "status": "selected_results_checked_against_original",
+      "source_url": "https://arxiv.org/html/1805.08593",
+      "locator": "著者稿v3 §2、§4.1 式(2)–(5)、§4.2、§5.1 Theorem 2、§7.2 Fig. 3–4",
+      "scope": "定義・感度モデル・理論保証とWHIの対象・評価設計を照合。全最適化・付録・掲載版の節番号は未照合。",
+      "checked_on": "2026-12-30",
+      "limitations": [
+        "感度パラメータは仮定。有限標本では厳密な無害保証ではなく、臨床的効果の直接評価ではない。"
+      ]
+    }
+  },
+  {
+    "paper_id": "digest-20261230-02",
+    "digest_category": "causal",
+    "title_candidate": "Effect-Invariant Mechanisms for Policy Generalization",
+    "title_ja": "介入効果の不変性を利用した施策方針の一般化",
+    "source_date": "2026-12-30",
+    "source_weeks": [
+      "W53"
+    ],
+    "rq_candidate": "既存環境と新環境でアウトカム分布が異なるとき、どの条件を満たせば新環境で有効な施策方針を学習できるか。",
+    "hypothesis_candidate": "正式な実証仮説ではなく中心命題の解釈：効果不変な属性集合を識別し、条件を満たす場合は未観測の環境で最適な定数方針以上の価値を保証できる。",
+    "method_keywords": [
+      "transportability",
+      "policy generalization",
+      "effect invariance",
+      "CATE",
+      "micro-randomized trial",
+      "R-learner"
+    ],
+    "source_text": "### 1. どんなもの？\n\n**著者・書誌：** Sorawit Saengkyongam, Niklas Pfister, Predrag Klasnja, Susan Murphy, Jonas Peters。Journal of Machine Learning Research 25(34), 1–36 (2024年1月)。arXiv:2306.10983。\n\n[原著](https://www.jmlr.org/papers/volume25/23-0802/23-0802.pdf)\n\n**Research Question：** 既存環境と新環境でアウトカム分布が異なるとき、どの条件を満たせば新環境で有効な施策方針を学習できるか。\n\n**RQの面白さ：** アウトカム全体の分布が不変でなくても、処置の効果に関わる部分が不変なら意思決定に一般化できる可能性を示す。\n\n**仮説・中心命題：** 正式な実証仮説ではなく中心命題の解釈：効果不変な属性集合を識別し、条件を満たす場合は未観測の環境で最適な定数方針以上の価値を保証できる。\n\n既に介入を行った集団のデータを使い、新しい利用者、別の地域や店舗で介入方針を作る研究。新しい環境ではアウトカムの水準が異なっても、処置を変えることによる差が同じなら、その差を利用できる。\n\n### 2. 先行研究と比べてどこがすごい？\n\n予測には成果の水準全体を正確に推定することが重要だが、複数の処置の選択には、同一属性での処置の相対的な効果が重要になる。効果不変性は完全不変性より弱い条件である。\n\n説明例（原著の推定値ではない）：環境Aの処置なし平均50、処置あり55、環境Bでは30と35なら水準は違うが差はいずれも5。処置が一律に有利という意思決定は変わらない。処置コストや制約が違う場合は別途考慮する必要がある。\n\n### 3. 技術や手法のキモはどこ？\n\nRQ → どの効果が環境を越えて安定するか → 複数環境の属性・処置・成果と新環境の属性分布 → 効果不変条件・検定 → CATEをプール推定して方針を選択 → 新環境で方針評価。\n\n#### 算式の説明\n\n原著式(5)–(6)を説明するための表記。\\(e\\) は環境、\\(S\\) は属性の部分集合、\\(X^S\\) は選んだ属性、\\(t\\) は処置、\\(t_0\\) は基準処置、\\(\\pi_t\\) は常に処置tを選ぶ方針。\n\n\\[\n\\tau_e^S(x,t)=E^{e,\\pi_t}[Y\\mid X^S=x]-E^{e,\\pi_{t_0}}[Y\\mid X^S=x]\n\\]\n\n\\(Y\\) は成果で大きいほどよい。\\(E^{e,\\pi_t}\\) は環境eで方針を設定した場合の期待値。効果不変性とは全対象環境で \\(\\tau_{e_1}^S=\\tau_{e_2}^S\\) となること。Proposition 4は、条件付き期待成果を処置効果部分と環境ごとの水準部分に分解できることと同値と示す。\n\n\\[\nE^{e,\\pi_t}[Y\\mid X^S=x]=\\psi^S(x,t)+\\nu^S(x,e)\n\\]\n\n\\(\\psi^S=\\tau_e^S\\) は不変の処置効果で基準処置では0、\\(\\nu^S\\) は環境別の基準成果水準。異なる不変集合が候補となる場合、Proposition 8では新環境の属性分布を使い、期待成果の最大化に適した集合を選ぶ。新環境のYを観測しなくてもよいzero-shotの設定を扱う。\n\n### 4. どうやって有効だと検証した？\n\n- Proposition 8（式14）：不変集合が存在し、学習環境で成立した不変性が対象環境にも拡張する等の条件下で、不変集合の中で最良となる方針を識別できる。\n- Theorem 9(i)（式15）：その方針は新環境で最良の定数方針（全員同じ処置）以上の期待成果となる。さらに(ii)はAssumption 3のadversarial environmentが存在すれば、同じ新環境属性分布に整合する環境群での基準相対価値の最悪値を最大化する。\n\n§6.2–6.3：健康行動支援のHeartSteps V1は42日のマイクロランダム化試験（原試験44人、当論文の説明では37人）。アプリとのやりとりがない利用者を除外し27人を環境として分析した。平均約160時点/人、処置は歩行提案通知の有無、成果は判断時点後30分間の歩数の対数変換。Fig. 3では完全不変性の仮説は全集合で5%水準で棄却された一方、効果不変性は次の5集合で棄却されなかった。\n\n| 属性集合 | 効果不変性検定p値 |\n|---|---:|\n| 判断時刻区分(DB) | 0.61 |\n| DBと歩数変動指標(VI) | 0.58 |\n| VI | 0.53 |\n| DBと位置(LC) | 0.09 |\n| DB・LC・VI | 0.08 |\n\n§6.4は利用者1人をテストに残す交差検証と拡張データによるシミュレーションであり、新利用者への実装試験ではない。\n\n### 5. 議論はある？\n\n検定で棄却されなかったことは、効果が同じであることの証明ではない。観測環境の不変性が新環境にも成立することや、繰返し測定の時間依存、利用者の選択、効果モデルの仮定が重要。合わない属性を無条件に捨てると、むしろ方針が劣る場合がある。ベストな方針の識別に必要な仮定を、予測全体の識別から切り離す発想を学べる。\n\n#### 原著照合ノート\n\n§2.2 Definition 3、Proposition 4、§3 Proposition 8・Theorem 9、§6.2–6.4 Fig. 3。掲載版の主要式・定理条件、HeartStepsの対象・検定と事後シミュレーション設計を照合。全証明・シミュレーション値は未照合。 不棄却は不変性の証明でない。新環境での転移仮定、時系列依存、シミュレーションの限界。\n\n### 6. 次読むべき論文は？\n\n- [HeartSteps V1 原試験](https://doi.org/10.1093/abm/kay067)：実際のマイクロランダム化試験の介入・評価の設計を読む。\n- [Learning When-to-Treat Policies](https://doi.org/10.1080/01621459.2020.1831925)：時点ごとの介入選択と時系列の方針学習を比較する。\n\n**この論文から学ぶ研究の型：** 環境を越えて何が同じでなければならないかを意思決定目標から逆算し、完全な分布の共通性より弱い仮定で研究を設計する。",
+    "source_url": "https://www.jmlr.org/papers/volume25/23-0802/23-0802.pdf",
+    "doi_candidate": "",
+    "source_heading_count": 6,
+    "verification": "primary_source_key_sections_audited",
+    "title_ja_status": "provisional_translation",
+    "publication_status": "approved",
+    "substantive_verification": "partially_checked_against_primary_sources",
+    "original_review": {
+      "source_url": "https://www.jmlr.org/papers/volume25/23-0802/23-0802.pdf",
+      "locator": "§2.2 Definition 3、Proposition 4、§3 Proposition 8・Theorem 9、§6.2–6.4 Fig. 3",
+      "scope": "掲載版の主要式・定理条件、HeartStepsの対象・検定と事後シミュレーション設計を照合。全証明・シミュレーション値は未照合。"
+    },
+    "original_review_checked_on": "2026-12-30",
+    "quality_review": {
+      "schema_version": 1,
+      "approved": true,
+      "reviewed_on": "2026-12-30",
+      "checks": {
+        "bibliography": true,
+        "rq_and_design": true,
+        "identification_and_limitations": true,
+        "quantitative_claims": true,
+        "equations": true,
+        "markdown_and_links": true
+      },
+      "evidence": [
+        {
+          "type": "design",
+          "source_url": "https://www.jmlr.org/papers/volume25/23-0802/23-0802.pdf",
+          "locator": "§2.2 Definition 3、Proposition 4、§3 Proposition 8・Theorem 9、§6.2–6.4 Fig. 3",
+          "claim": "§2.2 式(5)–(6)、§3 Assumptions 1–3、Prop.8：環境別効果の不変性、ターゲット属性の分布を用いる。"
+        },
+        {
+          "type": "result",
+          "source_url": "https://www.jmlr.org/papers/volume25/23-0802/23-0802.pdf",
+          "locator": "§2.2 Definition 3、Proposition 4、§3 Proposition 8・Theorem 9、§6.2–6.4 Fig. 3",
+          "claim": "Theorem 9の条件付き保証、§6.2–3 37人の42日試験から27人を分析、Fig.3で5属性集合が5%水準で棄却されず。"
+        }
+      ]
+    },
+    "detailed_review": {
+      "status": "selected_results_checked_against_original",
+      "source_url": "https://www.jmlr.org/papers/volume25/23-0802/23-0802.pdf",
+      "locator": "§2.2 Definition 3、Proposition 4、§3 Proposition 8・Theorem 9、§6.2–6.4 Fig. 3",
+      "scope": "掲載版の主要式・定理条件、HeartStepsの対象・検定と事後シミュレーション設計を照合。全証明・シミュレーション値は未照合。",
+      "checked_on": "2026-12-30",
+      "limitations": [
+        "不棄却は不変性の証明でない。新環境での転移仮定、時系列依存、シミュレーションの限界。"
+      ]
+    }
+  },
+  {
+    "paper_id": "digest-20261230-03",
+    "digest_category": "decision",
+    "title_candidate": "Generative AI at Work",
+    "title_ja": "職場で生成AIを導入すると何が変わるか",
+    "source_date": "2026-12-30",
+    "source_weeks": [
+      "W53"
+    ],
+    "rq_candidate": "実際の職場に生成AI支援を導入すると生産性、能力差、学習はどのように変化するか。",
+    "hypothesis_candidate": "著者が正式な仮説として提示したものではなく中心命題の解釈：AIへのアクセスの効果は事前の熟練度・経験によって異なり、AIからの学習が一部に生じる可能性がある。",
+    "method_keywords": [
+      "生成AI",
+      "生産性",
+      "差の差法",
+      "異質性",
+      "学習",
+      "event study"
+    ],
+    "source_text": "### 1. どんなもの？\n\n**著者・書誌：** Erik Brynjolfsson, Danielle Li, Lindsey Raymond。The Quarterly Journal of Economics 140(2), 889–942 (2025年5月; オンライン2025年2月4日), DOI 10.1093/qje/qjae044。\n\n[原著](https://academic.oup.com/qje/article/140/2/889/7990658)\n\n**Research Question：** 実際の職場に生成AI支援を導入すると生産性、能力差、学習はどのように変化するか。\n\n**RQの面白さ：** 平均生産性の改善だけではなく、どの従業員が恩恵を受け、支援がなくなったときも成果が維持されるかを調べる。\n\n**仮説・中心命題：** 著者が正式な仮説として提示したものではなく中心命題の解釈：AIへのアクセスの効果は事前の熟練度・経験によって異なり、AIからの学習が一部に生じる可能性がある。\n\n生成AIがカスタマーサポート担当者に応答案を提示する職場で、利用可能になった時期の違いを利用して、AIの導入効果を調べた研究。AIによる効率化に加えて、従業員の経験・技能による差やAIから学ぶ可能性を研究している。\n\n### 2. 先行研究と比べてどこがすごい？\n\n実験室で短時間の文章作成を行わせるのではなく、現場で実際に生産された業務ログを利用する。時間当たり解決数という生産性指標だけでなく、処理時間、解決率、顧客満足度も別々に測定することで、速さと品質のトレードオフを可視化する。\n\n### 3. 技術や手法のキモはどこ？\n\n| 段階 | 内容 |\n|---|---|\n| RQ | 生成AIの効果と能力差・学習 |\n| 命題 | 事前経験と技能によって効果が異なる |\n| データ | 従業員別業務履歴・AI利用可能日・勤続期間 |\n| 設計 | 段階的導入による差の差法 |\n| 分析 | 固定効果、イベントスタディ、技能別比較 |\n| 結果 | 平均解決数と技能別の効果、障害時の処理時間 |\n\n掲載版式(1)：\n\n\\[\ny_{it}=\\delta_t+\\alpha_i+\\beta AI_{it}+\\gamma X_{it}+\\epsilon_{it}\n\\]\n\n\\(i\\) は従業員、\\(t\\) は年月、\\(y_{it}\\) は業務成果（月次の主指標は時間当たり解決数）、\\(AI_{it}\\) はAIが利用可能になっていれば1、\\(\\delta_t\\) は年月固定効果、\\(\\alpha_i\\) は従業員固定効果、\\(X_{it}\\) は勤続月固定効果を含む調整変数、\\(\\gamma\\) はその係数、\\(\\beta\\) は導入効果の回帰係数、\\(\\epsilon_{it}\\) は誤差。従業員月を等しく重み付けし、従業員レベルで標準誤差をクラスタ化する。識別には比較群の平行トレンド等が必要。段階導入時の効果の異質性を考慮したイベントスタディや代替推定量も比較している。\n\n### 4. どうやって有効だと検証した？\n\n掲載版は5,172人の担当者を分析。主結果はTable II、列3。\n\n| 指標 | 原著結果 |\n|---|---:|\n| 時間当たり解決数の推定差 | +0.301件/時 |\n| クラスタ標準誤差 | 0.0329 |\n| 分析観測数 | 12,295従業員月 |\n| 導入前平均比 | +15.2% |\n\nFig. IIIでは事前技能の最下位五分位で+0.5件/時、約36%の生産性改善が報告され、最上位の解決率・顧客満足度には小さな低下もあった。観察される異質性は、事前技能そのものを無作為化した効果ではない。\n\nFig. VIIではシステム障害時にAI支援ができないチャットを調べ、AI利用可能な期間を経た担当者でも処理時間が短い傾向が報告された（著者らによる約15–25%の処理時間低下）。ただし障害時の推定値は不安定で、チャットの種類が通常時と違う可能性がある。チャット単位では解決の成否がないため品質も同時に向上したとは言えない。\n\n2023年の[NBERワーキングペーパー](https://www.nber.org/papers/w31161)は5,179人・14%と報告しており、ここでは改訂された掲載版の数値を優先した。\n\n### 5. 議論はある？\n\nAI利用時に速く仕事ができることと、AIなしでも能力を発揮できることは違う。障害時の時間短縮は学習と整合するが、長期的な能力形成や未知の事例への転移を直接証明するものではない。導入は無作為化されておらず、単一の会社・職種による研究であることにも留意する。人材育成の研究では、支援の有無を分離した試験を別途設ける価値がある。\n\n#### 原著照合ノート\n\n掲載版 §IV.C 式(1)、§V.A Table II、§V.B Fig. III–IV、§VI.B Fig. VII。掲載版の設計・主回帰・異質性・障害時の解釈を照合。全付録、個票・再推定は未照合。 非無作為導入、単一企業、障害時は処理時間のみ、長期の能力転移は未識別。\n\n### 6. 次読むべき論文は？\n\n[Noy & Zhang (2023), Experimental Evidence on the Productivity Effects of Generative Artificial Intelligence](https://doi.org/10.1126/science.adh2586)：無作為化された文章作成実験と本研究の企業内段階導入を比較する。\n\n**この論文から学ぶ研究の型：** 新技術による成果向上を測るだけでなく、誰に効果が大きいか、支援がなくても成果が持続するか、品質がどう変わるかを別々に調べる。",
+    "source_url": "https://academic.oup.com/qje/article/140/2/889/7990658",
+    "doi_candidate": "10.1093/qje/qjae044",
+    "source_heading_count": 6,
+    "verification": "primary_source_key_sections_audited",
+    "title_ja_status": "provisional_translation",
+    "publication_status": "approved",
+    "substantive_verification": "partially_checked_against_primary_sources",
+    "original_review": {
+      "source_url": "https://academic.oup.com/qje/article/140/2/889/7990658",
+      "locator": "掲載版 §IV.C 式(1)、§V.A Table II、§V.B Fig. III–IV、§VI.B Fig. VII",
+      "scope": "掲載版の設計・主回帰・異質性・障害時の解釈を照合。全付録、個票・再推定は未照合。"
+    },
+    "original_review_checked_on": "2026-12-30",
+    "quality_review": {
+      "schema_version": 1,
+      "approved": true,
+      "reviewed_on": "2026-12-30",
+      "checks": {
+        "bibliography": true,
+        "rq_and_design": true,
+        "identification_and_limitations": true,
+        "quantitative_claims": true,
+        "equations": true,
+        "markdown_and_links": true
+      },
+      "evidence": [
+        {
+          "type": "design",
+          "source_url": "https://academic.oup.com/qje/article/140/2/889/7990658",
+          "locator": "掲載版 §IV.C 式(1)、§V.A Table II、§V.B Fig. III–IV、§VI.B Fig. VII",
+          "claim": "§IV.C 式(1)：従業員月次DID、従業員・年月・勤続月固定効果、従業員クラスタSE。"
+        },
+        {
+          "type": "result",
+          "source_url": "https://academic.oup.com/qje/article/140/2/889/7990658",
+          "locator": "掲載版 §IV.C 式(1)、§V.A Table II、§V.B Fig. III–IV、§VI.B Fig. VII",
+          "claim": "Table II col.3 0.301件/時、SE 0.0329、12,295従業員月・15.2%。Fig. III最下位技能五分位+36%、Fig. VII障害時の処理時間分析。"
+        }
+      ]
+    },
+    "detailed_review": {
+      "status": "selected_results_checked_against_original",
+      "source_url": "https://academic.oup.com/qje/article/140/2/889/7990658",
+      "locator": "掲載版 §IV.C 式(1)、§V.A Table II、§V.B Fig. III–IV、§VI.B Fig. VII",
+      "scope": "掲載版の設計・主回帰・異質性・障害時の解釈を照合。全付録、個票・再推定は未照合。",
+      "checked_on": "2026-12-30",
+      "limitations": [
+        "非無作為導入、単一企業、障害時は処理時間のみ、長期の能力転移は未識別。"
+      ]
+    }
+  },
+  {
+    "paper_id": "digest-20261230-04",
+    "digest_category": "decision",
+    "title_candidate": "Poverty Impedes Cognitive Function",
+    "title_ja": "経済的困窮は認知機能を阻害するか",
+    "source_date": "2026-12-30",
+    "source_weeks": [
+      "W53"
+    ],
+    "rq_candidate": "経済的困窮と認知課題の成績の関連は、個人に固定的な能力差だけでなく、経済的な負担による認知機能の変化で説明できるか。",
+    "hypothesis_candidate": "著者の仮説：貧困は認知機能を直接阻害する。経済的な懸念で注意・認知資源が使われるというメカニズムを提示する。",
+    "method_keywords": [
+      "認知負荷",
+      "貧困",
+      "ランダム化実験",
+      "同一人物比較",
+      "固定効果",
+      "交互作用"
+    ],
+    "source_text": "### 1. どんなもの？\n\n**著者・書誌：** Anandi Mani, Sendhil Mullainathan, Eldar Shafir, Jiaying Zhao。Science 341(6149), 976–980 (2013年8月30日), DOI 10.1126/science.1238041。\n\n[原著](https://scholar.harvard.edu/files/sendhil/files/976.full_.pdf)\n\n**Research Question：** 経済的困窮と認知課題の成績の関連は、個人に固定的な能力差だけでなく、経済的な負担による認知機能の変化で説明できるか。\n\n**RQの面白さ：** 観測された能力発揮を個人の能力だけに帰属させず、同じ人でも状況によって変わるという競合説明を検討する。\n\n**仮説・中心命題：** 著者の仮説：貧困は認知機能を直接阻害する。経済的な懸念で注意・認知資源が使われるというメカニズムを提示する。\n\n経済的な困りごとに注意が占有されると、別の課題で能力を十分に発揮できないのではないか。この仮説を、米国のショッピングモールの実験とインドの農家の収穫前後比較という二つの種類の研究で検討した。\n\n### 2. 先行研究と比べてどこがすごい？\n\n所得が低い人と高い人を単純に比較すると、教育、健康、家族背景などの違いも混ざる。そこで同じ所得層内で想起させる経済的負担を変え、さらに所得が変動する同じ農家を異なる時期に測定した。各研究デザインの限界を他方で部分的に補う。\n\n### 3. 技術や手法のキモはどこ？\n\n実験では負担の大きいシナリオと小さいシナリオを無作為割付する。所得は実測し、等価所得の中央値で群を分けた。負担操作が所得層によって異なる効果を持つかを交互作用で検討する。\n\n農家の比較では、Table 1の回帰を次のように表せる。\n\n\\[\ny_{it}=\\alpha_i+\\beta_t+\\gamma PostHarvest_{it}+\\epsilon_{it}\n\\]\n\n\\(i\\) は農家、\\(t\\) は調査月、\\(y_{it}\\) は各認知課題の成績、\\(\\alpha_i\\) は農家固定効果、\\(\\beta_t\\) は月固定効果、\\(PostHarvest_{it}\\) は収穫後なら1、\\(\\gamma\\) は調整済み前後差、\\(\\epsilon_{it}\\) は誤差。収穫の時期が農家間で異なることを利用する。ただし、これだけで収穫と同時に変わるすべての要因を除けるわけではない。\n\n### 4. どうやって有効だと検証した？\n\n実験1（101人）：金銭的に負担が大きい例（車の修理1,500ドル）と小さい例（150ドル）を無作為に割り付けた。負担小では所得層間の差が明確でなく、負担大で低所得層の成績が低かった。Raven図形課題では所得層×負担の交互作用F(1,97)=5.12、p=.03、認知制御課題ではF(1,97)=7.86、p<.01。負担の提示を無作為化した結果であり、所得水準を変える介入ではない。別実験では非金銭シナリオや正答への報酬等を用い、競合説明を検討した。\n\nインド・タミルナードゥ州の54村でサトウキビ農家464人を対象に、2010年の4か月間に収穫前後の調査をした。Fig.4と本文の未調整前後比較：\n\n| 認知課題 | 収穫前 | 収穫後 | ペア数 |\n|---|---:|---:|---:|\n| Raven正答数 | 4.35 | 5.45 | 460 |\n| Stroop所要時間（秒、本文丸め） | 146 | 131 | 452 |\n| Stroop誤答数 | 5.93 | 5.16 | 453 |\n\n各比較p<.001。Table 1 Panel B 列1の調整済み前後差は、Raven正答数+1.367（SE 0.256、920観測）、Stroop所要時間−30.582秒（SE 5.923、904観測）、誤答数−1.818（SE 0.566、906観測）。表の観測数は人×時点。収穫作業を終えたが支払い未受領の農家に絞った列2でも類似する。学習効果を調べるため初回を遅らせた比較対象も設けた。\n\n### 5. 議論はある？\n\nシナリオの負担差は無作為化したが所得水準はそうではない。農家では収穫前後の経済状態以外の変化も残りうる。著者は栄養・労働・練習・ストレス等の別説明を検討しているが、注意資源が媒介している割合や、能力そのものが長期に変化することを識別したわけではない。認知課題の結果を意思決定の品質や恒久的IQの差に直接読み替えない。企業での人材育成なら、本人能力と成果を発揮する環境を分けて研究する発想に応用できる。\n\n#### 原著照合ノート\n\npp.976–979 The Laboratory Studies（実験1 Fig.1）、The Field Studies Fig.4、Table 1 Panel B。実験1の割付・交互作用と、農家の前後比較の対象・未調整値・固定効果回帰・頑健性を原著で照合。全補足資料や後続再現研究は未照合。 所得は無作為化していない、収穫前後の時間変動交絡が残る、認知課題成績と恒久的能力・機序は別。\n\n### 6. 次読むべき論文は？\n\n[Shah, Mullainathan & Shafir (2012), Some Consequences of Having Too Little](https://doi.org/10.1126/science.1222426)：資源制約が注意の配分や選択をどう変えるか、関連する実験を比較する。\n\n**この論文から学ぶ研究の型：** 成果差を固定的な特性と状況による変化に分け、無作為化実験と同一人物の比較を組み合わせる。異なる研究デザインで競合説明を検討する。",
+    "source_url": "https://scholar.harvard.edu/files/sendhil/files/976.full_.pdf",
+    "doi_candidate": "10.1126/science.1238041",
+    "source_heading_count": 6,
+    "verification": "primary_source_key_sections_audited",
+    "title_ja_status": "provisional_translation",
+    "publication_status": "approved",
+    "substantive_verification": "partially_checked_against_primary_sources",
+    "original_review": {
+      "source_url": "https://scholar.harvard.edu/files/sendhil/files/976.full_.pdf",
+      "locator": "pp.976–979 The Laboratory Studies（実験1 Fig.1）、The Field Studies Fig.4、Table 1 Panel B",
+      "scope": "実験1の割付・交互作用と、農家の前後比較の対象・未調整値・固定効果回帰・頑健性を原著で照合。全補足資料や後続再現研究は未照合。"
+    },
+    "original_review_checked_on": "2026-12-30",
+    "quality_review": {
+      "schema_version": 1,
+      "approved": true,
+      "reviewed_on": "2026-12-30",
+      "checks": {
+        "bibliography": true,
+        "rq_and_design": true,
+        "identification_and_limitations": true,
+        "quantitative_claims": true,
+        "equations": true,
+        "markdown_and_links": true
+      },
+      "evidence": [
+        {
+          "type": "design",
+          "source_url": "https://scholar.harvard.edu/files/sendhil/files/976.full_.pdf",
+          "locator": "pp.976–979 The Laboratory Studies（実験1 Fig.1）、The Field Studies Fig.4、Table 1 Panel B",
+          "claim": "実験1 n=101、費用大・小のシナリオ無作為化・所得中央値分割。農家464人54村を収穫前後に観測し個人・月FE。"
+        },
+        {
+          "type": "result",
+          "source_url": "https://scholar.harvard.edu/files/sendhil/files/976.full_.pdf",
+          "locator": "pp.976–979 The Laboratory Studies（実験1 Fig.1）、The Field Studies Fig.4、Table 1 Panel B",
+          "claim": "実験1 Raven交互作用F(1,97)=5.12 p=.03、農家Table1 Panel B Raven +1.367(SE .256)；Fig.4未調整4.35→5.45、n=460。"
+        }
+      ]
+    },
+    "detailed_review": {
+      "status": "selected_results_checked_against_original",
+      "source_url": "https://scholar.harvard.edu/files/sendhil/files/976.full_.pdf",
+      "locator": "pp.976–979 The Laboratory Studies（実験1 Fig.1）、The Field Studies Fig.4、Table 1 Panel B",
+      "scope": "実験1の割付・交互作用と、農家の前後比較の対象・未調整値・固定効果回帰・頑健性を原著で照合。全補足資料や後続再現研究は未照合。",
+      "checked_on": "2026-12-30",
+      "limitations": [
+        "所得は無作為化していない、収穫前後の時間変動交絡が残る、認知課題成績と恒久的能力・機序は別。"
+      ]
+    }
+  }
+]
