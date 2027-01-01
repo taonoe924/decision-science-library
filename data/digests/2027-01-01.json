@@ -1,0 +1,286 @@
+[
+  {
+    "paper_id": "digest-20270101-01",
+    "digest_category": "causal",
+    "title_candidate": "B-Learner: Quasi-Oracle Bounds on Heterogeneous Causal Effects Under Hidden Confounding",
+    "title_ja": "未観測交絡下における異質な因果効果の上下限推定",
+    "source_date": "2027-01-01",
+    "source_weeks": [
+      "W53"
+    ],
+    "rq_candidate": "未観測交絡が存在する可能性のある観察データから、属性別の因果効果について統計的に効率のよい上下限を推定できるか。",
+    "hypothesis_candidate": "正式な実証仮説ではなく中心命題の解釈：未観測交絡の強さを一定範囲に制約すれば、機械学習を用いて属性別CATEの鋭い上下限を学習できる。",
+    "method_keywords": [
+      "CATE",
+      "部分識別",
+      "感度分析",
+      "marginal sensitivity model",
+      "Neyman orthogonality",
+      "CVaR"
+    ],
+    "source_text": "### 1. どんなもの？\n\n**著者・書誌：** Miruna Oprescu, Jacob Dorn, Marah Ghoummaid, Andrew Jesson, Nathan Kallus, Uri Shalit。ICML 2023, PMLR 202:26599–26618（2023年7月）。\n\n[掲載ページ](https://proceedings.mlr.press/v202/oprescu23a.html) ・ [原著PDF](https://proceedings.mlr.press/v202/oprescu23a/oprescu23a.pdf)\n\n**Research Question：** 未観測交絡が存在する可能性のある観察データから、属性別の因果効果について統計的に効率のよい上下限を推定できるか。\n\n**RQの面白さ：** 点推定を最終目的とせず、データと仮定からどこまで支持できるかを推定対象とする。\n\n**仮説・中心命題：** 正式な実証仮説ではなく中心命題の解釈：未観測交絡の強さを一定範囲に制約すれば、機械学習を用いて属性別CATEの鋭い上下限を学習できる。\n\n健康意識等を観測しきれない企業データでは、観測属性での調整だけでは介入効果を一つに定められない。B-Learnerは未観測交絡を明示的に考慮し、条件付き平均因果効果（CATE）の識別範囲の端点を学習する。\n\n### 2. 先行研究と比べてどこがすごい？\n\n| 観点 | 通常のCATE推定 | B-Learner |\n|---|---|---|\n| 推定対象 | 属性別の点推定 | 属性別の下限・上限 |\n| 未観測交絡 | 観測属性で解消と仮定 | 強さの範囲を仮定 |\n| 施策応用 | 効果が大きい層 | 効果を頑健に支持できる層 |\n\n平均効果の感度分析を高次元の条件付き効果に発展させる。\n\n### 3. 技術や手法のキモはどこ？\n\nRQ → 下限・上限の推定 → 属性・割付・アウトカムの観測データ → 交絡の限界を仮定する → 分位点・疑似アウトカムの学習 → 真の境界との比較。\n\n#### 算式の説明\n\n\\[\n\\tau(x)=E[Y(1)-Y(0)\\mid X=x]\n\\]\n\\(X,x\\) は属性とその値、\\(Y(a)\\) は介入 \\(a\\in\\{0,1\\}\\) の潜在結果。Assumption 1は、未観測属性 \\(U\\) を加えた真の割付確率 \\(e(x,u)\\) と観測属性だけによる割付確率 \\(e(x)\\) のオッズ比を制約する。\n\n\\[\n\\Lambda^{-1}\\leq \\frac{e(x,u)/(1-e(x,u))}{e(x)/(1-e(x))}\\leq\\Lambda.\n\\]\n\n\\(\\Lambda\\ge1\\) は感度パラメータ。真の割付確率は観測データだけでは分からない。§2.1 Definition 1を簡略表記すると、観測分布と仮定に整合する候補分布の集合 \\(\\mathcal M(\\Lambda)\\) 内で\n\n\\[\n\\tau^-(x)=\\inf_{Q\\in\\mathcal M(\\Lambda)}E_Q[Y(1)-Y(0)\\mid X=x],\\quad\n\\tau^+(x)=\\sup_{Q\\in\\mathcal M(\\Lambda)}E_Q[Y(1)-Y(0)\\mid X=x].\n\\]\n\n\\(Q\\) は候補分布、\\(E_Q\\) はその分布での期待値。§2.2 Result 1は観測アウトカムの条件付き平均と、分布の上側・下側の尾部平均（CVaR）を用いて鋭い境界を表現する。§3のAlgorithm 1は交差適合で分位点等を推定し、直交性を持つ疑似アウトカムを第二段階で回帰する。Theorem 1は nuisance 推定誤差の積等で条件付きバイアスを制御する。これは有限標本で全区間が必ず真値を含むという主張ではない。\n\n**説明用の仮想例（原著値ではない）** 最低必要効果が3ポイント、ある層の識別範囲が[4,8]なら感度仮定の下で最低効果を超える。一方[−2,10]なら結論は定まらない。識別範囲から成功確率は得られず、標本誤差も別途評価する。\n\n### 4. どうやって有効だと検証した？\n\n§5.1では真の境界が計算可能な合成データで標本数100–12,800、各50シミュレーション、固定テスト400点の境界MSEを比較する（Fig.2）。§5.2のIHDPでは潜在結果をシミュレートし、推奨保留率と非保留ケースの誤推奨率を比較する。\n\n§5.3・Appendix F.3の1991年SIPP由来の401(k)適格性データ9,915観測、9共変量では、処置は加入資格、アウトカムは純金融資産。Fig.4では交絡感度を高めると推定下限が非正のケースが増え、log(Λ)=0.6（Λ≈1.82）で約半数。これは仮定した交絡強度で非正効果を排除できない推定ケースの割合であり、資産が減った人の割合や効果が負である確率ではない。\n\n### 5. 議論はある？\n\n識別上の不確実性、有限標本の推定誤差、施策の経済価値は別物である。感度パラメータは分析者の仮定で、真の交絡強度をデータから保証しない。下限以上の因果効果という主張は感度モデルが妥当な場合に限られる。上限・下限を示すだけでは人間の意思決定が改善するかも分からない。\n\n#### 原著照合ノート\n\n§2 Assumption 1・Definition 1・Result 1、§3 Algorithm 1・Theorem 1、§5.1 Fig.2、§5.2、§5.3 Fig.4、Appendix F.3。感度モデル、識別境界、学習法、合成データと401(k)適格性の結果を照合。全証明・全比較図・コード再現は未実施。 下限の非正は真の効果が負である確率ではなく、感度範囲と標本誤差は異なる。\n\n### 6. 次読むべき論文は？\n\n- [Interval Estimation of Individual-Level Causal Effects Under Unobserved Confounding](https://proceedings.mlr.press/v89/kallus19a.html)：属性別効果の感度分析の先行研究。\n- [Confounding-Robust Policy Improvement](https://arxiv.org/abs/1805.08593)：効果の範囲を方針改善へつなぐ。\n\n**この論文から学ぶ研究の型：** 点識別が難しければ推定対象を識別範囲に変え、どの程度の交絡で意思決定が変わるかを調べる。",
+    "source_url": "https://proceedings.mlr.press/v202/oprescu23a.html",
+    "doi_candidate": "",
+    "source_heading_count": 6,
+    "verification": "primary_source_key_sections_audited",
+    "title_ja_status": "provisional_translation",
+    "publication_status": "approved",
+    "substantive_verification": "partially_checked_against_primary_sources",
+    "original_review": {
+      "source_url": "https://proceedings.mlr.press/v202/oprescu23a/oprescu23a.pdf",
+      "locator": "§2 Assumption 1・Definition 1・Result 1、§3 Algorithm 1・Theorem 1、§5.1 Fig.2、§5.2、§5.3 Fig.4、Appendix F.3",
+      "scope": "感度モデル、識別境界、学習法、合成データと401(k)適格性の結果を照合。全証明・全比較図・コード再現は未実施。"
+    },
+    "original_review_checked_on": "2027-01-01",
+    "quality_review": {
+      "schema_version": 1,
+      "approved": true,
+      "reviewed_on": "2027-01-01",
+      "checks": {
+        "bibliography": true,
+        "rq_and_design": true,
+        "identification_and_limitations": true,
+        "quantitative_claims": true,
+        "equations": true,
+        "markdown_and_links": true
+      },
+      "evidence": [
+        {
+          "type": "design",
+          "source_url": "https://proceedings.mlr.press/v202/oprescu23a/oprescu23a.pdf",
+          "locator": "§2 Assumption 1・Definition 1・Result 1、§3 Algorithm 1・Theorem 1、§5.1 Fig.2、§5.2、§5.3 Fig.4、Appendix F.3",
+          "claim": "Assumption 1とDefinition 1に基づくCATE識別範囲、Algorithm 1による交差適合。"
+        },
+        {
+          "type": "result",
+          "source_url": "https://proceedings.mlr.press/v202/oprescu23a/oprescu23a.pdf",
+          "locator": "§2 Assumption 1・Definition 1・Result 1、§3 Algorithm 1・Theorem 1、§5.1 Fig.2、§5.2、§5.3 Fig.4、Appendix F.3",
+          "claim": "§5.3 Fig.4とF.3：9,915観測、log Λ=.6で下限非正が約半数。"
+        }
+      ]
+    },
+    "detailed_review": {
+      "status": "selected_results_checked_against_original",
+      "source_url": "https://proceedings.mlr.press/v202/oprescu23a/oprescu23a.pdf",
+      "locator": "§2 Assumption 1・Definition 1・Result 1、§3 Algorithm 1・Theorem 1、§5.1 Fig.2、§5.2、§5.3 Fig.4、Appendix F.3",
+      "scope": "感度モデル、識別境界、学習法、合成データと401(k)適格性の結果を照合。全証明・全比較図・コード再現は未実施。",
+      "checked_on": "2027-01-01",
+      "limitations": [
+        "下限の非正は真の効果が負である確率ではなく、感度範囲と標本誤差は異なる。"
+      ]
+    }
+  },
+  {
+    "paper_id": "digest-20270101-02",
+    "digest_category": "causal",
+    "title_candidate": "Model-Free and Model-Based Policy Evaluation when Causality is Uncertain",
+    "title_ja": "因果関係が不確実な状況における施策方針の評価",
+    "source_date": "2027-01-01",
+    "source_weeks": [
+      "W53"
+    ],
+    "rq_candidate": "複数時点で介入を繰り返すとき、未観測交絡の時間的な性質は施策方針の評価可能性にどう影響するか。",
+    "hypothesis_candidate": "正式な実証仮説ではなく中心命題の解釈：各時点で独立に発生する未観測状態と持続する未観測状態とでは、方針価値に対する頑健な下限の評価可能性が異なる。",
+    "method_keywords": [
+      "off-policy evaluation",
+      "MDP",
+      "未観測交絡",
+      "robust MDP",
+      "FQE",
+      "逐次意思決定"
+    ],
+    "source_text": "### 1. どんなもの？\n\n**著者・書誌：** David A. Bruns-Smith。ICML 2021, PMLR 139:1116–1126（2021年7月）。\n\n[掲載ページ](https://proceedings.mlr.press/v139/bruns-smith21a.html) ・ [原著PDF](https://proceedings.mlr.press/v139/bruns-smith21a/bruns-smith21a.pdf)\n\n**Research Question：** 複数時点で介入を繰り返すとき、未観測交絡の時間的な性質は施策方針の評価可能性にどう影響するか。\n\n**RQの面白さ：** 交絡の強さだけではなく、一時的か持続的かというデータ生成過程の違いに注目する。\n\n**仮説・中心命題：** 正式な実証仮説ではなく中心命題の解釈：各時点で独立に発生する未観測状態と持続する未観測状態とでは、方針価値に対する頑健な下限の評価可能性が異なる。\n\n過去の介入履歴から、未実施の継続的な施策方針を評価する研究。例えば健康アプリで通知を毎週変えると、今週の通知が来週の利用状態を変える。単発の処置効果だけでは累積施策価値を評価できない。\n\n### 2. 先行研究と比べてどこがすごい？\n\n一時的な外的ショックと、長期の健康意識等の持続的交絡を区別する。未観測状態が毎期独立同分布なら、観測状態に周辺化した遷移にマルコフ性が残る。この構造を活用するモデルベース評価と、直接価値関数を推定するFQE（Fitted Q Evaluation）の感度分析を比較する。\n\n### 3. 技術や手法のキモはどこ？\n\nRQ → 交絡の時間構造が価値推定を変える → 過去方針からの状態、行動、報酬、次状態の履歴 → iid未観測状態と感度制約 → 最悪価値の動的計算 → 方針評価の下限。\n\n#### 算式の説明\n\n§3.1の方針価値は\n\\[\nV_T^\\pi=E_\\pi\\left[\\sum_{t=0}^{T-1}\\gamma^t r_t\\right].\n\\]\n\\(\\pi\\) は観測状態に基づく評価方針、\\(T\\) は評価期間、\\(t\\) は時点、\\(r_t\\) は報酬、\\(\\gamma\\) は割引係数、\\(E_\\pi\\) は方針を実行した場合の期待値。§4 Assumption 1では未観測状態 \\(u_t\\) が毎期独立同分布と仮定され、観測状態 \\(x\\) と行動 \\(a\\) の下の周辺遷移は\n\\[\n\\bar P(x'\\mid x,a)=\\sum_{u\\in\\mathcal U}p(u)P(x'\\mid x,u,a)\n\\]\nとなる。\\(x'\\) は次状態、\\(\\mathcal U\\) は未観測状態の集合、\\(p(u)\\) はその分布、\\(P\\) は条件付き遷移確率。過去行動に未観測状態が影響するため、これも観測データから一意に決まらない。感度モデルは過去の割付（\\(\\Gamma\\)）や遷移（\\(\\Delta\\)）のずれを制約し、許容遷移の中で最悪の値を計算する。概念的な下限は \\(\\inf_{P\\in\\mathcal P}V_T^\\pi(P)\\)、\\(\\mathcal P\\) は許容する遷移モデル集合。実際の有限期間の反復下限は時点ごとの最悪モデルが異なり得るため、必ずしも鋭い境界ではない。\n\n### 4. どうやって有効だと検証した？\n\n§8.1 Table 1の4ベンチマークで交絡をもつ未観測状態を追加し、基準方針と評価方針の累積報酬を比較する。ope-mcは期間20、22状態、2行動。Fig.1では交絡を強めても頑健MDPの下限が基準方針より上にある一方、confounded FQEではこの保証はΓ<3の範囲に限られると報告される。\n\n§8.3 Table 3は交絡が単一時点に限定された別設定。ope-mcの未交絡時の評価方針価値−15.6941に対し、従来のNKYB下限−64.5040、頑健MDP下限−15.9647。各手法固有の感度モデルに対し真のパラメータを使った比較であり、単位はベンチマークの累積報酬。患者や顧客の成果ではない。\n\n### 5. 議論はある？\n\niid未観測状態は持続的な社会経済状態や健康意識には不適切になり得る。Table 3の差をどの逐次施策にも適用できる優位性と解釈してはならない。有限期間では最悪値が鋭くない場合もある（§8.2）。実務では分析手法の前に交絡の時間構造と報酬を定義する。\n\n#### 原著照合ノート\n\n§3.1–3.2、§4 Assumption 1、§6–7、§8.1 Fig.1/Table 1、§8.2–8.3 Table 3。価値の定義、iid交絡仮定、モデルベース下限、4環境とope-mc結果を照合。全証明・付録・コード再現は未実施。 実環境の成果ではなく、感度モデルが異なるベンチマーク。iid仮定に依存。\n\n### 6. 次読むべき論文は？\n\n- [Off-policy Policy Evaluation for Sequential Decisions Under Unobserved Confounding](https://arxiv.org/abs/2003.05623)：逐次介入の交絡と評価の限界を深める。\n- [Confounding-Robust Policy Improvement](https://arxiv.org/abs/1805.08593)：単時点での基準方針改善との比較。\n\n**この論文から学ぶ研究の型：** 手法間の性能差をデータ生成過程の仮定に分解し、どの条件で意思決定が可能になるかを調べる。",
+    "source_url": "https://proceedings.mlr.press/v139/bruns-smith21a.html",
+    "doi_candidate": "",
+    "source_heading_count": 6,
+    "verification": "primary_source_key_sections_audited",
+    "title_ja_status": "provisional_translation",
+    "publication_status": "approved",
+    "substantive_verification": "partially_checked_against_primary_sources",
+    "original_review": {
+      "source_url": "https://proceedings.mlr.press/v139/bruns-smith21a/bruns-smith21a.pdf",
+      "locator": "§3.1–3.2、§4 Assumption 1、§6–7、§8.1 Fig.1/Table 1、§8.2–8.3 Table 3",
+      "scope": "価値の定義、iid交絡仮定、モデルベース下限、4環境とope-mc結果を照合。全証明・付録・コード再現は未実施。"
+    },
+    "original_review_checked_on": "2027-01-01",
+    "quality_review": {
+      "schema_version": 1,
+      "approved": true,
+      "reviewed_on": "2027-01-01",
+      "checks": {
+        "bibliography": true,
+        "rq_and_design": true,
+        "identification_and_limitations": true,
+        "quantitative_claims": true,
+        "equations": true,
+        "markdown_and_links": true
+      },
+      "evidence": [
+        {
+          "type": "design",
+          "source_url": "https://proceedings.mlr.press/v139/bruns-smith21a/bruns-smith21a.pdf",
+          "locator": "§3.1–3.2、§4 Assumption 1、§6–7、§8.1 Fig.1/Table 1、§8.2–8.3 Table 3",
+          "claim": "§3–4の観測状態・未観測状態・逐次報酬、iid仮定とベンチマーク設計。"
+        },
+        {
+          "type": "result",
+          "source_url": "https://proceedings.mlr.press/v139/bruns-smith21a/bruns-smith21a.pdf",
+          "locator": "§3.1–3.2、§4 Assumption 1、§6–7、§8.1 Fig.1/Table 1、§8.2–8.3 Table 3",
+          "claim": "§8.3 Table 3のope-mc名目−15.6941、NKYB−64.5040、Ours−15.9647。"
+        }
+      ]
+    },
+    "detailed_review": {
+      "status": "selected_results_checked_against_original",
+      "source_url": "https://proceedings.mlr.press/v139/bruns-smith21a/bruns-smith21a.pdf",
+      "locator": "§3.1–3.2、§4 Assumption 1、§6–7、§8.1 Fig.1/Table 1、§8.2–8.3 Table 3",
+      "scope": "価値の定義、iid交絡仮定、モデルベース下限、4環境とope-mc結果を照合。全証明・付録・コード再現は未実施。",
+      "checked_on": "2027-01-01",
+      "limitations": [
+        "実環境の成果ではなく、感度モデルが異なるベンチマーク。iid仮定に依存。"
+      ]
+    }
+  },
+  {
+    "paper_id": "digest-20270101-03",
+    "digest_category": "decision",
+    "title_candidate": "Can Active Sampling Reduce Causal Confusion in Offline Reinforcement Learning?",
+    "title_ja": "能動的なデータ選択によって因果関係の混同を減らせるか",
+    "source_date": "2027-01-01",
+    "source_weeks": [
+      "W53"
+    ],
+    "rq_candidate": "過去の行動データに因果的な曖昧さがある場合、学習データを選択することで効率的に因果関係の混同を減らせるか。",
+    "hypothesis_candidate": "著者が正式な仮説検定として提示したものではない中心命題の解釈：希少だが有益な遷移を選択すれば一様サンプリングより効率よく適切な方針を学習できる。",
+    "method_keywords": [
+      "offline reinforcement learning",
+      "active sampling",
+      "causal confusion",
+      "ensemble",
+      "TD error",
+      "情報価値"
+    ],
+    "source_text": "### 1. どんなもの？\n\n**著者・書誌：** Gunshi Gupta, Tim G. J. Rudner, Rowan Thomas McAllister, Adrien Gaidon, Yarin Gal。CLeaR 2023, PMLR 213:386–407（2023年8月公開）。\n\n[掲載ページ](https://proceedings.mlr.press/v213/gupta23a.html) ・ [原著PDF](https://proceedings.mlr.press/v213/gupta23a/gupta23a.pdf)\n\n**Research Question：** 過去の行動データに因果的な曖昧さがある場合、学習データを選択することで効率的に因果関係の混同を減らせるか。\n\n**RQの面白さ：** データの量ではなく、どの既存データを使うと誤った相関を区別できるかを問う。\n\n**仮説・中心命題：** 著者が正式な仮説検定として提示したものではない中心命題の解釈：希少だが有益な遷移を選択すれば一様サンプリングより効率よく適切な方針を学習できる。\n\n過去の行動と結果の相関を学んだモデルが現実の環境で誤判断する問題を扱う。交絡のような見かけの関連を示す特徴が多いデータセットを構成し、既存データ内の学習サンプルの選び方を変える。\n\n### 2. 先行研究と比べてどこがすごい？\n\nデータの価値を、訓練時の予測精度ではなく実際に方針を実行した場合の報酬で比較する。既存の学習目的を変えず、遷移のサンプリングを変える点が特徴。\n\n### 3. 技術や手法のキモはどこ？\n\n| 工程 | 内容 |\n|---|---|\n| RQ | 既存データの選択で因果的混同を減らせるか |\n| 中心命題 | 選択的な学習により希少な情報を活用 |\n| データ | 状態・行動・報酬・次状態からなる既存履歴 |\n| デザイン | 一様サンプリングと能動的サンプリング |\n| 分析 | CQLと、価値関数のアンサンブルまたはTD誤差 |\n| 結果 | 実行時の報酬、学習効率 |\n\n§4.1 式(3)の行動優位性は概ね \\(A^\\pi(s,a)=Q^\\pi(s,a)-V^\\pi(s)\\)。\\(s\\) は状態、\\(a\\) は行動、\\(\\pi\\) は方針、\\(Q^\\pi\\) は当該行動からの期待累積報酬、\\(V^\\pi\\) は状態から方針に従った期待報酬。複数モデルの優位性推定の分散が大きな遷移を重くサンプルする。Variance-dataは履歴にある行動、Variance-greedyはモデル内の貪欲行動を対象とし、TD-errorは時間差分誤差を使う。これは新規実験を取得する情報価値の最適化ではない。\n\n### 4. どうやって有効だと検証した？\n\n§5.4ではAtariゲーム20種に直前行動が画像に表示される特徴を付け、一部のゲームで混同を確認。Enduroでは一様サンプリングより選択的サンプリングが最終報酬と学習効率を改善。Table 1で元の既存データの70%を一様に抽出してから学習サンプルを選ぶ比較は次の通り。\n\n| 学習時のサンプリング | 報酬（70%データ） |\n|---|---:|\n| Uniform | 570 |\n| Variance-data | 850 |\n| Variance-greedy | 810 |\n| TD-error | 820 |\n\n全てゲームの報酬（ポイント）で、顧客便益や正答率ではない。Appendix Table 4にはEnduroの実験設定として9 seeds。Table 1の不確実性は未提示なので差を普遍的な効果としない。\n\n### 5. 議論はある？\n\n既存データからサンプルを選ぶことと、新しい介入でデータを取得することは異なる。識別に必要な比較状態が既存データに無ければ選び方だけで解決できない。実験はゲーム内の設定で、実務の追加取得費用、顧客負担、介入リスクは別途判断する必要がある。\n\n#### 原著照合ノート\n\n§4.1 Eq.(3)、Algorithm 1、§5.4 Fig.3/Table 1、Appendix Table 4。能動サンプリングの定義、比較手法、Enduro実験と報酬を照合。全環境・全シード別結果・コードは未再現。 既存データ選択の比較であり、新たなデータ取得・企業PoCの効果ではない。\n\n### 6. 次読むべき論文は？\n\n- [Causal Confusion in Imitation Learning](https://arxiv.org/abs/1905.11979)：学習した相関が環境で機能しない理由を理解する。\n- [Identifying Causal-Effect Inference Failure with Uncertainty-Aware Models](https://papers.neurips.cc/paper_files/paper/2020/hash/860b37e28ec7ba614f00f9246949561d-Abstract.html)：不確実性と推奨保留の評価。\n\n**この論文から学ぶ研究の型：** 追加データの価値を件数ではなく、競合する因果説明を区別し行動方針を改善する能力から考える。",
+    "source_url": "https://proceedings.mlr.press/v213/gupta23a.html",
+    "doi_candidate": "",
+    "source_heading_count": 6,
+    "verification": "primary_source_key_sections_audited",
+    "title_ja_status": "provisional_translation",
+    "publication_status": "approved",
+    "substantive_verification": "partially_checked_against_primary_sources",
+    "original_review": {
+      "source_url": "https://proceedings.mlr.press/v213/gupta23a/gupta23a.pdf",
+      "locator": "§4.1 Eq.(3)、Algorithm 1、§5.4 Fig.3/Table 1、Appendix Table 4",
+      "scope": "能動サンプリングの定義、比較手法、Enduro実験と報酬を照合。全環境・全シード別結果・コードは未再現。"
+    },
+    "original_review_checked_on": "2027-01-01",
+    "quality_review": {
+      "schema_version": 1,
+      "approved": true,
+      "reviewed_on": "2027-01-01",
+      "checks": {
+        "bibliography": true,
+        "rq_and_design": true,
+        "identification_and_limitations": true,
+        "quantitative_claims": true,
+        "equations": true,
+        "markdown_and_links": true
+      },
+      "evidence": [
+        {
+          "type": "design",
+          "source_url": "https://proceedings.mlr.press/v213/gupta23a/gupta23a.pdf",
+          "locator": "§4.1 Eq.(3)、Algorithm 1、§5.4 Fig.3/Table 1、Appendix Table 4",
+          "claim": "§4.1: CQLの学習目的を共通にしてサンプリング方式を比較。§5.4: 直前行動を画像に付加。"
+        },
+        {
+          "type": "result",
+          "source_url": "https://proceedings.mlr.press/v213/gupta23a/gupta23a.pdf",
+          "locator": "§4.1 Eq.(3)、Algorithm 1、§5.4 Fig.3/Table 1、Appendix Table 4",
+          "claim": "Table 1の70%データにおける報酬570/850/810/820。"
+        }
+      ]
+    },
+    "detailed_review": {
+      "status": "selected_results_checked_against_original",
+      "source_url": "https://proceedings.mlr.press/v213/gupta23a/gupta23a.pdf",
+      "locator": "§4.1 Eq.(3)、Algorithm 1、§5.4 Fig.3/Table 1、Appendix Table 4",
+      "scope": "能動サンプリングの定義、比較手法、Enduro実験と報酬を照合。全環境・全シード別結果・コードは未再現。",
+      "checked_on": "2027-01-01",
+      "limitations": [
+        "既存データ選択の比較であり、新たなデータ取得・企業PoCの効果ではない。"
+      ]
+    }
+  },
+  {
+    "paper_id": "digest-20270101-04",
+    "digest_category": "decision",
+    "title_candidate": "Identifying Causal-Effect Inference Failure with Uncertainty-Aware Models",
+    "title_ja": "不確実性を考慮したモデルによる因果効果推定の失敗の検出",
+    "source_date": "2027-01-01",
+    "source_weeks": [
+      "W53"
+    ],
+    "rq_candidate": "因果効果を推定するモデルは、推定結果を信頼すべきでない状況を識別できるか。",
+    "hypothesis_candidate": "正式な仮説検定として提示されたものではない中心命題の解釈：モデルの認識的不確実性を利用することで、属性分布のずれや重なり不足による誤推奨のリスクを低減できる。",
+    "method_keywords": [
+      "CATE",
+      "epistemic uncertainty",
+      "covariate shift",
+      "overlap",
+      "reject option",
+      "PEHE"
+    ],
+    "source_text": "### 1. どんなもの？\n\n**著者・書誌：** Andrew Jesson, Sören Mindermann, Uri Shalit, Yarin Gal。NeurIPS 2020（2020年12月）。\n\n[掲載ページ](https://papers.neurips.cc/paper_files/paper/2020/hash/860b37e28ec7ba614f00f9246949561d-Abstract.html) ・ [原著PDF](https://papers.neurips.cc/paper_files/paper/2020/file/860b37e28ec7ba614f00f9246949561d-Paper.pdf)\n\n**Research Question：** 因果効果を推定するモデルは、推定結果を信頼すべきでない状況を識別できるか。\n\n**RQの面白さ：** 正確な推定だけでなく、信頼できない推定に基づく推奨を控える能力を評価する。\n\n**仮説・中心命題：** 正式な仮説検定として提示されたものではない中心命題の解釈：モデルの認識的不確実性を利用することで、属性分布のずれや重なり不足による誤推奨のリスクを低減できる。\n\n因果効果の推定値の信頼性は、介入群・対照群の属性の重なりや学習データの適用対象との類似性によって変わる。不確実性を推定して、推奨を保留すべきケースを検出する。\n\n### 2. 先行研究と比べてどこがすごい？\n\n| 評価対象 | 問い |\n|---|---|\n| 推定精度 | 効果を正確に推定できるか |\n| 不確実性 | 信頼しにくい推定を検出できるか |\n| 推奨保留 | 同じ保留率で残りの誤りを減らせるか |\n\n傾向スコアによる重なりの確認だけでは適用時の属性分布のずれを十分に把握できないことがある。\n\n### 3. 技術や手法のキモはどこ？\n\nRQ → 誤推奨の回避 → 属性、二値介入、アウトカム → 属性条件付き交絡なしを仮定 → ベイズ的モデルの推定不確実性を使って保留 → 残存対象のCATE誤差を比較。\n\n§2では \\( \\tau(x)=E[Y(1)-Y(0)\\mid X=x]\\) を対象とし、観測属性 \\(X=x\\) のもとで未観測交絡がないと仮定。§3.1 式(6)は、結果の偶然のばらつきとパラメータ推定による不確実性を分ける。後者は概ね\n\\[\nu(x)=\\mathrm{Var}_{\\omega_0,\\omega_1\\mid D}\\left[\\mu_{\\omega_1}(x)-\\mu_{\\omega_0}(x)\\right].\n\\]\n\\(D\\) は学習データ、\\(\\omega_a\\) は介入 \\(a\\) に対応するモデルのパラメータ、\\(\\mu_{\\omega_a}(x)\\) は条件付き予測平均。\\(u(x)\\) が大きい対象から推奨を保留する。\n\n**説明用の簡略ルール（原著そのものではない）** 推定効果 \\(\\hat\\tau(x)\\) が事業閾値 \\(c\\) を超え、かつ \\(u(x)\\le k\\)（許容不確実性 \\(k\\)）なら介入候補。\\(u(x)>k\\) なら保留。実際の閾値は誤った介入・介入見送りの費用に依存する。\n\n### 4. どうやって有効だと検証した？\n\n§6.2の半合成IHDPでは母親が未婚のケースを学習集合から除外し、テスト集合には両群を含めることで共変量シフトを生じさせる。1,000データ実現に対し、推奨保留率と残りの予測誤差を評価。Table 2のBT-Learner、50%保留時の比較は以下。\n\n| 保留方式 | 残存CATE推定の√PEHE（平均±SE） |\n|---|---:|\n| Random | 2.3±0.2 |\n| Propensity trimming | 2.3±0.2 |\n| Epistemic uncertainty | 1.3±0.1 |\n\n√PEHEは因果効果の推定誤差の二乗平均平方根で、結果変数と同じ単位。患者の成果、効果の割合、実際の治療効果ではない。比較は残った推奨についてであり、保留した人にも成果が出ることを意味しない。\n\n### 5. 議論はある？\n\n未観測交絡なしの仮定とモデルの不確実性推定に依存する。未観測交絡下の識別範囲を求めるB-Learnerとは異なる。また推奨保留による機会損失や代替行動は実務で別途評価する必要がある。保留が正しいかと、その後どう判断するかを区別する。\n\n#### 原著照合ノート\n\n§2 Eq.(1)–(2)、§3.1 Eq.(6)、§3.2、§6.2 Fig.3/Table 2。CATEの仮定、不確実性分解、保留方式、半合成IHDP共変量シフトの主要数値を照合。付録全体・コードは未再現。 半合成誤差であって患者成果ではない。未観測交絡なしの条件付き。\n\n### 6. 次読むべき論文は？\n\n- [Selective Classification for Deep Neural Networks](https://arxiv.org/abs/1705.08500)：判断を保留するモデルの評価。\n- [B-Learner](https://proceedings.mlr.press/v202/oprescu23a.html)：未観測交絡による識別の不確実性との違い。\n\n**この論文から学ぶ研究の型：** 推定値の精度だけでなく、利用すべき条件、利用を保留すべき条件と保留率に応じた誤差を研究対象にする。",
+    "source_url": "https://papers.neurips.cc/paper_files/paper/2020/hash/860b37e28ec7ba614f00f9246949561d-Abstract.html",
+    "doi_candidate": "",
+    "source_heading_count": 6,
+    "verification": "primary_source_key_sections_audited",
+    "title_ja_status": "provisional_translation",
+    "publication_status": "approved",
+    "substantive_verification": "partially_checked_against_primary_sources",
+    "original_review": {
+      "source_url": "https://papers.neurips.cc/paper_files/paper/2020/file/860b37e28ec7ba614f00f9246949561d-Paper.pdf",
+      "locator": "§2 Eq.(1)–(2)、§3.1 Eq.(6)、§3.2、§6.2 Fig.3/Table 2",
+      "scope": "CATEの仮定、不確実性分解、保留方式、半合成IHDP共変量シフトの主要数値を照合。付録全体・コードは未再現。"
+    },
+    "original_review_checked_on": "2027-01-01",
+    "quality_review": {
+      "schema_version": 1,
+      "approved": true,
+      "reviewed_on": "2027-01-01",
+      "checks": {
+        "bibliography": true,
+        "rq_and_design": true,
+        "identification_and_limitations": true,
+        "quantitative_claims": true,
+        "equations": true,
+        "markdown_and_links": true
+      },
+      "evidence": [
+        {
+          "type": "design",
+          "source_url": "https://papers.neurips.cc/paper_files/paper/2020/file/860b37e28ec7ba614f00f9246949561d-Paper.pdf",
+          "locator": "§2 Eq.(1)–(2)、§3.1 Eq.(6)、§3.2、§6.2 Fig.3/Table 2",
+          "claim": "§2–3: 未観測交絡なし、認識的不確実性を用いて保留。§6.2: 学習集合から未婚の母親を除外。"
+        },
+        {
+          "type": "result",
+          "source_url": "https://papers.neurips.cc/paper_files/paper/2020/file/860b37e28ec7ba614f00f9246949561d-Paper.pdf",
+          "locator": "§2 Eq.(1)–(2)、§3.1 Eq.(6)、§3.2、§6.2 Fig.3/Table 2",
+          "claim": "Table 2、IHDP covariate shift BT-Learner 50%保留で√PEHE 2.3±.2、2.3±.2、1.3±.1、1000実現。"
+        }
+      ]
+    },
+    "detailed_review": {
+      "status": "selected_results_checked_against_original",
+      "source_url": "https://papers.neurips.cc/paper_files/paper/2020/file/860b37e28ec7ba614f00f9246949561d-Paper.pdf",
+      "locator": "§2 Eq.(1)–(2)、§3.1 Eq.(6)、§3.2、§6.2 Fig.3/Table 2",
+      "scope": "CATEの仮定、不確実性分解、保留方式、半合成IHDP共変量シフトの主要数値を照合。付録全体・コードは未再現。",
+      "checked_on": "2027-01-01",
+      "limitations": [
+        "半合成誤差であって患者成果ではない。未観測交絡なしの条件付き。"
+      ]
+    }
+  }
+]
